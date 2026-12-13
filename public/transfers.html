@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transfer Rules | LEGACY</title>
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/sidebar.css" />
+    <link rel="stylesheet" href="css/transfers.css" />
+    <link rel="stylesheet" href="css/ui-enhancements.css" />
+    <link rel="stylesheet" href="css/transfer-rules-clarity.css" />
+    <link rel="stylesheet" href="css/contrast-fixes.css?v=20261212-1" />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <a href="index.html" class="logo">LEGACY<span>.</span></a>
+        <p class="sidebar-label">WORKSPACE</p>
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-link"><span>▦</span>Dashboard</a>
+          <a
+            href="assets.html"
+            class="nav-link"
+            data-roles="owner beneficiary lawyer"
+            ><span>◇</span>My Assets</a
+          >
+          <a href="beneficiaries.html" class="nav-link" data-roles="owner"
+            ><span>♧</span>Beneficiaries</a
+          >
+          <a href="transfers.html" class="nav-link active"
+            ><span>⇄</span>Transfer Rules</a
+          >
+          <a href="requests.html" class="nav-link"><span>⇄</span>Requests</a>
+          <a href="documents.html" class="nav-link"><span>▤</span>Documents</a>
+          <a href="audit.html" class="nav-link"><span>◷</span>Audit Log</a>
+          <a href="profile.html" class="nav-link"><span>◎</span>My Profile</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <p>LEGACY</p>
+          <span>Protecting what matters.</span>
+        </div>
+      </aside>
+      <main class="main-content transfer-workspace">
+        <header class="transfer-page-heading">
+          <div>
+            <p class="eyebrow">INHERITANCE SAFEGUARDS</p>
+            <h1>Transfer Rules</h1>
+            <p>
+              Each asset has its own conditions. A transfer can proceed only
+              after every required condition is satisfied.
+            </p>
+          </div>
+        </header>
+
+        <section class="transfer-explainer">
+          <h2>How a transfer is protected</h2>
+          <ol>
+            <li>
+              <strong>Request submitted</strong
+              ><span
+                >An eligible beneficiary requests the assigned share of an
+                asset.</span
+              >
+            </li>
+            <li>
+              <strong>Owner review</strong
+              ><span
+                >The owner reviews the request and moves it into the review
+                workflow.</span
+              >
+            </li>
+            <li>
+              <strong>Independent checks</strong
+              ><span
+                >Required beneficiary approvals and the assigned lawyer's
+                verification are recorded separately.</span
+              >
+            </li>
+            <li>
+              <strong>Evidence and waiting period</strong
+              ><span
+                >Required documents must be reviewed and any configured
+                cooling-off period must finish.</span
+              >
+            </li>
+            <li>
+              <strong>Execution</strong
+              ><span
+                >The transfer is executed only when all conditions configured
+                for that asset are met.</span
+              >
+            </li>
+          </ol>
+          <p class="transfer-note">
+            A rule describes the conditions for a transfer. It does not itself
+            transfer ownership or give anyone permission to bypass the request
+            workflow.
+          </p>
+        </section>
+
+        <section class="transfer-card asset-picker-card">
+          <div>
+            <p class="eyebrow">STEP 1</p>
+            <h2>Select an asset</h2>
+            <p>
+              Choose an asset you own or one assigned to your account to view
+              its current conditions.
+            </p>
+          </div>
+          <select id="assetSelect" required>
+            <option value="">Loading your assets…</option>
+          </select>
+          <p id="loadingMessage" class="transfer-feedback">
+            Loading assets assigned to your account…
+          </p>
+          <p
+            id="message"
+            class="transfer-feedback"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </section>
+
+        <section class="transfer-card" id="rulesSection" hidden>
+          <div class="transfer-section-heading">
+            <div>
+              <p class="eyebrow">STEP 2</p>
+              <h2>Conditions for this asset</h2>
+              <p>
+                Owners can edit these settings. Beneficiaries and lawyers can
+                only view them.
+              </p>
+            </div>
+            <span class="read-only-note" id="ruleAccessNote"
+              >Owner controls</span
+            >
+          </div>
+          <div class="condition-group">
+            <h3>Required approvals</h3>
+            <label class="rule-option"
+              ><input type="checkbox" id="beneficiaryApproval" /><span
+                ><strong>Beneficiary approval is required</strong
+                ><small
+                  >The beneficiary decision must be recorded before
+                  execution.</small
+                ></span
+              ></label
+            >
+            <label class="rule-option"
+              ><input type="checkbox" id="allBeneficiariesMustApprove" /><span
+                ><strong>Every other assigned beneficiary must approve</strong
+                ><small
+                  >Each eligible co-beneficiary gives an independent decision.
+                  The requester cannot approve their own request.</small
+                ></span
+              ></label
+            >
+            <label class="rule-option"
+              ><input type="checkbox" id="lawyerVerification" /><span
+                ><strong>Assigned lawyer verification is required</strong
+                ><small
+                  >The lawyer independently reviews the request and required
+                  evidence.</small
+                ></span
+              ></label
+            >
+            <label class="rule-option"
+              ><input type="checkbox" id="requiresAdminExecution" /><span
+                ><strong>Administrator execution approval is required</strong
+                ><small
+                  >An administrator must authorize the final execution after the
+                  other checks pass.</small
+                ></span
+              ></label
+            >
+          </div>
+          <div class="condition-group">
+            <h3>Required documents</h3>
+            <label class="rule-option"
+              ><input type="checkbox" id="requireDeathCertificate" /><span
+                ><strong>Death certificate</strong
+                ><small
+                  >A death certificate must be attached and verified when this
+                  condition applies.</small
+                ></span
+              ></label
+            >
+            <label class="rule-option"
+              ><input type="checkbox" id="requireIdDocument" /><span
+                ><strong>Identity document</strong
+                ><small
+                  >An identity document must be attached and verified.</small
+                ></span
+              ></label
+            >
+          </div>
+          <div class="condition-group">
+            <h3>Additional safeguard</h3>
+            <label for="coolingOffDays" class="cooling-label"
+              >Cooling-off period (days)</label
+            >
+            <input
+              type="number"
+              id="coolingOffDays"
+              min="0"
+              max="365"
+              value="0"
+            />
+            <small class="field-help"
+              >A transfer cannot be executed until this number of days has
+              passed after the required approval stage.</small
+            >
+          </div>
+          <div class="transfer-flow-preview" id="transferFlowPreview">
+            <h3>What this means</h3>
+            <p id="flowSummary">
+              Select an asset to see its transfer conditions.
+            </p>
+          </div>
+          <button id="saveRulesButton" class="primary-button">
+            Save these conditions
+          </button>
+        </section>
+
+        <section class="transfer-card lawyer-invite-card">
+          <p class="eyebrow">LEGAL SUPPORT</p>
+          <h2>Invite a lawyer</h2>
+          <p>
+            Create an invitation for a lawyer who should review requests for
+            your assets.
+          </p>
+          <form id="lawyerInviteForm">
+            <label for="lawyerFullName">Lawyer full name</label
+            ><input id="lawyerFullName" type="text" maxlength="100" required />
+            <label for="lawyerEmail">Lawyer email</label
+            ><input id="lawyerEmail" type="email" required />
+            <button type="submit" class="primary-button">
+              Create lawyer invitation
+            </button>
+          </form>
+          <p id="lawyerInviteMessage" role="status"></p>
+          <div id="lawyerTokenBox" hidden>
+            <strong>Lawyer activation token</strong>
+            <p>Share this token securely. It expires in 24 hours.</p>
+            <code id="lawyerActivationToken"></code
+            ><button
+              type="button"
+              id="copyLawyerToken"
+              class="secondary-button"
+            >
+              Copy token
+            </button>
+          </div>
+        </section>
+
+        <section class="transfer-card" id="lawyerSection" hidden>
+          <p class="eyebrow">LEGAL ASSIGNMENT</p>
+          <h2>Assign a lawyer to this asset</h2>
+          <label for="lawyerSelect">Available lawyers</label
+          ><select id="lawyerSelect">
+            <option value="">Select a lawyer</option>
+          </select>
+          <button id="assignLawyerButton" class="primary-button">
+            Assign lawyer
+          </button>
+          <h3>Currently assigned</h3>
+          <div id="assignedLawyers">No lawyers assigned yet.</div>
+        </section>
+        <footer>LEGACY © 2026 — Digital Inheritance Management</footer>
+      </main>
+    </div>
+    <script src="js/ui-enhancements.js" defer></script>
+    <script src="js/transfers.js" defer></script>
+    <script src="js/role-navigation.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,383 @@
+/* Clear, accessible transfer-rule editor */
+.transfer-workspace {
+  max-width: 1500px;
+}
+.transfer-page-heading {
+  padding: 10px 0 24px;
+  border-bottom: 1px solid #29364a;
+  margin-bottom: 20px;
+}
+.transfer-page-heading h1 {
+  margin: 8px 0 10px;
+  color: #f4f6f9;
+  font-size: clamp(27px, 3vw, 36px);
+}
+.transfer-page-heading p:last-child {
+  max-width: 850px;
+  color: #aab6c8;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.transfer-explainer,
+.transfer-card {
+  margin: 0 0 18px;
+  padding: 24px;
+  border: 1px solid #2b3b51;
+  border-radius: 14px;
+  background: #121e30;
+}
+.transfer-explainer h2,
+.transfer-card h2 {
+  margin: 0 0 8px;
+  color: #f2f4f7;
+  font-size: 19px;
+}
+.transfer-explainer ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 19px 0 16px;
+  list-style: none;
+  counter-reset: steps;
+}
+.transfer-explainer li {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #34465f;
+  border-radius: 10px;
+  background: #17263b;
+  counter-increment: steps;
+}
+.transfer-explainer li:before {
+  content: "0" counter(steps);
+  display: block;
+  margin-bottom: 10px;
+  color: #e4bf76;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.transfer-explainer li strong {
+  display: block;
+  margin-bottom: 7px;
+  color: #f1f3f6;
+  font-size: 13px;
+}
+.transfer-explainer li span,
+.transfer-explainer > p {
+  color: #aab6c8;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.transfer-note {
+  padding: 12px 14px;
+  border-left: 3px solid #d6ad65;
+  border-radius: 5px;
+  background: #18283e;
+}
+.asset-picker-card > div > p:last-child,
+.transfer-section-heading p:last-child,
+.transfer-card > p:not(.eyebrow) {
+  color: #aab6c8;
+  font-size: 13px;
+  line-height: 1.65;
+}
+#assetSelect,
+.transfer-card select,
+.transfer-card input[type="number"],
+.transfer-card input[type="text"],
+.transfer-card input[type="email"] {
+  display: block;
+  width: 100%;
+  max-width: 620px;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid #40516a;
+  border-radius: 8px;
+  background: #0d1829;
+  color: #f0f3f7;
+}
+.transfer-feedback {
+  min-height: 18px;
+  margin-top: 9px;
+  color: #aab6c8;
+  font-size: 12px;
+}
+.transfer-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+.read-only-note {
+  padding: 7px 10px;
+  border: 1px solid #40516a;
+  border-radius: 20px;
+  color: #d8bc83;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.condition-group {
+  padding: 17px 0;
+  border-top: 1px solid #2b3b51;
+}
+.condition-group h3 {
+  margin-bottom: 12px;
+  color: #e7c681;
+  font-size: 14px;
+}
+.rule-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 14px;
+  margin: 8px 0;
+  border: 1px solid #30425a;
+  border-radius: 9px;
+  background: #17263a;
+  cursor: pointer;
+}
+.rule-option input {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: #d6ad65;
+}
+.rule-option strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #f0f3f7;
+  font-size: 13px;
+}
+.rule-option small,
+.field-help {
+  display: block;
+  color: #aab6c8;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.cooling-label {
+  display: block;
+  color: #e9edf3;
+  font-size: 13px;
+}
+.field-help {
+  margin-top: 7px;
+}
+.transfer-flow-preview {
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px solid #3c4c61;
+  border-radius: 10px;
+  background: #0e1929;
+}
+.transfer-flow-preview h3 {
+  margin-bottom: 7px;
+  color: #e5c17a;
+  font-size: 14px;
+}
+.transfer-flow-preview p {
+  color: #b9c4d3;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.transfer-card button.primary-button {
+  border: 0;
+  cursor: pointer;
+}
+.transfer-card button:disabled,
+.transfer-card input:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+@media (max-width: 1000px) {
+  .transfer-explainer ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .transfer-explainer ol {
+    grid-template-columns: 1fr;
+  }
+  .transfer-explainer,
+  .transfer-card {
+    padding: 18px;
+  }
+  .transfer-section-heading {
+    flex-direction: column;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+
+/* این قوانین بعد از فایل ui-enhancements بارگذاری می‌شوند تا ظاهر حالت روشن را یکدست نگه دارند.
+   Hame panel-ha, card-ha, step-ha, label-ha va text-haye komaki ro readable mikonand. */
+html[data-theme="light"] .transfer-page-heading {
+  border-color: #d7dee8 !important;
+}
+html[data-theme="light"] .transfer-page-heading h1,
+html[data-theme="light"] .transfer-explainer h2,
+html[data-theme="light"] .transfer-card h2,
+html[data-theme="light"] .transfer-section-heading h2,
+html[data-theme="light"] .condition-group h3,
+html[data-theme="light"] .transfer-flow-preview h3 {
+  color: #172334 !important;
+}
+html[data-theme="light"] .transfer-page-heading p:last-child,
+html[data-theme="light"] .asset-picker-card > div > p:last-child,
+html[data-theme="light"] .transfer-section-heading p:last-child,
+html[data-theme="light"] .transfer-card > p:not(.eyebrow),
+html[data-theme="light"] .transfer-explainer li span,
+html[data-theme="light"] .transfer-explainer > p,
+html[data-theme="light"] .transfer-feedback,
+html[data-theme="light"] .rule-option small,
+html[data-theme="light"] .field-help,
+html[data-theme="light"] .transfer-flow-preview p {
+  color: #536174 !important;
+}
+html[data-theme="light"] .transfer-explainer,
+html[data-theme="light"] .transfer-card,
+html[data-theme="light"] .transfer-explainer li,
+html[data-theme="light"] .transfer-flow-preview,
+html[data-theme="light"] .rule-option {
+  background: #ffffff !important;
+  color: #172334 !important;
+  border-color: #d7dee8 !important;
+  box-shadow: 0 8px 24px rgba(28, 43, 62, 0.07) !important;
+}
+html[data-theme="light"] .transfer-explainer li strong,
+html[data-theme="light"] .rule-option strong,
+html[data-theme="light"] .cooling-label,
+html[data-theme="light"] .read-only-note {
+  color: #26364b !important;
+}
+html[data-theme="light"] .transfer-explainer li:before {
+  color: #79551d !important;
+}
+html[data-theme="light"] .transfer-note {
+  background: #f3f6fa !important;
+  color: #34445a !important;
+  border-left-color: #9a702b !important;
+}
+html[data-theme="light"] .condition-group {
+  border-color: #e1e6ed !important;
+}
+html[data-theme="light"] #assetSelect,
+html[data-theme="light"] .transfer-card select,
+html[data-theme="light"] .transfer-card input[type="number"],
+html[data-theme="light"] .transfer-card input[type="text"],
+html[data-theme="light"] .transfer-card input[type="email"] {
+  background: #ffffff !important;
+  color: #172334 !important;
+  border-color: #bdc8d6 !important;
+}
+html[data-theme="light"] .transfer-card select option {
+  background: #ffffff !important;
+  color: #172334 !important;
+}
+html[data-theme="light"] .transfer-card input::placeholder {
+  color: #68778b !important;
+}
+html[data-theme="light"] .transfer-card footer,
+html[data-theme="light"] .transfer-workspace footer {
+  color: #536174 !important;
+}
+html[data-theme="light"] .transfer-workspace .eyebrow {
+  color: #79551d !important;
+}
+
+/* این لایه نهایی، کنتراست پس‌زمینه صفحه و متن‌های بخش انتقال را در حالت روشن یکدست می‌کند. */
+html[data-theme="light"] body,
+html[data-theme="light"] .dashboard-layout,
+html[data-theme="light"] .main-content.transfer-workspace {
+  background: #f4f6fa !important;
+  color: #172334 !important;
+}
+html[data-theme="light"] .transfer-workspace .transfer-page-heading,
+html[data-theme="light"] .transfer-workspace .transfer-explainer,
+html[data-theme="light"] .transfer-workspace .transfer-card,
+html[data-theme="light"] .transfer-workspace .transfer-flow-preview,
+html[data-theme="light"] .transfer-workspace .transfer-explainer li,
+html[data-theme="light"] .transfer-workspace .rule-option {
+  background: #ffffff !important;
+  color: #172334 !important;
+  border-color: #d7dee8 !important;
+}
+html[data-theme="light"]
+  .transfer-workspace
+  :is(h1, h2, h3, h4, strong, label, legend) {
+  color: #172334 !important;
+}
+html[data-theme="light"]
+  .transfer-workspace
+  :is(p, small, li, .field-help, .transfer-feedback, .read-only-note) {
+  color: #536174 !important;
+}
+html[data-theme="light"] .transfer-workspace .eyebrow {
+  color: #79551d !important;
+}
+html[data-theme="light"] .transfer-workspace .transfer-note {
+  background: #f0f4f8 !important;
+  color: #34445a !important;
+}
+html[data-theme="light"]
+  .transfer-workspace
+  :is(button.secondary-button, .secondary-button) {
+  background: #edf1f6 !important;
+  color: #172334 !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* در صفحه‌های کوچک، کارت‌های مراحل به دو یا یک ستون تبدیل می‌شوند تا متن زبان‌های طولانی از کادر بیرون نزند. */
+.transfer-explainer ol {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.transfer-explainer li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.transfer-workspace,
+.transfer-card,
+.transfer-explainer,
+.transfer-flow-preview {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 1100px) {
+  .transfer-explainer ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .transfer-explainer ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Explicit light-theme text contrast for every transfer workflow component. */
+html[data-theme="light"]
+  .transfer-workspace
+  :is(h1, h2, h3, h4, strong, label, legend) {
+  color: #172334 !important;
+}
+html[data-theme="light"]
+  .transfer-workspace
+  :is(p, small, li, .field-help, .transfer-feedback, .read-only-note) {
+  color: #536174 !important;
+}
+html[data-theme="light"]
+  .transfer-workspace
+  :is(
+    .transfer-explainer,
+    .transfer-card,
+    .transfer-flow-preview,
+    .rule-option
+  ) {
+  background: #ffffff !important;
+  border-color: #d7dee8 !important;
+}

@@ -1,0 +1,31 @@
+/* این فایل بخشی از LEGACY است. قبل از تغییرش، روند اصلی و تابع‌های مرتبط را بخوانید و اعتبارسنجی، بررسی نقش‌ها یا کنترل‌های امنیتی را بدون تست حذف نکنید. */
+/* راهنمای هم‌تیمی‌ها: تابع‌ها و مسیرهای مرتبط را از روی اسم و روند اجرای کد دنبال کنید. کنترل دسترسی و اعتبارسنجی را حذف نکنید. */
+/* راهنمای نقش‌ها: فقط محتوای نقش کاربر واردشده نمایش داده می‌شود. */
+/* بعد از دریافت نقش از API، پیام با واژه‌نامه زبان انتخاب‌شده ترجمه می‌شود. */
+(async function () {
+  const sections = [...document.querySelectorAll("[data-role]")];
+  const note = document.getElementById("guideRoleNote");
+  try {
+    const response = await fetch("/api/auth/me", {
+      credentials: "same-origin",
+    });
+    if (!response.ok) throw new Error("Session unavailable");
+    const payload = await response.json();
+    const role = String(payload.user?.role || "").toLowerCase();
+    const active = sections.find((section) => section.dataset.role === role);
+    if (!active) throw new Error("Unsupported role");
+    active.classList.add("is-current");
+    note.textContent = window.LEGACY_TRANSLATE
+      ? window.LEGACY_TRANSLATE(
+          `This guide is showing the instructions for your ${role} account.`,
+        )
+      : `This guide is showing the instructions for your ${role} account.`;
+  } catch (error) {
+    const message =
+      "Your role could not be verified. Please sign in again to view the correct guide.";
+    note.textContent = window.LEGACY_TRANSLATE
+      ? window.LEGACY_TRANSLATE(message)
+      : message;
+    sections.forEach((section) => section.classList.add("is-current"));
+  }
+})();

@@ -1,0 +1,300 @@
+/* Some General Settings */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0c111c;
+  color: #f1f1f1;
+  font-family: Arial, sans-serif;
+}
+
+/* Header */
+
+.mainheader {
+  background-color: #111927;
+  padding: 22px 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #283448;
+}
+
+.logo {
+  color: #f1f1f1;
+  font-size: 27px;
+  font-weight: bold;
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #d6ad65;
+}
+
+.navsection {
+  display: flex;
+  gap: 35px;
+}
+
+.navsection a {
+  color: #c5cad4;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.navsection a:hover {
+  color: #d6ad65;
+}
+
+/* Hero Sect-ion */
+
+.herosection {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  padding: 70px;
+  background: linear-gradient(120deg, #111927, #18263a, #0c111c);
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero-label {
+  color: #d6ad65;
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.hero-content h1 {
+  font-size: 55px;
+  line-height: 1.3;
+  margin-bottom: 25px;
+}
+
+.hero-description {
+  color: #aab3c2;
+  font-size: 17px;
+  line-height: 2;
+  margin-bottom: 35px;
+}
+
+/* Main Butt-on */
+/* Small visual touches for the page. */
+
+.main-button {
+  display: inline-block;
+  background-color: #d6ad65;
+  color: #111927;
+  padding: 14px 32px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.main-button:hover {
+  background-color: #ebc987;
+  transform: translateY(-3px);
+}
+
+/* About Sect-ion */
+
+.aboutsection {
+  padding: 90px 70px;
+  text-align: center;
+}
+
+.aboutsection h2,
+.featuressection h2 {
+  font-size: 32px;
+  margin-bottom: 25px;
+  color: #d6ad65;
+}
+
+.aboutsection p {
+  color: #aab3c2;
+  max-width: 750px;
+  margin: auto;
+  line-height: 2;
+  font-size: 16px;
+}
+
+/* Features Sect-ion */
+
+.featuressection {
+  padding: 70px;
+  background-color: #111927;
+  text-align: center;
+}
+
+.features-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 45px;
+}
+
+.feature-card {
+  background-color: #18263a;
+  border: 1px solid #283448;
+  border-radius: 10px;
+  padding: 30px;
+  width: 45%;
+  text-align: left;
+  transition: 0.3s;
+}
+
+.feature-card:hover {
+  border-color: #d6ad65;
+  transform: translateY(-5px);
+}
+
+.feature-card h3 {
+  color: #d6ad65;
+  margin-bottom: 15px;
+}
+
+.feature-card p {
+  color: #aab3c2;
+  line-height: 1.8;
+}
+
+/* Footer -_- */
+
+.mainfooter {
+  background-color: #0c111c;
+  padding: 25px;
+  text-align: center;
+  color: #818b9b;
+  border-top: 1px solid #283448;
+}
+
+/* Login page styles. */
+
+.loginsection,
+.registersection {
+  min-height: 85vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #0c111c, #18263a);
+}
+
+.registersection {
+  background: #111927;
+}
+
+.login-card {
+  background-color: #18263a;
+  border: 1px solid #34445b;
+  border-radius: 12px;
+  padding: 45px;
+  width: 100%;
+  max-width: 450px;
+}
+
+.login-card h1,
+.login-card h2 {
+  color: #d6ad65;
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.login-description {
+  color: #aab3c2;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-card label {
+  color: #e1e5ec;
+  margin-bottom: 10px;
+}
+
+.login-card input {
+  background-color: #0c111c;
+  border: 1px solid #34445b;
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 22px;
+  color: white;
+  font-size: 15px;
+}
+
+.login-card input:focus {
+  outline: none;
+  border-color: #d6ad65;
+}
+
+.login-card input::placeholder {
+  color: #818b9b;
+}
+
+.login-button {
+  background-color: #d6ad65;
+  color: #111927;
+  border: none;
+  border-radius: 6px;
+  padding: 15px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-button:hover {
+  background-color: #ebc987;
+}
+
+.register-text {
+  text-align: center;
+  margin-top: 25px;
+  color: #aab3c2;
+}
+
+.register-text a {
+  color: #d6ad65;
+  text-decoration: none;
+}
+
+.register-text a:hover {
+  text-decoration: underline;
+}
+
+/* Homepage Invitation Link */
+
+.activation-entry {
+  margin-top: 18px;
+  color: #aab3c2;
+  font-size: 16px;
+}
+
+.activation-entry a,
+.activation-entry a:visited {
+  color: #d6ad65;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.activation-entry a:hover {
+  color: #ebc987;
+  text-decoration: underline;
+}

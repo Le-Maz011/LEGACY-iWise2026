@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ownership Transfer Certificate | LEGACY</title>
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/workspace.css" />
+    <link rel="stylesheet" href="css/ui-enhancements.css" />
+    <style>
+      .certificate {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 42px;
+        border: 1px solid #c9b27b;
+        background: #fff;
+        color: #17221e;
+        border-radius: 12px;
+      }
+      .certificate h1 {
+        text-align: center;
+        letter-spacing: 0.08em;
+      }
+      .certificate .seal {
+        text-align: center;
+        color: #8b6b27;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+      }
+      .certificate dl {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 14px;
+      }
+      .certificate dt {
+        font-weight: 700;
+      }
+      .certificate dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      .hash {
+        font-family: monospace;
+        font-size: 0.8rem;
+        overflow-wrap: anywhere;
+      }
+      .actions {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        margin: 20px;
+      }
+      @media print {
+        .actions,
+        .sidebar,
+        footer {
+          display: none !important;
+        }
+        .certificate {
+          border: 2px solid #987a3c;
+          box-shadow: none;
+          margin: 0;
+          max-width: none;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="css/contrast-fixes.css?v=20261212-1" />
+  </head>
+  <body>
+    <main class="main-content">
+      <article class="certificate" id="certificate" aria-live="polite">
+        <p class="seal">LEGACY · DIGITAL OWNERSHIP RECORD</p>
+        <h1>OWNERSHIP TRANSFER CERTIFICATE</h1>
+        <p id="status">Loading certificate…</p>
+        <dl id="fields"></dl>
+        <p><strong>Integrity fingerprint (SHA-256)</strong></p>
+        <p class="hash" id="hash"></p>
+        <p>
+          This certificate records the transfer recorded in the LEGACY
+          application. The hash can be used to detect changes to the certificate
+          record; it is not a government-issued title or a substitute for legal
+          registration.
+        </p>
+      </article>
+      <div class="actions">
+        <button type="button" onclick="window.print()">Print certificate</button
+        ><a href="requests.html">Back to requests</a>
+      </div>
+    </main>
+    <script src="js/ui-enhancements.js" defer></script>
+    <script src="js/certificate.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,313 @@
+/* LEGACY global contrast and hover corrections.
+   Loaded last on every page so role/page styles cannot reintroduce unreadable states. */
+
+/* Light theme: keep every data row readable, including hovered and empty rows. */
+html[data-theme="light"]
+  body
+  :is(
+    table,
+    thead,
+    tbody,
+    tr,
+    td,
+    th,
+    .admin-role-layout,
+    .admin-role-layout .admin-main,
+    .admin-role-layout .panel,
+    .admin-role-layout .table-wrap,
+    .table-wrap,
+    .table-wrapper,
+    .table-container,
+    .table-responsive,
+    .assets-table,
+    .request-table-wrap,
+    .workspace-table
+  ) {
+  color: #26364b !important;
+}
+html[data-theme="light"]
+  body
+  :is(
+    tbody tr,
+    tbody tr td,
+    .admin-role-layout tbody tr,
+    .admin-role-layout tbody tr td,
+    .assets-table tbody tr,
+    .assets-table tbody tr td,
+    .request-table-wrap tbody tr,
+    .request-table-wrap tbody tr td,
+    .workspace-table tbody tr,
+    .workspace-table tbody tr td
+  ) {
+  background: #ffffff !important;
+  color: #26364b !important;
+  border-color: #e1e6ed !important;
+}
+html[data-theme="light"]
+  body
+  :is(
+    tbody tr:hover,
+    tbody tr:hover td,
+    .admin-role-layout tbody tr:hover,
+    .admin-role-layout tbody tr:hover td,
+    .assets-table tbody tr:hover,
+    .assets-table tbody tr:hover td,
+    .request-table-wrap tbody tr:hover,
+    .request-table-wrap tbody tr:hover td,
+    .workspace-table tbody tr:hover,
+    .workspace-table tbody tr:hover td
+  ) {
+  background: #f1f5f9 !important;
+  color: #172334 !important;
+}
+html[data-theme="light"] body :is(thead, th) {
+  background: #eaf0f6 !important;
+  color: #26364b !important;
+}
+html[data-theme="light"]
+  body
+  :is(
+    td[colspan],
+    .empty-state,
+    .empty-message,
+    .empty-rules,
+    #loadingMessage,
+    .no-data,
+    .no-results
+  ) {
+  background: #ffffff !important;
+  color: #536174 !important;
+}
+html[data-theme="light"]
+  body
+  :is(td[colspan], .empty-state, .empty-message, .empty-rules)
+  :is(p, span, small, strong, h1, h2, h3) {
+  color: #536174 !important;
+}
+
+/* Light theme: hover must not turn a light card or control dark. */
+html[data-theme="light"]
+  body
+  :is(
+    .stat,
+    .stat-card,
+    .role-stat-card,
+    .role-info-card,
+    .panel,
+    .admin-panel,
+    .admin-card,
+    .workspace-card,
+    .profile-card,
+    .request-panel,
+    .transfer-card,
+    .overview-card,
+    .summary-card,
+    .feature-card,
+    .document-card,
+    .asset-card,
+    .beneficiary-card,
+    .guide-role,
+    .guide-shared,
+    .list-section,
+    .form-section
+  ):hover {
+  background-color: #ffffff !important;
+  color: #26364b !important;
+  border-color: #cbd5e1 !important;
+}
+html[data-theme="light"]
+  body
+  :is(
+    .stat,
+    .stat-card,
+    .role-stat-card,
+    .role-info-card,
+    .panel,
+    .admin-panel,
+    .admin-card,
+    .workspace-card,
+    .profile-card,
+    .request-panel,
+    .transfer-card,
+    .overview-card,
+    .summary-card,
+    .feature-card,
+    .document-card,
+    .asset-card,
+    .beneficiary-card,
+    .guide-role,
+    .guide-shared,
+    .list-section,
+    .form-section
+  ):hover
+  :is(h1, h2, h3, h4, p, span, small, strong, label, a) {
+  color: #26364b;
+}
+
+/* Light navigation and links: maintain contrast on hover/focus/active. */
+html[data-theme="light"]
+  body
+  :is(
+    .sidebar a,
+    .sidebar .nav-link,
+    .admin-sidebar a,
+    .sidebar-nav a,
+    .legacy-nav-link,
+    .role-actions a
+  ):is(:hover, :focus-visible, .active) {
+  background-color: #eaf0f6 !important;
+  color: #172334 !important;
+  border-color: #cbd5e1 !important;
+}
+html[data-theme="light"]
+  body
+  :is(
+    .sidebar a,
+    .sidebar .nav-link,
+    .admin-sidebar a,
+    .sidebar-nav a,
+    .legacy-nav-link,
+    .role-actions a
+  ):is(:hover, :focus-visible, .active)
+  :is(span, small, strong, svg) {
+  color: inherit !important;
+}
+html[data-theme="light"]
+  body
+  :is(
+    button,
+    .primary-button,
+    .secondary-button,
+    .profile-button,
+    .action-btn,
+    .next-button,
+    .back-button,
+    .create-rule-button,
+    .create-rule-btn,
+    .gold-button,
+    .logout-button
+  ):hover {
+  filter: brightness(0.97);
+}
+html[data-theme="light"] body :is(input, select, textarea):hover,
+html[data-theme="light"] body :is(input, select, textarea):focus {
+  background: #ffffff !important;
+  color: #172334 !important;
+  border-color: #9aabc0 !important;
+}
+
+/* Admin console had a dark row-hover rule with higher specificity than the
+   generic light palette. This explicitly neutralizes it in light mode. */
+html[data-theme="light"] body.admin-role-layout,
+html[data-theme="light"] body .admin-role-layout,
+html[data-theme="light"] body .admin-role-layout .admin-main {
+  background: #f3f5f8 !important;
+  color: #172334 !important;
+}
+html[data-theme="light"] body .admin-role-layout .panel {
+  background: #ffffff !important;
+  color: #26364b !important;
+  border-color: #d7dee8 !important;
+}
+html[data-theme="light"]
+  body
+  .admin-role-layout
+  .panel
+  :is(h1, h2, h3, p, span, small, strong, td, th) {
+  color: #26364b !important;
+}
+
+/* Dark theme: empty states and table text stay light on dark surfaces. */
+html[data-theme="dark"]
+  body
+  :is(
+    .empty-state,
+    .empty-message,
+    .empty-rules,
+    td[colspan],
+    #loadingMessage,
+    .no-data,
+    .no-results
+  ) {
+  color: #c6d0df !important;
+}
+html[data-theme="dark"]
+  body
+  :is(
+    .empty-state,
+    .empty-message,
+    .empty-rules,
+    td[colspan],
+    #loadingMessage,
+    .no-data,
+    .no-results
+  )
+  :is(p, span, small, strong, h1, h2, h3) {
+  color: #c6d0df !important;
+}
+
+/* Clear keyboard focus without relying on hover alone. */
+html body :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #c69b50 !important;
+  outline-offset: 2px !important;
+}
+
+/* Remove accidental white/coloured text strips from page-intro and status copy.
+   These are text containers, not cards; they must sit directly on the page canvas. */
+html
+  body
+  :is(
+    .admin-top,
+    .admin-top > div,
+    .page-header,
+    .page-intro,
+    .page-introduction,
+    .page-heading,
+    .page-heading-content,
+    .page-title-wrap,
+    .page-title-container,
+    .page-description,
+    .page-subtitle,
+    .section-intro,
+    .section-description,
+    .workspace-header,
+    .dashboard-header,
+    .hero-copy,
+    .message:not(.alert):not(.toast),
+    p[role="status"]:not(.alert):not(.toast),
+    .status-message:not(.alert):not(.toast),
+    .inline-status:not(.alert):not(.toast)
+  ) {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Keep heading and explanatory text wrappers from drawing full-width bars. */
+html
+  body
+  :is(
+    .admin-top,
+    .page-header,
+    .page-intro,
+    .page-introduction,
+    .page-heading,
+    .workspace-header,
+    .dashboard-header
+  ) {
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* Status copy should read as ordinary inline feedback, not a white banner. */
+html
+  body
+  :is(
+    .message:not(.alert):not(.toast),
+    p[role="status"]:not(.alert):not(.toast),
+    .status-message:not(.alert):not(.toast),
+    .inline-status:not(.alert):not(.toast)
+  ) {
+  padding: 0 !important;
+  margin-top: 0;
+}

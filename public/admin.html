@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administrator | LEGACY</title>
+    <link rel="stylesheet" href="css/sidebar.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+    <link rel="stylesheet" href="css/ui-enhancements.css" />
+    <link rel="stylesheet" href="css/contrast-fixes.css?v=20261212-1" />
+  </head>
+  <body>
+    <div class="admin-layout admin-role-layout">
+      <aside class="sidebar">
+        <a href="index.html" class="logo">LEGACY<span>.</span></a>
+        <p class="sidebar-label">SYSTEM CONTROL</p>
+        <nav class="sidebar-nav">
+          <a href="admin.html" class="nav-link active"
+            ><span aria-hidden="true">▦</span>System Overview</a
+          >
+          <a href="admin-health.html" class="nav-link"
+            ><span aria-hidden="true">✚</span>System Health</a
+          >
+          <a href="admin-audit.html" class="nav-link"
+            ><span aria-hidden="true">◷</span>System Audit Log</a
+          >
+          <a href="admin-guide.html" class="nav-link"
+            ><span aria-hidden="true">▤</span>Admin Guide</a
+          >
+          <a href="admin-profile.html" class="nav-link"
+            ><span aria-hidden="true">◎</span>My Profile</a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <p>LEGACY</p>
+          <span>Protecting what matters.</span>
+        </div>
+      </aside>
+      <main class="admin-main">
+        <header class="admin-top">
+          <div>
+            <p class="eyebrow">SYSTEM CONTROL · ADMINISTRATOR</p>
+            <h1>Administrator Overview</h1>
+            <p>
+              A separate system-control workspace. You do not act as an owner,
+              beneficiary, or lawyer.
+            </p>
+          </div>
+          <button id="refreshButton">Refresh data</button>
+        </header>
+        <p id="adminMessage" class="message" role="status">
+          Loading system data...
+        </p>
+        <section class="stats-grid" id="statsGrid">
+          <article class="stat">
+            <span>Registered users</span><strong id="usersCount">—</strong>
+          </article>
+          <article class="stat">
+            <span>Owners</span><strong id="ownersCount">—</strong>
+          </article>
+          <article class="stat">
+            <span>Beneficiaries</span><strong id="beneficiariesCount">—</strong>
+          </article>
+          <article class="stat">
+            <span>Lawyers</span><strong id="lawyersCount">—</strong>
+          </article>
+          <article class="stat">
+            <span>Registered assets</span><strong id="assetsCount">—</strong>
+          </article>
+          <article class="stat">
+            <span>All requests</span><strong id="requestsCount">—</strong>
+          </article>
+          <article class="stat">
+            <span>Awaiting action</span><strong id="pendingCount">—</strong>
+          </article>
+          <article class="stat">
+            <span>Executed transfers</span><strong id="executedCount">—</strong>
+          </article>
+        </section>
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Registered assets</h2>
+            <span>Read-only system view</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Asset</th>
+                  <th>Type</th>
+                  <th>Owner</th>
+                  <th>Estimated value</th>
+                </tr>
+              </thead>
+              <tbody id="assetsBody">
+                <tr>
+                  <td colspan="4">Loading...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Recent requests</h2>
+            <span>Latest 100 requests</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Asset</th>
+                  <th>Beneficiary</th>
+                  <th>Status</th>
+                  <th>Lawyer verification</th>
+                </tr>
+              </thead>
+              <tbody id="requestsBody">
+                <tr>
+                  <td colspan="5">Loading...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Recent audit activity</h2>
+            <a href="admin-audit.html">Open full audit log</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>When</th>
+                  <th>User</th>
+                  <th>Action</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="auditBody">
+                <tr>
+                  <td colspan="4">Loading...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <footer>LEGACY © 2026 — Digital Inheritance Management</footer>
+      </main>
+    </div>
+    <script src="js/ui-enhancements.js" defer></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

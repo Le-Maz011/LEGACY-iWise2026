@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Guide | LEGACY</title>
+    <link rel="stylesheet" href="css/sidebar.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+    <link rel="stylesheet" href="css/ui-enhancements.css" />
+    <link rel="stylesheet" href="css/contrast-fixes.css?v=20261212-1" />
+  </head>
+  <body>
+    <div class="admin-layout admin-role-layout">
+      <aside class="sidebar">
+        <a href="admin.html" class="logo">LEGACY<span>.</span></a>
+        <p class="sidebar-label">SYSTEM CONTROL</p>
+        <nav class="sidebar-nav">
+          <a href="admin.html" class="nav-link"
+            ><span aria-hidden="true">▦</span>System Overview</a
+          >
+          <a href="admin-health.html" class="nav-link"
+            ><span aria-hidden="true">✚</span>System Health</a
+          >
+          <a href="admin-audit.html" class="nav-link"
+            ><span aria-hidden="true">◷</span>System Audit Log</a
+          >
+          <a href="admin-guide.html" class="nav-link active"
+            ><span aria-hidden="true">▤</span>Admin Guide</a
+          >
+          <a href="admin-profile.html" class="nav-link"
+            ><span aria-hidden="true">◎</span>My Profile</a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <p>LEGACY</p>
+          <span>Protecting what matters.</span>
+        </div>
+      </aside>
+      <main class="admin-main">
+        <header class="admin-top">
+          <div>
+            <p class="eyebrow">ADMINISTRATOR HANDBOOK</p>
+            <h1>Admin Guide</h1>
+            <p>
+              How to monitor the platform safely and understand each
+              administrator workspace.
+            </p>
+          </div>
+        </header>
+        <p class="message" id="adminGuideNote">
+          This guide is for administrator accounts only.
+        </p>
+        <section class="panel">
+          <div class="panel-head"><h2>System Overview</h2></div>
+          <p>
+            Review platform-wide counts for users, owners, beneficiaries,
+            lawyers, registered assets, requests awaiting action, and completed
+            transfers. The tables show read-only operational records; they do
+            not grant access to change an owner's estate.
+          </p>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>System Health</h2></div>
+          <p>
+            Run the read-only database integrity and foreign-key checks. A
+            healthy result means SQLite reports an intact database and no
+            foreign-key violations were found. This check is not a security
+            audit, backup, or disaster-recovery test.
+          </p>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>System Audit Log</h2></div>
+          <p>
+            Use the audit log to review who performed recorded actions, what
+            action was recorded, the details, and when it happened. Preserve the
+            original event context when investigating an issue. Email addresses,
+            record IDs, certificate numbers, and hashes remain identifiers.
+          </p>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>My Profile</h2></div>
+          <p>
+            Review your administrator account details and update the profile
+            fields provided by the application. Keep your sign-in credentials
+            private and sign out on shared devices.
+          </p>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Administrator boundaries</h2></div>
+          <p>
+            Administrator access is separate from Owner, Beneficiary, and Lawyer
+            access. In this prototype, administrators monitor system records;
+            they do not create assets, change beneficiary shares, approve on
+            behalf of beneficiaries, or execute ownership transfers unless a
+            specific workflow explicitly requests administrator approval.
+          </p>
+        </section>
+        <footer>LEGACY © 2026 — Digital Inheritance Management</footer>
+      </main>
+    </div>
+    <script src="js/ui-enhancements.js" defer></script>
+    <script src="js/role-navigation.js" defer></script>
+  </body>
+</html>

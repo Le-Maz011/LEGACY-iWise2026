@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beneficiaries | LEGACY</title>
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/beneficiaries.css" />
+    <link rel="stylesheet" href="css/sidebar.css" />
+    <link rel="stylesheet" href="css/ui-enhancements.css" />
+    <link rel="stylesheet" href="css/contrast-fixes.css?v=20261212-1" />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <a href="index.html" class="logo">LEGACY<span>.</span></a>
+        <p class="sidebar-label">WORKSPACE</p>
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-link"
+            ><span aria-hidden="true">▦</span>Dashboard</a
+          >
+          <a href="assets.html" class="nav-link"
+            ><span aria-hidden="true">◇</span>My Assets</a
+          >
+          <a
+            href="beneficiaries.html"
+            class="nav-link active"
+            aria-current="page"
+            ><span aria-hidden="true">♧</span>Beneficiaries</a
+          >
+          <a href="transfers.html" class="nav-link"
+            ><span aria-hidden="true">⇄</span>Transfer Rules</a
+          >
+          <a href="requests.html" class="nav-link"
+            ><span aria-hidden="true">⇄</span>Requests</a
+          >
+          <a href="documents.html" class="nav-link"
+            ><span aria-hidden="true">▤</span>Documents</a
+          >
+          <a href="audit.html" class="nav-link"
+            ><span aria-hidden="true">◷</span>Audit Log</a
+          >
+          <a href="profile.html" class="nav-link"
+            ><span aria-hidden="true">◎</span>My Profile</a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <p>LEGACY</p>
+          <span>Protecting what matters.</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">ACCOUNT MANAGEMENT</p>
+            <h2>Beneficiaries</h2>
+          </div>
+        </header>
+
+        <section class="page-intro">
+          <p class="eyebrow">YOUR INHERITANCE NETWORK</p>
+          <h1>Manage Beneficiaries</h1>
+          <p>Organize the people associated with your registered assets.</p>
+        </section>
+
+        <section class="summary-card">
+          <span>REGISTERED BENEFICIARIES</span>
+          <strong id="beneficiaryCount">0</strong>
+        </section>
+
+        <section class="form-section">
+          <div class="section-heading">
+            <p class="eyebrow">NEW BENEFICIARY</p>
+            <h2>Add a Beneficiary</h2>
+          </div>
+          <form id="beneficiaryForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input
+                  type="text"
+                  id="fullName"
+                  maxlength="100"
+                  placeholder="Enter full name"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="example@email.com"
+                  required
+                />
+              </div>
+            </div>
+            <button type="submit" class="primary-button">
+              Add Beneficiary
+            </button>
+            <p id="formMessage" role="status"></p>
+            <div id="activationTokenBox" class="activation-token-box" hidden>
+              <strong>Beneficiary activation token</strong>
+              <p>
+                Share this token securely with the beneficiary. It expires in 24
+                hours.
+              </p>
+              <code id="activationToken"></code>
+              <button
+                type="button"
+                id="copyActivationToken"
+                class="secondary-button"
+              >
+                Copy Token
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="list-section">
+          <div class="section-heading">
+            <p class="eyebrow">YOUR NETWORK</p>
+            <h2>Registered Beneficiaries</h2>
+          </div>
+          <p id="loadingMessage">Loading beneficiaries...</p>
+          <div class="table-wrapper" id="tableWrapper" hidden>
+            <table>
+              <thead>
+                <tr>
+                  <th>Full Name</th>
+                  <th>Email</th>
+                  <th>Assigned Assets</th>
+                  <th>Registration Date</th>
+                  <th>Invitation</th>
+                </tr>
+              </thead>
+              <tbody id="beneficiariesTableBody"></tbody>
+            </table>
+          </div>
+          <div id="emptyState" class="empty-state" hidden>
+            <span>♧</span>
+            <h3>No Beneficiaries Yet</h3>
+            <p>Add a beneficiary to start building your inheritance network.</p>
+          </div>
+        </section>
+
+        <footer>LEGACY © 2026 — Digital Inheritance Management</footer>
+      </main>
+    </div>
+    <script src="js/ui-enhancements.js" defer></script>
+    <script src="js/beneficiaries.js"></script>
+    <script src="js/role-navigation.js" defer></script>
+  </body>
+</html>

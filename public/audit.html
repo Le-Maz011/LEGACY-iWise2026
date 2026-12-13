@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit Log | LEGACY</title>
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/workspace.css" />
+    <link rel="stylesheet" href="css/sidebar.css" />
+    <link rel="stylesheet" href="css/ui-enhancements.css" />
+    <link rel="stylesheet" href="css/contrast-fixes.css?v=20261212-1" />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <a href="index.html" class="logo">LEGACY<span>.</span></a>
+        <p class="sidebar-label">WORKSPACE</p>
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-link"
+            ><span aria-hidden="true">▦</span>Dashboard</a
+          >
+          <a href="assets.html" class="nav-link"
+            ><span aria-hidden="true">◇</span>My Assets</a
+          >
+          <a href="beneficiaries.html" class="nav-link"
+            ><span aria-hidden="true">♧</span>Beneficiaries</a
+          >
+          <a href="transfers.html" class="nav-link"
+            ><span aria-hidden="true">⇄</span>Transfer Rules</a
+          >
+          <a href="requests.html" class="nav-link"
+            ><span aria-hidden="true">⇄</span>Requests</a
+          >
+          <a href="documents.html" class="nav-link"
+            ><span aria-hidden="true">▤</span>Documents</a
+          >
+          <a href="audit.html" class="nav-link active"
+            ><span aria-hidden="true">◷</span>Audit Log</a
+          >
+          <a href="profile.html" class="nav-link"
+            ><span aria-hidden="true">◎</span>My Profile</a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <p>LEGACY</p>
+          <span>Protecting what matters.</span>
+        </div>
+      </aside>
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">LEGACY WORKSPACE</p>
+            <h2>Audit Log</h2>
+          </div>
+        </header>
+
+        <section class="workspace-intro">
+          <p class="eyebrow">ACCOUNTABILITY</p>
+          <h1>Activity History</h1>
+          <p>
+            A chronological record of actions performed in your LEGACY
+            workspace.
+          </p>
+        </section>
+        <section class="workspace-card">
+          <div class="card-heading">
+            <h3>Audit Log</h3>
+            <p id="auditCount">Loading activity...</p>
+          </div>
+          <div class="table-wrap">
+            <table class="workspace-table">
+              <thead>
+                <tr>
+                  <th>Action</th>
+                  <th>Details</th>
+                  <th>User</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="auditTableBody"></tbody>
+            </table>
+          </div>
+          <div id="auditEmpty" class="empty-state" hidden>
+            No activity has been recorded yet.
+          </div>
+        </section>
+
+        <p id="pageMessage" class="workspace-message" role="status"></p>
+        <footer>LEGACY © 2026 — Digital Inheritance Management</footer>
+      </main>
+    </div>
+    <script src="js/ui-enhancements.js" defer></script>
+    <script src="js/audit.js"></script>
+    <script src="js/role-navigation.js" defer></script>
+  </body>
+</html>

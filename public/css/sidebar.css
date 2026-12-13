@@ -1,0 +1,134 @@
+/* One consistent sidebar across every Legacy workspace page */
+.dashboard-layout > .sidebar {
+  width: 250px;
+  min-width: 250px;
+  min-height: 100vh;
+  height: 100vh;
+  padding: 35px 22px;
+  background: #111a29;
+  border-right: 1px solid #263247;
+  display: flex;
+  flex: 0 0 250px;
+  flex-direction: column;
+  align-self: flex-start;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+}
+
+.dashboard-layout > .sidebar > .logo {
+  display: block;
+  margin: 0 0 65px;
+  color: #f1f1f1;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.dashboard-layout > .sidebar > .logo span {
+  color: #d6ad65;
+}
+
+.dashboard-layout > .sidebar > .sidebar-label {
+  display: block;
+  margin: 0 0 18px;
+  color: #d6ad65;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.dashboard-layout > .sidebar > .sidebar-nav {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.dashboard-layout > .sidebar .nav-link {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 13px;
+  padding: 13px;
+  border-radius: 6px;
+  border-left: 3px solid transparent;
+  color: #aab3c2;
+  font-size: 14px;
+  line-height: 1.4;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.dashboard-layout > .sidebar .nav-link > span {
+  display: inline-flex;
+  width: 20px;
+  min-width: 20px;
+  align-items: center;
+  justify-content: center;
+  color: #d6ad65;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.dashboard-layout > .sidebar .nav-link:hover,
+.dashboard-layout > .sidebar .nav-link.active {
+  background: #202c40;
+  color: #f1f1f1;
+}
+
+.dashboard-layout > .sidebar .nav-link.active {
+  border-left-color: #d6ad65;
+}
+
+.dashboard-layout > .sidebar > .sidebar-bottom {
+  display: block;
+  margin-top: auto;
+  padding-top: 25px;
+  border-top: 1px solid #29364a;
+}
+
+.dashboard-layout > .sidebar > .sidebar-bottom p {
+  margin: 0 0 7px;
+  color: #d6ad65;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.dashboard-layout > .sidebar > .sidebar-bottom span {
+  color: #78869b;
+  font-size: 11px;
+}
+
+@media (max-width: 700px) {
+  .dashboard-layout {
+    flex-direction: column;
+  }
+  .dashboard-layout > .sidebar {
+    position: relative;
+    top: auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    height: auto;
+    flex: 0 0 auto;
+  }
+  .dashboard-layout > .sidebar > .logo {
+    margin-bottom: 35px;
+  }
+  .dashboard-layout > .sidebar > .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+  }
+  .dashboard-layout > .sidebar > .sidebar-bottom {
+    display: block;
+    margin-top: auto;
+  }
+}

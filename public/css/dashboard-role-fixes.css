@@ -1,0 +1,217 @@
+/* Role-specific dashboard cleanup */
+.role-dashboard {
+  padding: 34px clamp(22px, 4vw, 58px) 28px;
+  background: #080f1d;
+  color: #eef2f8;
+}
+.role-dashboard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #263247;
+}
+.role-dashboard-top h2 {
+  margin-top: 7px;
+  font-size: 22px;
+  color: #f3f5f8;
+}
+.role-profile-link {
+  color: #e3bd73;
+  text-decoration: none;
+  font-size: 13px;
+}
+.role-profile-link:hover {
+  color: #f5d99e;
+}
+.role-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 34px 0 20px;
+  padding: 30px 32px;
+  border: 1px solid #29384e;
+  border-radius: 16px;
+  background: linear-gradient(115deg, #142238, #101a2b);
+}
+.role-welcome h1 {
+  margin: 9px 0 10px;
+  color: #f5f6f8;
+  font-size: clamp(25px, 3vw, 35px);
+  letter-spacing: -0.7px;
+}
+.role-welcome h1 span {
+  color: #e2bb70;
+}
+.role-welcome > div > p:last-child {
+  color: #aab6c8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.role-chip {
+  min-width: 155px;
+  padding: 15px 18px;
+  border: 1px solid #35445a;
+  border-radius: 12px;
+  background: #0d1727;
+}
+.role-chip span {
+  display: block;
+  color: #95a3b8;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+.role-chip strong {
+  display: block;
+  margin-top: 8px;
+  color: #e8c47e;
+  font-size: 17px;
+  text-transform: capitalize;
+}
+.dashboard-message {
+  min-height: 18px;
+  margin: 0 0 14px;
+  color: #aebbd0;
+  font-size: 12px;
+}
+.dashboard-message.is-success {
+  color: #7fd0a7;
+}
+.dashboard-message.is-error {
+  color: #f0a0a0;
+}
+.role-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+.role-stat-card {
+  min-height: 130px;
+  padding: 21px 22px;
+  border: 1px solid #2a394e;
+  border-radius: 14px;
+  background: #121e30;
+}
+.role-stat-card span {
+  display: block;
+  color: #aab6c8;
+  font-size: 13px;
+}
+.role-stat-card strong {
+  display: block;
+  margin: 16px 0 7px;
+  color: #e8c47e;
+  font-size: 31px;
+  line-height: 1.1;
+  font-weight: 750;
+}
+.role-stat-card small {
+  color: #8190a6;
+  font-size: 11px;
+}
+.role-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 16px;
+  margin-top: 18px;
+}
+.role-info-card {
+  padding: 26px;
+  border: 1px solid #2a394e;
+  border-radius: 14px;
+  background: #121e30;
+}
+.role-info-card h2 {
+  margin: 7px 0 11px;
+  color: #f0f3f7;
+  font-size: 19px;
+}
+.role-info-card > p:not(.eyebrow) {
+  max-width: 680px;
+  color: #aab6c8;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.role-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 20px;
+}
+.role-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 11px 14px;
+  border: 1px solid #35465e;
+  border-radius: 9px;
+  color: #e4c17c;
+  background: #18283e;
+  text-decoration: none;
+  font-size: 12px;
+}
+.role-actions a:hover {
+  border-color: #d6ad65;
+  background: #20334d;
+}
+.role-actions a span {
+  font-size: 16px;
+}
+.session-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: #83cba4;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+.session-indicator i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #61bd8a;
+  box-shadow: 0 0 0 4px #61bd8a22;
+}
+.role-dashboard-footer {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid #263247;
+  color: #718097;
+  font-size: 11px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 1050px) {
+  .role-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .role-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .role-welcome {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .role-chip {
+    width: 100%;
+  }
+}
+@media (max-width: 480px) {
+  .role-dashboard {
+    padding: 22px 16px;
+  }
+  .role-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .role-welcome,
+  .role-info-card {
+    padding: 21px;
+  }
+}

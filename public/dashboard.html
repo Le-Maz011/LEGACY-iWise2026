@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | LEGACY</title>
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/sidebar.css" />
+    <link rel="stylesheet" href="css/dashboard-role-fixes.css" />
+    <link rel="stylesheet" href="css/ui-enhancements.css" />
+    <link rel="stylesheet" href="css/contrast-fixes.css?v=20261212-1" />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <a href="index.html" class="logo">LEGACY<span>.</span></a>
+        <p class="sidebar-label">YOUR WORKSPACE</p>
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-link active"
+            ><span aria-hidden="true">▦</span>Dashboard</a
+          >
+          <a
+            href="assets.html"
+            class="nav-link"
+            data-roles="owner beneficiary lawyer"
+            ><span aria-hidden="true">◇</span>My Assets</a
+          >
+          <a
+            href="beneficiaries.html"
+            class="nav-link"
+            data-roles="owner beneficiary lawyer"
+            ><span aria-hidden="true">♧</span>Beneficiaries</a
+          >
+          <a
+            href="transfers.html"
+            class="nav-link"
+            data-roles="owner beneficiary lawyer"
+            ><span aria-hidden="true">⇄</span>Transfer Rules</a
+          >
+          <a
+            href="requests.html"
+            class="nav-link"
+            data-roles="owner beneficiary lawyer"
+            ><span aria-hidden="true">⇄</span>Requests</a
+          >
+          <a
+            href="documents.html"
+            class="nav-link"
+            data-roles="owner beneficiary lawyer"
+            ><span aria-hidden="true">▤</span>Documents</a
+          >
+          <a
+            href="audit.html"
+            class="nav-link"
+            data-roles="owner beneficiary lawyer"
+            ><span aria-hidden="true">◷</span>Audit Log</a
+          >
+          <a
+            href="profile.html"
+            class="nav-link"
+            data-roles="owner beneficiary lawyer"
+            ><span aria-hidden="true">◎</span>My Profile</a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <p>LEGACY</p>
+          <span>Protecting what matters.</span>
+        </div>
+      </aside>
+
+      <main class="main-content role-dashboard">
+        <header class="role-dashboard-top">
+          <div>
+            <p class="eyebrow">PRIVATE WORKSPACE</p>
+            <h2>Dashboard</h2>
+          </div>
+          <a
+            class="role-profile-link"
+            href="profile.html"
+            data-roles="owner beneficiary lawyer"
+            >My profile <span aria-hidden="true">→</span></a
+          >
+        </header>
+
+        <section class="role-welcome">
+          <div>
+            <p class="eyebrow">ACCOUNT OVERVIEW</p>
+            <h1>Welcome back, <span id="userName">...</span></h1>
+            <p id="welcomeDescription">Your LEGACY workspace at a glance.</p>
+          </div>
+          <div class="role-chip">
+            <span>ACCOUNT ROLE</span><strong id="userRole">Loading…</strong>
+          </div>
+        </section>
+
+        <p
+          id="dashboardMessage"
+          class="dashboard-message"
+          role="status"
+          aria-live="polite"
+        >
+          Loading your account information…
+        </p>
+
+        <section class="role-stats-grid" aria-label="Account statistics">
+          <article class="role-stat-card">
+            <span id="assetLabel">Your assets</span
+            ><strong id="assetCount">—</strong
+            ><small id="assetHint">Assets you can access</small>
+          </article>
+          <article class="role-stat-card" id="beneficiaryStat">
+            <span id="beneficiaryLabel">Beneficiaries</span
+            ><strong id="beneficiaryCount">—</strong
+            ><small id="beneficiaryHint">People assigned to your assets</small>
+          </article>
+          <article class="role-stat-card">
+            <span id="requestLabel">Requests</span
+            ><strong id="requestCount">—</strong
+            ><small id="requestHint">Transfer requests in your workspace</small>
+          </article>
+          <article class="role-stat-card" id="valueStat">
+            <span id="valueLabel">Estimated value</span
+            ><strong id="totalValue">—</strong
+            ><small id="valueHint">Based only on assets you can access</small>
+          </article>
+        </section>
+
+        <section class="role-dashboard-grid">
+          <article class="role-info-card">
+            <p class="eyebrow" id="workspaceEyebrow">YOUR WORKSPACE</p>
+            <h2 id="workspaceTitle">Manage your LEGACY account</h2>
+            <p id="workspaceDescription">
+              Use the navigation to access the assets, requests, documents, and
+              transfer conditions available to your role.
+            </p>
+            <div class="role-actions" id="roleActions">
+              <a href="assets.html" data-roles="owner"
+                >Manage assets <span>→</span></a
+              >
+              <a href="requests.html" data-roles="beneficiary lawyer owner"
+                >View requests <span>→</span></a
+              >
+              <a href="transfers.html" data-roles="owner beneficiary lawyer"
+                >Review transfer conditions <span>→</span></a
+              >
+              <a href="documents.html" data-roles="owner beneficiary lawyer"
+                >Open documents <span>→</span></a
+              >
+            </div>
+          </article>
+          <article class="role-info-card role-security-card">
+            <p class="eyebrow">ACCOUNT SECURITY</p>
+            <h2>Your account is active</h2>
+            <p>
+              This page is connected to your authenticated LEGACY account. The
+              information shown is loaded from your account session and
+              permitted records.
+            </p>
+            <span class="session-indicator"><i></i> SESSION ACTIVE</span>
+          </article>
+        </section>
+        <footer class="role-dashboard-footer">
+          LEGACY © 2026 — Digital Inheritance Management
+        </footer>
+      </main>
+    </div>
+    <script src="js/ui-enhancements.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+    <script src="js/role-navigation.js" defer></script>
+  </body>
+</html>

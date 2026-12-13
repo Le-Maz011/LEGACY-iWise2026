@@ -1,0 +1,746 @@
+/* این فایل ظاهر همه نقش‌ها را یکدست می‌کند. چون آخر از همه بارگذاری می‌شود، رنگ‌های تیره‌ای را که از فایل‌های قدیمی باقی مانده‌اند هم اصلاح می‌کند. */
+
+/* Shared motion inspired by the teammate's hover transitions; intentionally restrained. */
+:root {
+  --legacy-motion-fast: 160ms ease;
+  --legacy-motion-soft: 240ms ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .legacy-reveal {
+    transform: translateY(10px);
+    transition-duration: 380ms;
+  }
+  html
+    body
+    :is(
+      .role-welcome,
+      .role-stat-card,
+      .role-info-card,
+      .admin-card,
+      .admin-panel,
+      .admin-stat,
+      .profile-card,
+      .asset-card,
+      .transfer-card,
+      .friend-summary-item,
+      .guide-role,
+      .guide-shared,
+      .request-panel,
+      .document-card,
+      .certificate-card,
+      .feature-card
+    ) {
+    transition:
+      transform var(--legacy-motion-soft),
+      box-shadow var(--legacy-motion-soft),
+      border-color var(--legacy-motion-fast),
+      background-color var(--legacy-motion-fast);
+  }
+  html
+    body
+    :is(
+      .role-stat-card,
+      .role-info-card,
+      .admin-card,
+      .admin-panel,
+      .profile-card,
+      .asset-card,
+      .transfer-card,
+      .friend-summary-item,
+      .guide-role,
+      .guide-shared,
+      .request-panel,
+      .document-card,
+      .certificate-card,
+      .feature-card
+    ):hover {
+    transform: translateY(-2px);
+  }
+  html
+    body
+    :is(.role-actions a, .quick-action, .primary-button, .secondary-button) {
+    transition:
+      transform var(--legacy-motion-fast),
+      box-shadow var(--legacy-motion-fast),
+      background-color var(--legacy-motion-fast);
+  }
+  html body :is(.role-actions a, .quick-action):hover {
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body *,
+  html body *::before,
+  html body *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Friend design adapted to LEGACY's real role-aware dashboard and live data. */
+.role-dashboard .role-welcome {
+  position: relative;
+  overflow: hidden;
+  border-left: 3px solid #d6b36b;
+  background:
+    radial-gradient(
+      circle at 88% 35%,
+      rgba(214, 179, 107, 0.13),
+      transparent 27%
+    ),
+    linear-gradient(115deg, #142238, #101a2b);
+}
+.role-dashboard .role-welcome::after {
+  content: "L";
+  position: absolute;
+  right: clamp(18px, 5vw, 70px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border: 1px solid rgba(214, 179, 107, 0.2);
+  border-radius: 50%;
+  color: rgba(214, 179, 107, 0.22);
+  font:
+    700 66px Georgia,
+    serif;
+  pointer-events: none;
+}
+.role-dashboard .role-welcome > * {
+  position: relative;
+  z-index: 1;
+}
+.role-dashboard .role-stat-card {
+  position: relative;
+  overflow: hidden;
+  border-top: 2px solid rgba(214, 179, 107, 0.55);
+}
+.role-dashboard .role-actions a {
+  min-height: 42px;
+  background: #18283e;
+}
+.role-dashboard .role-actions a:hover {
+  border-color: #d6b36b;
+  background: #20334d;
+}
+
+/* Adapted Rule Summary: all figures come from the selected asset's actual saved rules. */
+.friend-rule-summary {
+  margin: 18px 0 22px;
+  padding: 24px;
+  border: 1px solid #293950;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #121f32, #0e192a);
+  color: #eef2f8;
+}
+.friend-summary-heading h2 {
+  margin: 5px 0 7px;
+  color: #f1f3f8;
+  font-size: 19px;
+}
+.friend-summary-heading > p:last-child {
+  color: #aab6c8;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.friend-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.friend-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #2d3d54;
+  border-radius: 11px;
+  background: #17253a;
+}
+.friend-summary-icon {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: #e8c47e;
+  background: rgba(214, 179, 107, 0.13);
+  font-size: 19px;
+}
+.friend-summary-item strong {
+  display: block;
+  color: #f0c77e;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+.friend-summary-item p {
+  margin: 4px 0 0;
+  color: #aab6c8;
+  font-size: 11px;
+  line-height: 1.45;
+}
+@media (max-width: 950px) {
+  .friend-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .friend-summary-grid {
+    grid-template-columns: 1fr;
+  }
+  .friend-rule-summary {
+    padding: 17px;
+  }
+}
+
+/* در حالت روشن، پنل‌ها، متن‌ها، فرم‌ها و منوها رنگ‌بندی خوانا و هماهنگی دارند. */
+html[data-theme="light"] body {
+  background: #f3f5f8 !important;
+  color: #172334 !important;
+}
+html[data-theme="light"]
+  body
+  :is(
+    .dashboard-layout,
+    .admin-layout,
+    .main-content,
+    .admin-main,
+    .role-dashboard,
+    .guide-main,
+    .transfer-workspace,
+    .admin-profile-main,
+    .workspace,
+    .content-area,
+    .page-content,
+    .page-wrapper
+  ) {
+  background-color: #f3f5f8 !important;
+  color: #172334 !important;
+}
+html[data-theme="light"]
+  body
+  :is(
+    .role-welcome,
+    .role-stat-card,
+    .role-info-card,
+    .admin-top,
+    .admin-panel,
+    .admin-card,
+    .admin-stat,
+    .admin-stat-card,
+    .table-wrap,
+    .table-wrapper,
+    .table-container,
+    .table-responsive,
+    .account-summary,
+    .detail-row,
+    .profile-right,
+    .signout-card,
+    .allocation-summary,
+    .allocation-stats,
+    .assets-table,
+    .request-user-card,
+    .request-table-wrap,
+    .request-panel,
+    .request-section-heading,
+    .request-form-group,
+    .request-message-group,
+    .workspace-card,
+    .workspace-form,
+    .workspace-grid,
+    .record-list,
+    .guide-role,
+    .guide-role-note,
+    .guide-shared,
+    .guide-caution,
+    .certificate,
+    .certificate-card,
+    .certificate-content,
+    .create-rule-card,
+    .asset-content,
+    .asset-option,
+    .asset-picker-card,
+    .lawyer-invite-card,
+    .transfer-flow-preview,
+    .transfer-note,
+    .transfer-feedback,
+    .condition-group,
+    .progress-step,
+    .activation-token-box,
+    .empty-state,
+    .empty-message,
+    .message,
+    .friend-rule-summary,
+    .friend-summary-item,
+    .role-dashboard-footer,
+    .profile-card,
+    .asset-card,
+    .beneficiary-card,
+    .document-card,
+    .document-item,
+    .request-card,
+    .request-detail,
+    .form-section,
+    .list-section,
+    .upload-card
+  ) {
+  background: #ffffff !important;
+  color: #172334 !important;
+  border-color: #d7dee8 !important;
+  box-shadow: 0 6px 20px rgba(25, 40, 60, 0.055) !important;
+}
+html[data-theme="light"]
+  body
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    label,
+    li,
+    td,
+    th,
+    strong,
+    small,
+    legend,
+    summary,
+    dt,
+    dd,
+    figcaption,
+    caption,
+    .role-chip span,
+    .role-stat-card span,
+    .role-stat-card small,
+    .role-info-card > p,
+    .dashboard-message,
+    .friend-summary-heading h2,
+    .friend-summary-heading p,
+    .friend-summary-item p,
+    .friend-summary-item strong,
+    .transfer-page-heading p,
+    .transfer-explainer li span,
+    .transfer-note,
+    .field-help,
+    .read-only-note,
+    .page-intro > p:last-child,
+    .rule-option small,
+    .assigned-lawyer,
+    .profile-label,
+    .profile-value,
+    .admin-label,
+    .admin-description
+  ) {
+  color: #26364b !important;
+}
+html[data-theme="light"]
+  body
+  :is(.eyebrow, .sidebar-label, .role-dashboard .eyebrow) {
+  color: #79551d !important;
+}
+html[data-theme="light"]
+  body
+  :is(
+    .muted,
+    .text-muted,
+    .subtitle,
+    .helper-text,
+    .form-hint,
+    .section-subtitle,
+    .description,
+    .sidebar-bottom,
+    .auth-footer,
+    .auth-card-status,
+    .empty-state p,
+    .empty-message,
+    .guide-caution p
+  ) {
+  color: #536174 !important;
+}
+html[data-theme="light"] body :is(input, select, textarea, #statusFilter) {
+  background: #ffffff !important;
+  color: #172334 !important;
+  border: 1px solid #bdc8d6 !important;
+  box-shadow: none !important;
+}
+html[data-theme="light"] body :is(input, textarea)::placeholder {
+  color: #68778b !important;
+  opacity: 1 !important;
+}
+html[data-theme="light"] body select option {
+  background: #ffffff !important;
+  color: #172334 !important;
+}
+html[data-theme="light"]
+  body
+  :is(
+    button,
+    .primary-button,
+    .auth-submit,
+    .profile-button,
+    .btn-primary,
+    button.primary,
+    .primary-btn
+  ) {
+  color: #172334 !important;
+  border-color: #b98b3e !important;
+}
+html[data-theme="light"]
+  body
+  :is(.secondary-button, .btn-secondary, button.secondary, .secondary-btn) {
+  background: #edf1f6 !important;
+  color: #172334 !important;
+  border-color: #cbd5e1 !important;
+}
+html[data-theme="light"]
+  body
+  :is(a, .nav-link, .sidebar-nav a, .role-profile-link) {
+  color: #34445a;
+}
+html[data-theme="light"] body :is(.sidebar, .admin-sidebar) {
+  background: #ffffff !important;
+  color: #172334 !important;
+  border-color: #d7dee8 !important;
+}
+html[data-theme="light"]
+  body
+  :is(.sidebar, .admin-sidebar)
+  :is(a, p, span, small, strong, h1, h2, h3) {
+  color: #34445a !important;
+}
+html[data-theme="light"]
+  body
+  :is(
+    .sidebar-nav a.active,
+    .sidebar-nav a:hover,
+    .nav-link.active,
+    .role-actions a
+  ) {
+  background: #edf1f6 !important;
+  color: #172334 !important;
+}
+html[data-theme="light"] body :is(table, thead, tbody, tr, th, td) {
+  background-color: #ffffff !important;
+  color: #26364b !important;
+  border-color: #e1e6ed !important;
+}
+html[data-theme="light"] body :is(thead, th) {
+  background: #edf1f6 !important;
+  color: #26364b !important;
+}
+html[data-theme="light"]
+  body
+  :is(.status-rejected, .error, .alert-danger, .text-danger) {
+  color: #a32020 !important;
+}
+html[data-theme="light"]
+  body
+  :is(
+    .status-approved,
+    .status-executed,
+    .success,
+    .alert-success,
+    .text-success
+  ) {
+  color: #17633a !important;
+}
+html[data-theme="light"]
+  body
+  :is(
+    .status-pending,
+    .status-review,
+    .warning,
+    .alert-warning,
+    .text-warning
+  ) {
+  color: #79500d !important;
+}
+html[data-theme="light"] body :is(.mainfooter, .role-dashboard-footer) {
+  background: #edf1f6 !important;
+  color: #536174 !important;
+}
+
+/* Landing and authentication screens retain their own layouts but use the same readable palette. */
+html[data-theme="light"]
+  body
+  :is(.herosection, .auth-page, .auth-container, .auth-story) {
+  color: #172334 !important;
+}
+html[data-theme="light"]
+  body
+  :is(
+    .herosection .hero-content h1,
+    .herosection .hero-description,
+    .auth-story h1,
+    .auth-story-copy,
+    .auth-trust-note,
+    .auth-benefit strong,
+    .auth-benefit small
+  ) {
+  color: #26364b !important;
+}
+html[data-theme="light"] body :is(.auth-card, .auth-benefit, .feature-card) {
+  background: #ffffff !important;
+  color: #172334 !important;
+  border-color: #d7dee8 !important;
+}
+html[data-theme="light"]
+  body
+  :is(
+    .auth-card h1,
+    .auth-card h2,
+    .auth-card p,
+    .auth-card label,
+    .feature-card h3,
+    .feature-card p
+  ) {
+  color: #26364b !important;
+}
+html[data-theme="light"] .friend-rule-summary .eyebrow {
+  color: #79551d !important;
+}
+
+/* کامپوننت‌های قدیمی با کلاس‌های اختصاصی هم در حالت روشن پس‌زمینه مناسبی می‌گیرند. */
+html[data-theme="light"]
+  body
+  :is(
+    .dashboard-card,
+    .dashboard-panel,
+    .overview-card,
+    .summary-card,
+    .summary-item,
+    .rule-summary-card,
+    .active-rule-item,
+    .empty-rules,
+    .record-item,
+    .action-pill,
+    .beneficiary,
+    .beneficiary-item,
+    .assigned-lawyer,
+    .asset-row,
+    .asset-content,
+    .asset-option,
+    .allocation-card,
+    .assignment-card,
+    .upload-card,
+    .document-row,
+    .request-detail,
+    .request-table-wrap,
+    .request-table-wrap thead,
+    .request-table-wrap tbody tr,
+    .profile-avatar,
+    .activation-token-box,
+    #lawyerTokenBox,
+    .auth-benefit,
+    .auth-tabs,
+    .auth-tabs button,
+    .auth-header,
+    .search-box,
+    .admin-role-layout .panel
+  ) {
+  background-color: #ffffff !important;
+  color: #26364b !important;
+  border-color: #d7dee8 !important;
+}
+html[data-theme="light"]
+  body
+  :is(
+    .dashboard-card,
+    .dashboard-panel,
+    .overview-card,
+    .summary-card,
+    .summary-item,
+    .rule-summary-card,
+    .active-rule-item,
+    .empty-rules,
+    .record-item,
+    .action-pill,
+    .beneficiary,
+    .beneficiary-item,
+    .assigned-lawyer,
+    .asset-row,
+    .asset-content,
+    .asset-option,
+    .allocation-card,
+    .assignment-card,
+    .upload-card,
+    .document-row,
+    .request-detail,
+    .profile-avatar,
+    .activation-token-box,
+    #lawyerTokenBox,
+    .search-box,
+    .admin-role-layout .panel
+  )
+  :is(h1, h2, h3, h4, p, span, strong, small, label) {
+  color: #26364b !important;
+}
+html[data-theme="light"]
+  body
+  :is(
+    .search-box input,
+    .admin-top button,
+    .next-button,
+    .gold-button,
+    .create-rule-btn,
+    .active-btn,
+    .action-btn,
+    .action-pill,
+    .profile-button,
+    .logout-button
+  ) {
+  background: #edf1f6 !important;
+  color: #26364b !important;
+  border-color: #cbd5e1 !important;
+}
+html[data-theme="light"]
+  body
+  :is(
+    .next-button,
+    .create-rule-btn,
+    .active-btn,
+    .gold-button,
+    .primary-button,
+    .auth-submit
+  ) {
+  background: #d9b777 !important;
+  color: #172334 !important;
+  border-color: #b98b3e !important;
+}
+html[data-theme="light"]
+  body
+  :is(.delete-record, .logout-button, .action-btn.delete, .delete-button) {
+  background: #fff1f1 !important;
+  color: #9c2727 !important;
+  border-color: #e6bcbc !important;
+}
+html[data-theme="light"] body :is(.profile-avatar, .user-avatar) {
+  color: #172334 !important;
+}
+html[data-theme="light"] body :is(.circle-inner, .chart-center, .donut-center) {
+  background: #ffffff !important;
+  color: #172334 !important;
+}
+html[data-theme="light"]
+  body
+  :is(.circle-inner, .chart-center, .donut-center)
+  strong,
+html[data-theme="light"]
+  body
+  :is(.circle-inner, .chart-center, .donut-center)
+  small {
+  color: #172334 !important;
+}
+html[data-theme="light"]
+  body
+  :is(.activation-token-box code, #lawyerTokenBox code) {
+  background: #f1f4f8 !important;
+  color: #65491c !important;
+}
+html[data-theme="light"]
+  body
+  :is(
+    #message,
+    #loadingMessage,
+    #lawyerInviteMessage,
+    #dashboardMessage,
+    .transfer-feedback,
+    .request-message,
+    .form-message
+  ) {
+  color: #536174 !important;
+}
+html[data-theme="light"]
+  body
+  :is(
+    .eyebrow,
+    .summary-heading-icon,
+    .security-icon,
+    .stat-icon,
+    .overview-icon
+  ) {
+  color: #79551d !important;
+}
+
+/* پس‌زمینه‌های معنایی و کارت‌های قدیمی هم در حالت روشن کنتراست مناسبی دارند. */
+html[data-theme="light"]
+  body
+  :is(
+    .dashboard-hero,
+    .transfer-hero,
+    .loginsection,
+    .registersection,
+    .share-card,
+    .assets-card,
+    .value-card
+  ) {
+  background: #ffffff !important;
+  color: #172334 !important;
+  border-color: #d7dee8 !important;
+}
+html[data-theme="light"]
+  body
+  :is(.dashboard-hero, .transfer-hero)
+  :is(h1, h2, h3, p, span, strong) {
+  color: #26364b !important;
+}
+html[data-theme="light"] body :is(.progress-track) {
+  background: #e4eaf1 !important;
+}
+html[data-theme="light"] body :is(.beneficiary-avatar, .security-shield) {
+  background: #edf1f6 !important;
+  color: #79551d !important;
+}
+html[data-theme="light"]
+  body
+  :is(
+    .summary-icon,
+    .compliance-icon,
+    .active-rules-icon,
+    .pending-icon,
+    .info-icon,
+    .success-icon,
+    .green,
+    .blue,
+    .orange
+  ) {
+  border-color: #d7dee8 !important;
+}
+html[data-theme="light"]
+  body
+  :is(.compliance-icon, .active-rules-icon, .success-icon, .green) {
+  background: #e7f4ec !important;
+  color: #17633a !important;
+}
+html[data-theme="light"] body :is(.info-icon, .blue) {
+  background: #e8f1ff !important;
+  color: #1d4d87 !important;
+}
+html[data-theme="light"]
+  body
+  :is(.pending-icon, .orange, .status-under-review) {
+  background: #fff4df !important;
+  color: #79500d !important;
+}
+html[data-theme="light"]
+  body
+  :is(.rule-status.active, .status-approved, .status-executed) {
+  background: #e7f4ec !important;
+  color: #17633a !important;
+}
+html[data-theme="light"] body :is(.rule-status.inactive, .status-rejected) {
+  background: #f1f4f8 !important;
+  color: #536174 !important;
+}
+html[data-theme="light"] body :is(.status-under-review) {
+  border-color: #e8d3a6 !important;
+}

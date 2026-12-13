@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080d16" />
+    <title>Login | LEGACY</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+    <link rel="stylesheet" href="css/ui-enhancements.css" />
+    <link rel="stylesheet" href="css/contrast-fixes.css?v=20261212-1" />
+  </head>
+  <body class="auth-page">
+    <header class="auth-header">
+      <a href="index.html" class="auth-logo">LEGACY<span>.</span></a>
+      <a href="index.html" class="home-link">Home</a>
+    </header>
+
+    <main class="auth-container">
+      <div class="auth-shell">
+        <section class="auth-story" aria-labelledby="authStoryTitle">
+          <p class="auth-story-kicker">PRIVATE DIGITAL INHERITANCE</p>
+          <div class="auth-emblem" aria-hidden="true"><span>L</span></div>
+          <h1 id="authStoryTitle">
+            Protect your legacy.<br /><span>Give tomorrow clarity.</span>
+          </h1>
+          <p class="auth-story-copy">
+            A private space to organize what matters, define who it is meant
+            for, and make your wishes easier to understand and follow.
+          </p>
+          <div class="auth-benefits" aria-label="Platform highlights">
+            <div class="auth-benefit">
+              <span class="auth-benefit-number">01</span>
+              <div>
+                <strong>Controlled access</strong
+                ><small>Permissions by role</small>
+              </div>
+            </div>
+            <div class="auth-benefit">
+              <span class="auth-benefit-number">02</span>
+              <div>
+                <strong>Clear instructions</strong
+                ><small>Structured transfer rules</small>
+              </div>
+            </div>
+            <div class="auth-benefit">
+              <span class="auth-benefit-number">03</span>
+              <div>
+                <strong>Accountability</strong
+                ><small>Traceable activity history</small>
+              </div>
+            </div>
+            <div class="auth-benefit">
+              <span class="auth-benefit-number">04</span>
+              <div>
+                <strong>Private workspace</strong
+                ><small>Your records in one place</small>
+              </div>
+            </div>
+          </div>
+          <p class="auth-trust-note">
+            <span aria-hidden="true">✦</span>Plan with care. Preserve with
+            clarity.
+          </p>
+        </section>
+
+        <section class="auth-card" aria-labelledby="authTitle">
+          <div class="auth-card-topline">
+            <span class="auth-card-mark">LEGACY ACCESS</span>
+            <span class="auth-card-status">Secure workspace</span>
+          </div>
+          <div class="auth-heading">
+            <span class="eyebrow">YOUR LEGACY STARTS HERE</span>
+            <h1 id="authTitle">Welcome to LEGACY</h1>
+            <p>Manage what matters. Protect what comes next.</p>
+          </div>
+
+          <div
+            class="auth-tabs"
+            id="authTabs"
+            role="tablist"
+            aria-label="Account access"
+          >
+            <button
+              type="button"
+              id="loginTab"
+              class="active"
+              role="tab"
+              aria-selected="true"
+            >
+              Login
+            </button>
+            <button
+              type="button"
+              id="registerTab"
+              role="tab"
+              aria-selected="false"
+            >
+              Register
+            </button>
+          </div>
+
+          <form id="loginForm" autocomplete="on">
+            <label for="loginEmail">Email Address</label>
+            <input
+              type="email"
+              id="loginEmail"
+              name="email"
+              placeholder="Enter your email"
+              autocomplete="username"
+              inputmode="email"
+              required
+            />
+            <label for="loginPassword">Password</label>
+            <input
+              type="password"
+              id="loginPassword"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+            <button type="submit" class="auth-submit">
+              Login to Your Account
+            </button>
+          </form>
+
+          <form id="registerForm" autocomplete="on" hidden>
+            <label for="registerName">Full Name</label>
+            <input
+              type="text"
+              id="registerName"
+              name="name"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              required
+            />
+            <label for="registerEmail">Email Address</label>
+            <input
+              type="email"
+              id="registerEmail"
+              name="email"
+              placeholder="Enter your email"
+              autocomplete="email"
+              inputmode="email"
+              required
+            />
+            <label for="registerPassword">Password</label>
+            <input
+              type="password"
+              id="registerPassword"
+              name="new-password"
+              placeholder="At least 10 characters"
+              minlength="10"
+              autocomplete="new-password"
+              required
+            />
+            <button type="submit" class="auth-submit">Create Account</button>
+          </form>
+
+          <p id="authMessage" role="status" aria-live="polite"></p>
+          <div class="auth-footer">
+            LEGACY. Protect what matters. Plan what comes next.
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="js/ui-enhancements.js" defer></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>

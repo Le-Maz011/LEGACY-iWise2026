@@ -1,0 +1,216 @@
+.create-rule-intro {
+  margin: 35px 0 30px;
+}
+
+.create-rule-intro .eyebrow {
+  color: #c5a45e;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.create-rule-intro h2 {
+  color: #e8e8ed;
+  font-size: 25px;
+  margin: 12px 0;
+}
+
+.create-rule-intro p {
+  color: #9299a8;
+  font-size: 14px;
+}
+
+PROGRESS / .progress-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 40px 0;
+  max-width: 850px;
+}
+
+.progress-step {
+  text-align: center;
+  min-width: 75px;
+}
+
+.progress-step span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin: auto;
+  border-radius: 50%;
+  border: 1px solid #51596a;
+  color: #9299a8;
+  font-size: 13px;
+}
+
+.progress-step.active span {
+  background: #c5a45e;
+  border-color: #c5a45e;
+  color: #101a2b;
+}
+
+.progress-step p {
+  color: #9299a8;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.progress-step.active p {
+  color: #c5a45e;
+}
+
+.progress-line {
+  height: 1px;
+  background: #414b5d;
+  flex: 1;
+  margin: 0 8px 22px;
+}
+
+MAIN CARD / .create-rule-card {
+  background: #182438;
+  border: 1px solid rgba(197, 164, 94, 0.18);
+  border-radius: 14px;
+  padding: 30px;
+  max-width: 850px;
+}
+
+.create-rule-card h2 {
+  color: #e8e8ed;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.create-rule-card > p {
+  color: #9299a8;
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+
+ASSET OPTIONS / .asset-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.asset-option {
+  cursor: pointer;
+}
+
+.asset-option input {
+  display: none;
+}
+
+.asset-content {
+  background: #202e43;
+  border: 1px solid #35445a;
+  border-radius: 10px;
+  padding: 22px 15px;
+  min-height: 125px;
+  transition: 0.3s;
+}
+
+.asset-content:hover {
+  border-color: #c5a45e;
+}
+
+.asset-option input:checked + .asset-content {
+  border: 1px solid #c5a45e;
+  background: rgba(197, 164, 94, 0.09);
+  box-shadow: 0 0 12px rgba(197, 164, 94, 0.08);
+}
+
+.asset-icon {
+  color: #c5a45e;
+  font-size: 25px;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.asset-content h3 {
+  color: #e8e8ed;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.asset-content p {
+  color: #9299a8;
+  font-size: 11px;
+}
+
+BUTTONS / .create-rule-actions {
+  max-width: 850px;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+}
+
+.back-button,
+.next-button {
+  padding: 12px 25px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.back-button {
+  background: transparent;
+  border: 1px solid #46536a;
+  color: #d0d4dc;
+}
+
+.back-button:hover {
+  border-color: #c5a45e;
+  color: #c5a45e;
+}
+
+.next-button {
+  background: linear-gradient(135deg, #d4b36b, #b8954b);
+  border: none;
+  color: #101a2b;
+  font-weight: 600;
+}
+
+.next-button:hover {
+  box-shadow: 0 4px 15px rgba(197, 164, 94, 0.2);
+  transform: translateY(-2px);
+}
+
+FOOTER / .create-rule-page footer,
+.main-content footer {
+  color: #747f91;
+  font-size: 11px;
+  text-align: center;
+  margin-top: 55px;
+}
+
+@media (max-width: 700px) {
+  .asset-options {
+    grid-template-columns: 1fr;
+  }
+
+  .create-rule-card {
+    padding: 20px;
+  }
+
+  .progress-step {
+    min-width: 48px;
+  }
+
+  .progress-step p {
+    font-size: 10px;
+  }
+
+  .progress-line {
+    margin-left: 3px;
+    margin-right: 3px;
+  }
+
+  .progress-step span {
+    width: 35px;
+    height: 35px;
+  }
+}

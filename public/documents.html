@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documents | LEGACY</title>
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/workspace.css" />
+    <link rel="stylesheet" href="css/sidebar.css" />
+    <link rel="stylesheet" href="css/ui-enhancements.css" />
+    <link rel="stylesheet" href="css/contrast-fixes.css?v=20261212-1" />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <a href="index.html" class="logo">LEGACY<span>.</span></a>
+        <p class="sidebar-label">WORKSPACE</p>
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-link"
+            ><span aria-hidden="true">▦</span>Dashboard</a
+          >
+          <a href="assets.html" class="nav-link"
+            ><span aria-hidden="true">◇</span>My Assets</a
+          >
+          <a href="beneficiaries.html" class="nav-link"
+            ><span aria-hidden="true">♧</span>Beneficiaries</a
+          >
+          <a href="transfers.html" class="nav-link"
+            ><span aria-hidden="true">⇄</span>Transfer Rules</a
+          >
+          <a href="requests.html" class="nav-link"
+            ><span aria-hidden="true">⇄</span>Requests</a
+          >
+          <a href="documents.html" class="nav-link active"
+            ><span aria-hidden="true">▤</span>Documents</a
+          >
+          <a href="audit.html" class="nav-link"
+            ><span aria-hidden="true">◷</span>Audit Log</a
+          >
+          <a href="profile.html" class="nav-link"
+            ><span aria-hidden="true">◎</span>My Profile</a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <p>LEGACY</p>
+          <span>Protecting what matters.</span>
+        </div>
+      </aside>
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">LEGACY WORKSPACE</p>
+            <h2>Documents</h2>
+          </div>
+        </header>
+
+        <section class="workspace-intro">
+          <p class="eyebrow">YOUR RECORDS</p>
+          <h1>Important Documents</h1>
+          <p>
+            Keep a structured record of documents connected to your digital and
+            physical assets.
+          </p>
+        </section>
+        <section class="workspace-grid">
+          <article class="workspace-card" id="documentFormCard">
+            <div class="card-heading">
+              <h3>Add a document record</h3>
+              <p>
+                Save its details and, if available, a secure reference link.
+              </p>
+            </div>
+            <form id="documentForm" class="workspace-form">
+              <label for="documentTitle">Document title</label>
+              <input
+                id="documentTitle"
+                maxlength="120"
+                placeholder="e.g. Property ownership deed"
+                required
+              />
+              <label for="documentAsset">Related asset (optional)</label>
+              <select id="documentAsset">
+                <option value="">General document</option>
+              </select>
+              <label for="documentType">Document type</label>
+              <select id="documentType">
+                <option>Supporting</option>
+                <option>Death Certificate</option>
+                <option>Identity</option>
+                <option>Property</option>
+                <option>Financial</option>
+                <option>Legal</option>
+                <option>Insurance</option>
+                <option>Other</option>
+              </select>
+              <label for="documentRequest"
+                >Related request ID (for beneficiary supporting
+                documents)</label
+              >
+              <input
+                id="documentRequest"
+                type="number"
+                min="1"
+                placeholder="Optional request number"
+              />
+              <label for="documentFile"
+                >Upload file (PDF, JPG or PNG; maximum 5 MB)</label
+              >
+              <input
+                id="documentFile"
+                type="file"
+                accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+              />
+              <label for="documentDescription">Description</label>
+              <textarea
+                id="documentDescription"
+                rows="3"
+                placeholder="Add useful context (optional)"
+              ></textarea>
+              <label for="referenceUrl"
+                >External document link (optional, metadata records only)</label
+              >
+              <input id="referenceUrl" type="url" placeholder="https://..." />
+              <button class="primary-button" type="submit">
+                Save / Upload Document
+              </button>
+              <p
+                id="documentFormMessage"
+                class="form-message"
+                role="status"
+              ></p>
+            </form>
+          </article>
+          <article class="workspace-card">
+            <div class="card-heading">
+              <h3>Document register</h3>
+              <p id="documentCount">Loading records...</p>
+            </div>
+            <div id="documentsList" class="record-list"></div>
+            <div id="documentsEmpty" class="empty-state" hidden>
+              No document records yet. Add your first record.
+            </div>
+          </article>
+        </section>
+
+        <p id="pageMessage" class="workspace-message" role="status"></p>
+        <footer>LEGACY © 2026 — Digital Inheritance Management</footer>
+      </main>
+    </div>
+    <script src="js/ui-enhancements.js" defer></script>
+    <script src="js/documents.js"></script>
+    <script src="js/role-navigation.js" defer></script>
+  </body>
+</html>

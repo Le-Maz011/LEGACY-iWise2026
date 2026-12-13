@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Requests | LEGACY</title>
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/requests.css" />
+    <script src="js/ui-enhancements.js" defer></script>
+    <script src="js/requests.js" defer></script>
+    <link rel="stylesheet" href="css/sidebar.css" />
+    <link rel="stylesheet" href="css/ui-enhancements.css" />
+    <link rel="stylesheet" href="css/contrast-fixes.css?v=20261212-1" />
+  </head>
+
+  <body>
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <a href="index.html" class="logo">LEGACY<span>.</span></a>
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-link"
+            ><span aria-hidden="true">▦</span>Dashboard</a
+          >
+          <a href="assets.html" class="nav-link"
+            ><span aria-hidden="true">◇</span>My Assets</a
+          >
+          <a href="beneficiaries.html" class="nav-link"
+            ><span aria-hidden="true">♧</span>Beneficiaries</a
+          >
+          <a href="transfers.html" class="nav-link"
+            ><span aria-hidden="true">⇄</span>Transfer Rules</a
+          >
+          <a href="requests.html" class="nav-link active"
+            ><span aria-hidden="true">⇄</span>Requests</a
+          >
+          <a href="documents.html" class="nav-link"
+            ><span aria-hidden="true">▤</span>Documents</a
+          >
+          <a href="audit.html" class="nav-link"
+            ><span aria-hidden="true">◷</span>Audit Log</a
+          >
+          <a href="profile.html" class="nav-link"
+            ><span aria-hidden="true">◎</span>My Profile</a
+          >
+        </nav>
+
+        <div class="sidebar-bottom">
+          <p>LEGACY</p>
+          <span>Protecting what matters.</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">MANAGEMENT</p>
+            <h1>Requests</h1>
+          </div>
+        </header>
+
+        <section class="requests-intro">
+          <div>
+            <p class="eyebrow">TRANSFER WORKFLOW</p>
+            <h2>Manage Requests</h2>
+            <p>Review, verify, and track asset-related inheritance requests.</p>
+          </div>
+          <div class="request-user-card">
+            <span>ACCOUNT</span>
+            <strong id="userName">Loading...</strong>
+            <small id="userRole">Loading...</small>
+          </div>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat-card">
+            <p>Total Requests</p>
+            <h2 id="totalRequests">0</h2>
+            <span>All submitted requests</span>
+          </article>
+          <article class="stat-card">
+            <p>Pending</p>
+            <h2 id="pendingRequests">0</h2>
+            <span>Awaiting review</span>
+          </article>
+          <article class="stat-card">
+            <p>Approved</p>
+            <h2 id="approvedRequests">0</h2>
+            <span>Approved requests</span>
+          </article>
+          <article class="stat-card">
+            <p>Rejected</p>
+            <h2 id="rejectedRequests">0</h2>
+            <span>Rejected requests</span>
+          </article>
+        </section>
+
+        <section class="request-panel" id="createRequestSection">
+          <div class="request-section-heading">
+            <div>
+              <p class="eyebrow">BENEFICIARY ACTION</p>
+              <h2>Create a Request</h2>
+              <p>Submit a request concerning an asset assigned to you.</p>
+            </div>
+          </div>
+
+          <form id="requestForm">
+            <div class="request-form-grid">
+              <div class="request-form-group">
+                <label for="assetId">Asset ID</label>
+                <input
+                  type="number"
+                  id="assetId"
+                  name="asset_id"
+                  placeholder="Enter asset ID"
+                  min="1"
+                  required
+                />
+              </div>
+              <div class="request-form-group request-message-group">
+                <label for="requestMessage">Request Details</label>
+                <textarea
+                  id="requestMessage"
+                  name="message"
+                  placeholder="Explain the purpose of your request..."
+                  rows="4"
+                  maxlength="1000"
+                  required
+                ></textarea>
+              </div>
+            </div>
+            <button type="submit" id="submitRequestBtn" class="primary-button">
+              Submit Request
+            </button>
+            <p id="formMessage" class="form-message" role="status"></p>
+          </form>
+        </section>
+
+        <section class="request-panel">
+          <div class="request-section-heading request-table-heading">
+            <div>
+              <p class="eyebrow">REQUEST REGISTER</p>
+              <h2>All Requests</h2>
+              <p>View and manage submitted requests.</p>
+            </div>
+            <label class="filter-label" for="statusFilter"
+              >Filter
+              <select id="statusFilter">
+                <option value="all">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Executed">Executed</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="request-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Asset</th>
+                  <th>Beneficiary</th>
+                  <th>Request</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="requestsTableBody">
+                <tr>
+                  <td colspan="7" class="empty-message">Loading requests...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <footer>LEGACY © 2026 — Digital Inheritance Management</footer>
+      </main>
+    </div>
+    <script src="js/role-navigation.js" defer></script>
+  </body>
+</html>

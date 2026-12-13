@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Create Transfer Rule | LEGACY</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/sidebar.css" />
+    <link rel="stylesheet" href="css/create-transfer-rule.css" />
+    <link rel="stylesheet" href="css/ui-enhancements.css" />
+    <link rel="stylesheet" href="css/contrast-fixes.css?v=20261212-1" />
+  </head>
+
+  <body>
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <a href="index.html" class="logo"> LEGACY<span>.</span> </a>
+
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-link"
+            ><span aria-hidden="true">▦</span>Dashboard</a
+          >
+          <a href="assets.html" class="nav-link"
+            ><span aria-hidden="true">◇</span>My Assets</a
+          >
+          <a href="beneficiaries.html" class="nav-link"
+            ><span aria-hidden="true">♧</span>Beneficiaries</a
+          >
+          <a href="transfers.html" class="nav-link active"
+            ><span aria-hidden="true">⇄</span>Transfer Rules</a
+          >
+          <a href="requests.html" class="nav-link"
+            ><span aria-hidden="true">⇄</span>Requests</a
+          >
+          <a href="documents.html" class="nav-link"
+            ><span aria-hidden="true">▤</span>Documents</a
+          >
+          <a href="audit.html" class="nav-link"
+            ><span aria-hidden="true">◷</span>Audit Log</a
+          >
+          <a href="profile.html" class="nav-link"
+            ><span aria-hidden="true">◎</span>My Profile</a
+          >
+        </nav>
+
+        <div class="sidebar-bottom">
+          <p>LEGACY</p>
+          <span>Protecting what matters.</span>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">INHERITANCE MANAGEMENT</p>
+            <h1>Create Transfer Rule</h1>
+          </div>
+        </header>
+
+        <section class="create-rule-intro">
+          <p class="eyebrow">NEW TRANSFER RULE</p>
+
+          <h2>Configure Your Transfer</h2>
+
+          <p>
+            Define how and when your assets should be transferred to your
+            beneficiaries.
+          </p>
+        </section>
+
+        <!-- Progress steps -->
+        <section class="progress-container">
+          <div class="progress-step active">
+            <span>01</span>
+            <p>Asset</p>
+          </div>
+
+          <div class="progress-line"></div>
+
+          <div class="progress-step">
+            <span>02</span>
+            <p>Conditions</p>
+          </div>
+
+          <div class="progress-line"></div>
+
+          <div class="progress-step">
+            <span>03</span>
+            <p>Approval Flow</p>
+          </div>
+
+          <div class="progress-line"></div>
+
+          <div class="progress-step">
+            <span>04</span>
+            <p>Review</p>
+          </div>
+        </section>
+
+        <!-- Asset selection -->
+        <section class="create-rule-card">
+          <h2>Select Your Asset</h2>
+
+          <p>
+            Choose the asset for which you want to create a new transfer rule.
+          </p>
+
+          <div class="asset-options">
+            <label class="asset-option">
+              <input type="radio" name="asset" value="house" />
+
+              <div class="asset-content">
+                <span class="asset-icon">⌂</span>
+                <div>
+                  <h3>Real Estate</h3>
+                  <p>House, apartment or property</p>
+                </div>
+              </div>
+            </label>
+
+            <label class="asset-option">
+              <input type="radio" name="asset" value="vehicle" />
+
+              <div class="asset-content">
+                <span class="asset-icon">◇</span>
+                <div>
+                  <h3>Vehicle</h3>
+                  <p>Car or other vehicles</p>
+                </div>
+              </div>
+            </label>
+
+            <label class="asset-option">
+              <input type="radio" name="asset" value="financial" />
+
+              <div class="asset-content">
+                <span c lass="asset-icon">$</span>
+                <div>
+                  <h3>Financial Assets</h3>
+                  <p>Bank accounts and investments</p>
+                </div>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- Buttons -->
+        <div class="create-rule-actions">
+          <button
+            type="button"
+            class="back-button"
+            onclick="window.location.href = 'transfers.html'"
+          >
+            ← Back
+          </button>
+
+          <button type="button" class="next-button" id="nextRuleStep">
+            Next Step →
+          </button>
+        </div>
+
+        <footer>LEGACY ©️ 2026 — Digital Inheritance Management</footer>
+      </main>
+    </div>
+
+    <script src="js/ui-enhancements.js" defer></script>
+    <script src="js/role-navigation.js" defer></script>
+  </body>
+</html>

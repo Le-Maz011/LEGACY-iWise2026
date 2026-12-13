@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Assets | LEGACY</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/assets.css" />
+    <link rel="stylesheet" href="css/sidebar.css" />
+    <link rel="stylesheet" href="css/ui-enhancements.css" />
+    <link rel="stylesheet" href="css/contrast-fixes.css?v=20261212-1" />
+  </head>
+
+  <body>
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <a href="index.html" class="logo">LEGACY<span>.</span></a>
+
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-link"
+            ><span aria-hidden="true">▦</span>Dashboard</a
+          >
+          <a href="assets.html" class="nav-link active"
+            ><span aria-hidden="true">◇</span>My Assets</a
+          >
+          <a href="beneficiaries.html" class="nav-link"
+            ><span aria-hidden="true">♧</span>Beneficiaries</a
+          >
+          <a href="transfers.html" class="nav-link"
+            ><span aria-hidden="true">⇄</span>Transfer Rules</a
+          >
+          <a href="requests.html" class="nav-link"
+            ><span aria-hidden="true">⇄</span>Requests</a
+          >
+          <a href="documents.html" class="nav-link"
+            ><span aria-hidden="true">▤</span>Documents</a
+          >
+          <a href="audit.html" class="nav-link"
+            ><span aria-hidden="true">◷</span>Audit Log</a
+          >
+          <a href="profile.html" class="nav-link"
+            ><span aria-hidden="true">◎</span>My Profile</a
+          >
+        </nav>
+
+        <div class="sidebar-bottom">
+          <p>LEGACY</p>
+          <span>Protecting what matters.</span>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <main class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">ESTATE MANAGEMENT</p>
+            <h1>Asset Management</h1>
+          </div>
+
+          <div class="topbar-status">
+            <span class="status-dot"></span>
+            Secure Workspace
+          </div>
+        </header>
+
+        <!-- Page introduction -->
+        <section class="page-intro">
+          <p class="eyebrow">YOUR ESTATE</p>
+          <h2>Manage Your Assets</h2>
+          <p>
+            Register assets, monitor their estimated value, and organize their
+            inheritance distribution.
+          </p>
+        </section>
+
+        <!-- Asset statistics -->
+        <section class="asset-stats">
+          <div class="stat-card">
+            <p>Total Assets</p>
+            <h3 id="assetCount">0</h3>
+          </div>
+
+          <div class="stat-card">
+            <p>Estimated Total Value</p>
+            <h3 id="totalValue">$0</h3>
+          </div>
+        </section>
+
+        <!-- Create asset -->
+        <section id="assetFormSection" class="asset-form-section">
+          <div class="section-heading">
+            <p class="eyebrow">ASSET REGISTRATION</p>
+            <h2>Register a New Asset</h2>
+            <p>Add an asset to your digital estate.</p>
+          </div>
+
+          <form id="assetForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="assetName">Asset Name</label>
+                <input
+                  type="text"
+                  id="assetName"
+                  placeholder="e.g. Family Property"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="assetType">Asset Type</label>
+                <select id="assetType" required>
+                  <option value="">Select asset type</option>
+                  <option value="Real Estate">Real Estate</option>
+                  <option value="Vehicle">Vehicle</option>
+                  <option value="Investment">Investment</option>
+                  <option value="Business">Business</option>
+                  <option value="Personal Property">Personal Property</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="estimatedValue">Estimated Value ($)</label>
+                <input
+                  type="number"
+                  id="estimatedValue"
+                  min="0"
+                  step="0.01"
+                  placeholder="e.g. 150000"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="assetDescription">Description</label>
+                <textarea
+                  id="assetDescription"
+                  rows="3"
+                  placeholder="Additional information about this asset..."
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-button">
+                Register Asset
+              </button>
+
+              <p id="formMessage" role="status"></p>
+            </div>
+          </form>
+        </section>
+
+        <!-- Assign beneficiaries -->
+        <section class="assignment-section">
+          <div class="section-heading">
+            <p class="eyebrow">INHERITANCE DISTRIBUTION</p>
+            <h2>Assign Beneficiaries</h2>
+            <p>
+              Select an asset and decide how its shares are distributed among
+              your beneficiaries.
+            </p>
+          </div>
+
+          <form id="assignmentForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="assignmentAsset">Select Asset</label>
+                <select id="assignmentAsset" required>
+                  <option value="">Choose an asset</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="assignmentBeneficiary">Select Beneficiary</label>
+                <select id="assignmentBeneficiary" required>
+                  <option value="">Choose a beneficiary</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="sharePercentage">Share Percentage (%)</label>
+                <input
+                  type="number"
+                  id="sharePercentage"
+                  min="0.01"
+                  max="100"
+                  step="0.01"
+                  placeholder="e.g. 25"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-button">
+                Assign Beneficiary
+              </button>
+
+              <p id="assignmentMessage" role="status"></p>
+            </div>
+          </form>
+
+          <!-- Current allocation -->
+          <div class="allocation-summary">
+            <h3>Current Allocation</h3>
+
+            <div class="allocation-stats">
+              <p>
+                Allocated:
+                <strong id="allocatedPercentage">0%</strong>
+              </p>
+
+              <p>
+                Remaining:
+                <strong id="remainingPercentage">100%</strong>
+              </p>
+            </div>
+
+            <div id="assignmentList">
+              <p>Select an asset to view its beneficiaries.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Registered assets -->
+        <section class="assets-list-section">
+          <div class="section-heading">
+            <p class="eyebrow">ESTATE OVERVIEW</p>
+            <h2>Registered Assets</h2>
+            <p>Review the assets currently registered in your estate.</p>
+          </div>
+
+          <p id="loadingMessage">Loading assets...</p>
+
+          <div id="assetsTableWrapper" class="table-wrapper">
+            <table class="assets-table">
+              <thead>
+                <tr>
+                  <th>Asset Name</th>
+                  <th>Type</th>
+                  <th>Estimated Value</th>
+                  <th>Registration Date</th>
+                </tr>
+              </thead>
+
+              <tbody id="assetsTableBody"></tbody>
+            </table>
+          </div>
+
+          <div id="emptyState" class="empty-state" style="display: none">
+            <span class="empty-icon">◇</span>
+            <h3>No Assets Registered</h3>
+            <p>Your registered assets will appear here.</p>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+          <p>LEGACY — Digital Inheritance Management</p>
+          <p>Educational prototype · Not a legal service</p>
+        </footer>
+      </main>
+    </div>
+
+    <script src="js/ui-enhancements.js" defer></script>
+    <script src="js/assets.js"></script>
+    <script src="js/role-navigation.js" defer></script>
+  </body>
+</html>

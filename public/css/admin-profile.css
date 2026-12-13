@@ -1,0 +1,156 @@
+/* Administrator profile styling, using the separate light system console */
+.admin-profile-main .profile-intro {
+  margin: 24px 0 25px;
+}
+.admin-profile-main .profile-intro h1 {
+  margin: 0 0 9px;
+  color: var(--admin-ink);
+  font-size: 27px;
+}
+.admin-profile-main .profile-intro > p:last-child {
+  color: var(--admin-muted);
+  font-size: 13px;
+}
+.admin-profile-main .profile-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 18px;
+  align-items: start;
+}
+.admin-profile-main .profile-right {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.admin-profile-main .profile-card {
+  padding: 23px;
+  border: 1px solid var(--admin-line);
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(24, 39, 62, 0.035);
+}
+.admin-profile-main .card-heading {
+  margin-bottom: 21px;
+}
+.admin-profile-main .card-heading h3 {
+  margin: 0 0 7px;
+  color: var(--admin-ink);
+  font-size: 16px;
+}
+.admin-profile-main .card-heading p {
+  color: var(--admin-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.admin-profile-main .profile-avatar {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--admin-gold);
+  border-radius: 50%;
+  background: #f7f2e9;
+  color: #87652f;
+  font-size: 23px;
+  font-weight: 750;
+}
+.admin-profile-main .account-summary {
+  margin-bottom: 22px;
+  text-align: center;
+}
+.admin-profile-main .account-summary h2 {
+  margin: 0 0 7px;
+  color: var(--admin-ink);
+  font-size: 18px;
+}
+.admin-profile-main .account-summary p {
+  color: #98713a;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+.admin-profile-main .detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid var(--admin-line);
+}
+.admin-profile-main .detail-row span {
+  color: var(--admin-muted);
+  font-size: 11px;
+}
+.admin-profile-main .detail-row strong {
+  color: var(--admin-ink);
+  font-size: 11px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.admin-profile-main .active-status {
+  color: #16845b !important;
+}
+.admin-profile-main .profile-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.admin-profile-main .profile-card label {
+  margin-top: 7px;
+  color: #455166;
+  font-size: 11px;
+  font-weight: 650;
+}
+.admin-profile-main .profile-card input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce2ea;
+  border-radius: 7px;
+  outline: none;
+  background: #fbfcfd;
+  color: var(--admin-ink);
+}
+.admin-profile-main .profile-card input:focus {
+  border-color: #c39a55;
+  box-shadow: 0 0 0 3px rgba(214, 173, 101, 0.14);
+}
+.admin-profile-main .profile-card input:disabled {
+  color: #8a95a6;
+  cursor: not-allowed;
+}
+.admin-profile-main .profile-button {
+  margin-top: 10px;
+  padding: 12px 15px;
+  border: 0;
+  border-radius: 7px;
+  background: #17243a;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.admin-profile-main .profile-button:hover {
+  background: #263852;
+}
+.admin-profile-main .logout-button {
+  padding: 11px 15px;
+  border: 1px solid #e4caca;
+  border-radius: 7px;
+  background: #fff8f8;
+  color: #a34b4b;
+  font-weight: 700;
+  cursor: pointer;
+}
+.admin-profile-main .profile-message {
+  min-height: 22px;
+  margin-top: 17px;
+  color: #98713a;
+  font-size: 12px;
+}
+.admin-profile-main .signout-card {
+  border-color: #eadede;
+}
+@media (max-width: 900px) {
+  .admin-profile-main .profile-grid {
+    grid-template-columns: 1fr;
+  }
+}

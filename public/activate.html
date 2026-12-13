@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Activate Account | LEGACY</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+    <link rel="stylesheet" href="css/ui-enhancements.css" />
+    <link rel="stylesheet" href="css/contrast-fixes.css?v=20261212-1" />
+  </head>
+  <body class="auth-page">
+    <header class="auth-header">
+      <a href="index.html" class="auth-logo">LEGACY<span>.</span></a>
+      <a href="login.html" class="home-link">Login</a>
+    </header>
+    <main class="auth-container">
+      <div class="auth-card">
+        <div class="auth-heading">
+          <span class="eyebrow">SECURE INVITATION</span>
+          <h1>Activate your account</h1>
+          <p>
+            Enter the invitation token shared with you and choose a password.
+          </p>
+        </div>
+        <form id="activationForm">
+          <label for="accountType">Account Type</label>
+          <select id="accountType" required>
+            <option value="beneficiary">Beneficiary</option>
+            <option value="lawyer">Lawyer</option>
+          </select>
+          <label for="activationTokenInput">Activation Token</label>
+          <textarea
+            id="activationTokenInput"
+            rows="3"
+            required
+            autocomplete="off"
+          ></textarea>
+          <label for="activationPassword">Create Password</label>
+          <input
+            id="activationPassword"
+            type="password"
+            minlength="12"
+            maxlength="128"
+            required
+          />
+          <label for="activationPasswordConfirm">Confirm Password</label>
+          <input
+            id="activationPasswordConfirm"
+            type="password"
+            minlength="12"
+            maxlength="128"
+            required
+          />
+          <button type="submit" class="auth-submit">Activate Account</button>
+        </form>
+        <p id="activationMessage" role="status"></p>
+        <div class="auth-footer">
+          LEGACY. Protect what matters. Plan what comes next.
+        </div>
+      </div>
+    </main>
+    <script src="js/ui-enhancements.js" defer></script>
+    <script src="js/activate.js"></script>
+  </body>
+</html>

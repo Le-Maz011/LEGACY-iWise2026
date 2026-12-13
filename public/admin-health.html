@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System Health | LEGACY</title>
+    <link rel="stylesheet" href="css/sidebar.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+    <link rel="stylesheet" href="css/ui-enhancements.css" />
+    <link rel="stylesheet" href="css/contrast-fixes.css?v=20261212-1" />
+  </head>
+  <body>
+    <div class="admin-layout admin-role-layout">
+      <aside class="sidebar">
+        <a href="admin.html" class="logo">LEGACY<span>.</span></a>
+        <p class="sidebar-label">SYSTEM CONTROL</p>
+        <nav class="sidebar-nav">
+          <a href="admin.html" class="nav-link"
+            ><span aria-hidden="true">▦</span>System Overview</a
+          >
+          <a href="admin-health.html" class="nav-link active"
+            ><span aria-hidden="true">✚</span>System Health</a
+          >
+          <a href="admin-audit.html" class="nav-link"
+            ><span aria-hidden="true">◷</span>System Audit Log</a
+          >
+          <a href="admin-guide.html" class="nav-link"
+            ><span aria-hidden="true">▤</span>Admin Guide</a
+          >
+          <a href="admin-profile.html" class="nav-link"
+            ><span aria-hidden="true">◎</span>My Profile</a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <p>LEGACY</p>
+          <span>Protecting what matters.</span>
+        </div>
+      </aside>
+      <main class="admin-main">
+        <header class="admin-top">
+          <div>
+            <p class="eyebrow">READ-ONLY DIAGNOSTICS</p>
+            <h1>System Health</h1>
+            <p>
+              Basic application and database checks. These checks do not replace
+              backups or a full security review.
+            </p>
+          </div>
+          <button id="refreshHealthButton" type="button">Run checks</button>
+        </header>
+        <p id="healthMessage" class="message" role="status">
+          Loading system health…
+        </p>
+        <section class="stats-grid">
+          <article class="stat">
+            <span>Overall status</span><strong id="healthStatus">—</strong>
+          </article>
+          <article class="stat">
+            <span>Database integrity</span
+            ><strong id="databaseIntegrity">—</strong>
+          </article>
+          <article class="stat">
+            <span>Foreign-key violations</span
+            ><strong id="foreignKeyViolations">—</strong>
+          </article>
+          <article class="stat">
+            <span>Invitation services</span
+            ><strong id="invitationTables">—</strong>
+          </article>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Latest recorded activity</h2></div>
+          <p id="lastActivity">No activity data available.</p>
+          <small id="checkedAt"></small>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>What these checks mean</h2></div>
+          <p>
+            Database integrity checks whether SQLite can read the database
+            consistently. Foreign-key checks report references that do not point
+            to valid related records. Invitation checks confirm the invitation
+            tables exist; they do not test email delivery or token activation.
+          </p>
+        </section>
+        <footer>LEGACY © 2026 — Digital Inheritance Management</footer>
+      </main>
+    </div>
+    <script src="js/ui-enhancements.js" defer></script>
+    <script src="js/role-navigation.js" defer></script>
+    <script src="js/admin-health.js" defer></script>
+  </body>
+</html>

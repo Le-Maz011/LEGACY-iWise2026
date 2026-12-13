@@ -1,0 +1,607 @@
+/* ========================================
+   GENERAL...
+======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0c111c;
+  color: #f1f1f1;
+  font-family: Arial, sans-serif;
+}
+
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ========================================
+   SIDEBAR
+   (SIDE EYE)
+   (Sorry, Lame Joke)
+======================================== */
+
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  padding: 35px 22px;
+  background: #111a29;
+  border-right: 1px solid #263247;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.logo {
+  color: #f1f1f1;
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-decoration: none;
+  margin-bottom: 65px;
+}
+
+.logo span {
+  color: #d6ad65;
+}
+
+.sidebar-label,
+.eyebrow {
+  color: #d6ad65;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.sidebar-label {
+  margin-bottom: 18px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px;
+  color: #aab3c2;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.nav-link span {
+  color: #d6ad65;
+  font-size: 18px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #f1f1f1;
+  background: #202c40;
+}
+
+.nav-link.active {
+  border-left: 3px solid #d6ad65;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 25px;
+  border-top: 1px solid #29364a;
+}
+
+.sidebar-bottom p {
+  color: #d6ad65;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 7px;
+}
+
+.sidebar-bottom span {
+  color: #78869b;
+  font-size: 11px;
+}
+
+/* ========================================
+   MAIN CONTENT
+======================================== */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 35px 45px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #263247;
+}
+
+.topbar h1 {
+  margin-top: 8px;
+  font-size: 23px;
+}
+
+.topbar-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #aab3c2;
+  font-size: 12px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: #65c995;
+  border-radius: 50%;
+}
+
+/* ========================================
+   PAGE INTRODUCTION
+======================================== */
+
+.page-intro {
+  margin: 40px 0 25px;
+}
+
+.page-intro h2 {
+  font-size: 29px;
+  margin: 12px 0;
+}
+
+.page-intro p:last-child {
+  color: #929eb0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   ASSET STATISTICS
+======================================== */
+
+.asset-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  padding: 24px;
+  background: #151e2d;
+  border: 1px solid #29364a;
+  border-radius: 9px;
+}
+
+.stat-card p {
+  color: #929eb0;
+  font-size: 13px;
+  margin-bottom: 13px;
+}
+
+.stat-card h3 {
+  color: #d6ad65;
+  font-size: 27px;
+}
+
+/* ========================================
+   SECTIONS
+======================================== */
+
+.asset-form-section,
+.assignment-section,
+.assets-list-section {
+  padding: 28px;
+  background: #151e2d;
+  border: 1px solid #29364a;
+  border-radius: 9px;
+  margin-bottom: 25px;
+}
+
+.section-heading {
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  font-size: 19px;
+  margin-top: 10px;
+}
+
+.section-heading > p:last-child {
+  color: #929eb0;
+  font-size: 13px;
+  margin-top: 12px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   FORMS
+======================================== */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-group label {
+  color: #dce1e9;
+  font-size: 13px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px;
+  background: #0c111c;
+  color: #f1f1f1;
+  border: 1px solid #344258;
+  border-radius: 6px;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #d6ad65;
+}
+
+.form-group select {
+  cursor: pointer;
+}
+
+.form-group select option {
+  background: #151e2d;
+  color: #f1f1f1;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.form-group small {
+  color: #78869b;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 25px;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.primary-button {
+  padding: 13px 22px;
+  background: #d6ad65;
+  color: #101622;
+  border: none;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.primary-button:hover {
+  background: #edc982;
+  transform: translateY(-2px);
+}
+
+.primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#formMessage,
+#assignmentMessage {
+  color: #d6ad65;
+  font-size: 12px;
+}
+
+/* ========================================
+   BENEFICIARY ASSIGNMENT
+======================================== */
+
+.assignment-section .form-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 25px;
+}
+
+.allocation-summary {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid #29364a;
+}
+
+.allocation-summary h3 {
+  margin-bottom: 18px;
+  font-size: 16px;
+}
+
+.allocation-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.allocation-stats p {
+  color: #aab3c2;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.allocation-summary strong {
+  color: #d6ad65;
+}
+
+#assignmentList {
+  margin-top: 12px;
+}
+
+#assignmentList > p {
+  color: #929eb0;
+  font-size: 13px;
+  padding: 12px 0;
+}
+
+.assignment-person {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #29364a;
+  color: #c6ceda;
+  font-size: 13px;
+}
+
+/* ========================================
+   REGISTERED ASSETS TABLE
+======================================== */
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.assets-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.assets-table th {
+  color: #d6ad65;
+  font-size: 11px;
+  font-weight: normal;
+  letter-spacing: 1px;
+  text-align: left;
+  padding: 16px 12px;
+  border-bottom: 1px solid #344258;
+}
+
+.assets-table td {
+  color: #c6ceda;
+  font-size: 13px;
+  padding: 18px 12px;
+  border-bottom: 1px solid #263247;
+}
+
+.assets-table tbody tr:hover {
+  background: #1b2637;
+}
+
+/* ========================================
+   LOADING AND EMPTY STATES AND STUFF
+======================================== */
+
+#loadingMessage {
+  color: #929eb0;
+  font-size: 13px;
+  padding: 15px 0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 45px 20px;
+}
+
+.empty-icon {
+  display: block;
+  color: #d6ad65;
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.empty-state h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  color: #929eb0;
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 380px;
+  margin: auto;
+}
+
+/* ========================================
+   FOOTER
+   (Yeah, FOOTer, Please Laugh :( )
+======================================== */
+
+.dashboard-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 45px;
+  padding-top: 20px;
+  border-top: 1px solid #263247;
+  color: #68778d;
+  font-size: 11px;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1000px) {
+  .sidebar {
+    width: 220px;
+  }
+
+  .main-content {
+    padding: 30px 25px;
+  }
+
+  .assignment-section .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .dashboard-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .logo {
+    margin-bottom: 25px;
+  }
+
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .sidebar-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .main-content {
+    padding: 25px 18px;
+  }
+
+  .topbar {
+    gap: 15px;
+  }
+
+  .topbar h1 {
+    font-size: 20px;
+  }
+
+  .topbar-status {
+    font-size: 10px;
+  }
+
+  .page-intro h2 {
+    font-size: 24px;
+  }
+
+  .form-grid,
+  .asset-stats,
+  .assignment-section .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .asset-form-section,
+  .assignment-section,
+  .assets-list-section {
+    padding: 22px 18px;
+  }
+
+  .dashboard-footer {
+    flex-direction: column;
+  }
+}
+
+/* Lawyer-only beneficiary allocation details within assigned asset rows. */
+.lawyer-beneficiary-details-row > td {
+  padding: 10px 12px 18px;
+}
+.lawyer-beneficiary-details {
+  padding: 16px;
+  border: 1px solid #2a394e;
+  border-radius: 12px;
+  background: #121e30;
+  color: #dce5f2;
+}
+.lawyer-beneficiary-details h3 {
+  margin: 0 0 7px;
+  font-size: 15px;
+}
+.lawyer-beneficiary-intro,
+.lawyer-beneficiary-empty {
+  margin: 0 0 12px;
+  color: #aab6c8;
+  font-size: 12px;
+}
+.lawyer-beneficiary-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.lawyer-beneficiary-table th,
+.lawyer-beneficiary-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #2a394e;
+}
+.lawyer-beneficiary-table th {
+  color: #e2bd78;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.lawyer-beneficiary-table td {
+  color: #dce5f2;
+  font-size: 12px;
+}
+.lawyer-beneficiary-error {
+  color: #e89b9b;
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  .lawyer-beneficiary-table {
+    min-width: 560px;
+  }
+  .lawyer-beneficiary-details {
+    overflow-x: auto;
+  }
+}
