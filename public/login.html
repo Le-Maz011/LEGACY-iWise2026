@@ -1,3 +1,4 @@
+<!-- Login page. It shows a Login/Register card. public/js/auth.js sends the forms to the server. -->
 <!doctype html>
 <html lang="en">
   <head>
@@ -5,21 +6,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#080d16" />
     <title>Login | LEGACY</title>
+    <!-- Stylesheets: base style, auth-page style, shared UI additions, and contrast fixes. -->
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/auth.css" />
     <link rel="stylesheet" href="css/ui-enhancements.css" />
     <link rel="stylesheet" href="css/contrast-fixes.css?v=20261212-1" />
   </head>
   <body class="auth-page">
+    <!-- Top bar with the logo (link to home) and a Home link. -->
     <header class="auth-header">
       <a href="index.html" class="auth-logo">LEGACY<span>.</span></a>
       <a href="index.html" class="home-link">Home</a>
     </header>
 
+    <!-- Main area: a two-column "shell". Left side is the story, right side is the form card. -->
     <main class="auth-container">
       <div class="auth-shell">
+        <!-- Left column: marketing text and the four feature highlights. -->
         <section class="auth-story" aria-labelledby="authStoryTitle">
           <p class="auth-story-kicker">PRIVATE DIGITAL INHERITANCE</p>
+          <!-- Decorative letter emblem. aria-hidden hides it from screen readers. -->
           <div class="auth-emblem" aria-hidden="true"><span>L</span></div>
           <h1 id="authStoryTitle">
             Protect your legacy.<br /><span>Give tomorrow clarity.</span>
@@ -28,6 +34,7 @@
             A private space to organize what matters, define who it is meant
             for, and make your wishes easier to understand and follow.
           </p>
+          <!-- The four highlight boxes. Each one has a number, a title and a short note. -->
           <div class="auth-benefits" aria-label="Platform highlights">
             <div class="auth-benefit">
               <span class="auth-benefit-number">01</span>
@@ -64,7 +71,9 @@
           </p>
         </section>
 
+        <!-- Right column: the login/register card. -->
         <section class="auth-card" aria-labelledby="authTitle">
+          <!-- Small top strip: product mark on the left, status text on the right. -->
           <div class="auth-card-topline">
             <span class="auth-card-mark">LEGACY ACCESS</span>
             <span class="auth-card-status">Secure workspace</span>
@@ -75,6 +84,7 @@
             <p>Manage what matters. Protect what comes next.</p>
           </div>
 
+          <!-- Tab buttons. auth.js toggles these and shows the matching form. -->
           <div
             class="auth-tabs"
             id="authTabs"
@@ -100,6 +110,7 @@
             </button>
           </div>
 
+          <!-- Login form. auth.js reads #loginEmail and #loginPassword on submit. -->
           <form id="loginForm" autocomplete="on">
             <label for="loginEmail">Email Address</label>
             <input
@@ -125,6 +136,7 @@
             </button>
           </form>
 
+          <!-- Register form. It starts hidden; the Register tab shows it. -->
           <form id="registerForm" autocomplete="on" hidden>
             <label for="registerName">Full Name</label>
             <input
@@ -158,6 +170,7 @@
             <button type="submit" class="auth-submit">Create Account</button>
           </form>
 
+          <!-- Message area. auth.js writes success or error text here. -->
           <p id="authMessage" role="status" aria-live="polite"></p>
           <div class="auth-footer">
             LEGACY. Protect what matters. Plan what comes next.
@@ -165,6 +178,7 @@
         </section>
       </div>
     </main>
+    <!-- ui-enhancements.js adds navigation, language and theme. auth.js handles this page's forms. -->
     <script src="js/ui-enhancements.js" defer></script>
     <script src="js/auth.js"></script>
   </body>

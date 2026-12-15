@@ -1,3 +1,4 @@
+<!-- Public home page. Anyone can open it; it links to Login and Activate Invitation. -->
 <!doctype html>
 <html lang="en">
   <head>
@@ -6,6 +7,7 @@
 
     <title>LEGACY | Digital Inheritance</title>
 
+    <!-- Stylesheets: base style, shared UI additions, and contrast fixes. -->
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/ui-enhancements.css" />
     <link rel="stylesheet" href="css/contrast-fixes.css?v=20261212-1" />
@@ -14,6 +16,7 @@
   <body>
     <!-- Header -->
 
+    <!-- Top bar: logo link plus anchor links to the sections on this page. -->
     <header class="mainheader">
       <a href="index.html" class="logo"> LEGACY<span>.</span> </a>
 
@@ -28,6 +31,7 @@
     <!-- Hero Sect-ion -->
 
     <main>
+      <!-- Hero section: big headline and the "Get Started" button. -->
       <section class="herosection">
         <div class="hero-content">
           <p class="hero-label">DIGITAL INHERITANCE MANAGEMENT</p>
@@ -42,7 +46,9 @@
             future of your loved ones.
           </p>
 
+          <!-- Main button: goes to the login/register page. -->
           <a href="login.html" class="main-button"> Get Started </a>
+          <!-- Second link for invited lawyers who already have an invitation token. -->
           <p class="activation-entry">
             Already invited?
             <a href="activate.html">Activate your invitation</a>
@@ -52,6 +58,7 @@
 
       <!-- About Sect-ion -->
 
+      <!-- About section. The id="about" matches the #about link in the header. -->
       <section class="aboutsection" id="about">
         <h2>More Than Just Assets</h2>
 
@@ -64,9 +71,11 @@
 
       <!-- Features Sect-ion -->
 
+      <!-- Features section. The id="features" matches the #features link in the header. -->
       <section class="featuressection" id="features">
         <h2>What We Offer</h2>
 
+        <!-- Four feature cards shown side by side. -->
         <div class="features-container">
           <div class="feature-card">
             <h3>Asset Management</h3>
@@ -105,10 +114,12 @@
 
     <!-- FOOTer OMG -->
 
+    <!-- Footer with the copyright line. -->
     <footer class="mainfooter">
       <p>© 2026 LEGACY. All Rights Reserved.</p>
     </footer>
 
+    <!-- Shared UI script: adds the sidebar navigation, language switch, theme and motion. -->
     <script src="js/ui-enhancements.js" defer></script>
   </body>
 </html>
