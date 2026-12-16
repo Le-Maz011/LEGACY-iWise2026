@@ -1,5 +1,7 @@
+<!-- Owner beneficiaries page. public/js/beneficiaries.js lists beneficiaries and creates invitations with one-time tokens. -->
 <!doctype html>
 <html lang="en">
+  <!-- Page head: title and stylesheets. -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,6 +17,7 @@
       <aside class="sidebar">
         <a href="index.html" class="logo">LEGACY<span>.</span></a>
         <p class="sidebar-label">WORKSPACE</p>
+        <!-- Sidebar menu. Beneficiaries is the active item. -->
         <nav class="sidebar-nav">
           <a href="dashboard.html" class="nav-link"
             ><span aria-hidden="true">▦</span>Dashboard</a
@@ -51,6 +54,7 @@
       </aside>
 
       <main class="main-content">
+        <!-- Top bar with the page name. -->
         <header class="topbar">
           <div>
             <p class="eyebrow">ACCOUNT MANAGEMENT</p>
@@ -58,12 +62,14 @@
           </div>
         </header>
 
+        <!-- Page title and short description. -->
         <section class="page-intro">
           <p class="eyebrow">YOUR INHERITANCE NETWORK</p>
           <h1>Manage Beneficiaries</h1>
           <p>Organize the people associated with your registered assets.</p>
         </section>
 
+        <!-- Count of registered beneficiaries. beneficiaries.js updates it. -->
         <section class="summary-card">
           <span>REGISTERED BENEFICIARIES</span>
           <strong id="beneficiaryCount">0</strong>
@@ -74,6 +80,7 @@
             <p class="eyebrow">NEW BENEFICIARY</p>
             <h2>Add a Beneficiary</h2>
           </div>
+          <!-- Add-beneficiary form: name and email. The server returns a one-time activation token. -->
           <form id="beneficiaryForm">
             <div class="form-grid">
               <div class="form-group">
@@ -100,6 +107,7 @@
               Add Beneficiary
             </button>
             <p id="formMessage" role="status"></p>
+            <!-- Hidden until the server returns a token. The owner shares this token with the beneficiary. -->
             <div id="activationTokenBox" class="activation-token-box" hidden>
               <strong>Beneficiary activation token</strong>
               <p>
@@ -118,12 +126,15 @@
           </form>
         </section>
 
+        <!-- List of registered beneficiaries. -->
         <section class="list-section">
           <div class="section-heading">
             <p class="eyebrow">YOUR NETWORK</p>
             <h2>Registered Beneficiaries</h2>
           </div>
+          <!-- Loading text. The table replaces it when data arrives. -->
           <p id="loadingMessage">Loading beneficiaries...</p>
+          <!-- Table with name, email, assigned assets, date and invitation status. beneficiaries.js fills the rows. -->
           <div class="table-wrapper" id="tableWrapper" hidden>
             <table>
               <thead>
@@ -138,6 +149,7 @@
               <tbody id="beneficiariesTableBody"></tbody>
             </table>
           </div>
+          <!-- Shown when the beneficiary list is empty. -->
           <div id="emptyState" class="empty-state" hidden>
             <span>♧</span>
             <h3>No Beneficiaries Yet</h3>
@@ -148,6 +160,7 @@
         <footer>LEGACY © 2026 — Digital Inheritance Management</footer>
       </main>
     </div>
+    <!-- ui-enhancements.js adds shared UI. beneficiaries.js loads and saves the data. -->
     <script src="js/ui-enhancements.js" defer></script>
     <script src="js/beneficiaries.js"></script>
     <script src="js/role-navigation.js" defer></script>

@@ -1,5 +1,7 @@
+<!-- My Profile page for owners, beneficiaries and lawyers. public/js/profile.js loads the profile, saves a new name, changes the password and signs out. -->
 <!doctype html>
 <html lang="en">
+  <!-- Page head: title and stylesheets. -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,6 +21,7 @@
 
         <p class="sidebar-label">WORKSPACE</p>
 
+        <!-- Sidebar menu. My Profile is the active item. -->
         <nav class="sidebar-nav">
           <a href="dashboard.html" class="nav-link"
             ><span aria-hidden="true">▦</span>Dashboard</a
@@ -53,6 +56,7 @@
       </aside>
 
       <main class="main-content">
+        <!-- Top bar with the page name. -->
         <header class="topbar">
           <div>
             <p class="eyebrow">ACCOUNT SETTINGS</p>
@@ -60,12 +64,14 @@
           </div>
         </header>
 
+        <!-- Page title and short description. -->
         <section class="profile-intro">
           <p class="eyebrow">PERSONAL INFORMATION</p>
           <h1>Manage your account</h1>
           <p>View and update your LEGACY account information.</p>
         </section>
 
+        <!-- Two columns: account details on the left; edit name, change password and sign out on the right. -->
         <section class="profile-grid">
           <!-- Account details -->
           <article class="profile-card">
@@ -74,6 +80,7 @@
               <p>Your personal account information.</p>
             </div>
 
+            <!-- profile.js fills the initials, name, role, account id, email and created date. -->
             <div class="profile-avatar" id="profileInitials">--</div>
 
             <div class="account-summary">
@@ -170,12 +177,14 @@
           </div>
         </section>
 
+        <!-- profile.js writes success or error messages here. -->
         <p id="profileMessage" class="profile-message"></p>
 
         <footer>LEGACY © 2026 — Digital Inheritance Management</footer>
       </main>
     </div>
 
+    <!-- ui-enhancements.js adds shared UI. profile.js handles this page. role-navigation.js adjusts the menu. -->
     <script src="js/ui-enhancements.js" defer></script>
     <script src="js/profile.js"></script>
     <script src="js/role-navigation.js" defer></script>

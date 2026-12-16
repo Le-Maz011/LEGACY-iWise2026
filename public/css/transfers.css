@@ -1,3 +1,6 @@
+/*
+ * Styles for the Transfer Rules page (transfers.html). It has several layers added over time: cards and options, sidebar alignment, lawyer invitation box, a newer dark design with hero and rule cards, and the active rule / summary panels.
+ */
 .page-intro {
   margin: 50px 0 25px;
 }
@@ -13,6 +16,9 @@
   font-size: 14px;
 }
 
+/*
+ * Transfer cards: panel style, headings, labels, selects and messages.
+ */
 .transfer-card {
   background: #151e2d;
   border: 1px solid #29364a;
@@ -66,6 +72,9 @@
   color: #d6ad65;
 }
 
+/*
+ * Rule checkbox rows (checkbox, bold label, small help text).
+ */
 .rule-option {
   display: flex;
   align-items: flex-start;
@@ -102,6 +111,9 @@
   font-size: 13px;
 }
 
+/*
+ * Assigned lawyer row and its remove button.
+ */
 .assigned-lawyer {
   display: flex;
   justify-content: space-between;
@@ -137,6 +149,9 @@
   }
 }
 
+/*
+ * Sidebar alignment rules so this page matches the other workspace pages.
+ */
 /* Keep the Transfer Rules sidebar aligned with the other workspace pages. */
 @media (min-width: 701px) {
   .sidebar {
@@ -225,6 +240,9 @@
 }
 
 .lawyer-invite-card > p,
+/*
+ * Lawyer invitation form and its one-time token box.
+ */
 #lawyerInviteMessage {
   color: #aab3c2;
   font-size: 13px;
@@ -281,6 +299,9 @@
   overflow-wrap: anywhere;
   user-select: all;
 }
+/*
+ * Gray secondary button (for example Copy token).
+ */
 .secondary-button {
   padding: 9px 13px;
   border: 1px solid #d6ad65;
@@ -296,6 +317,9 @@
   }
 }
 
+/*
+ * Newer Transfer Rules design starts here: page background with a soft gold glow.
+ */
 TRANSFER RULES NEW DESIGN .main-content {
   background:
     radial-gradient(
@@ -306,6 +330,9 @@ TRANSFER RULES NEW DESIGN .main-content {
     #0c111c;
 }
 
+/*
+ * Hero banner: gradient card with title, description and a large decorative letter.
+ */
 Hero section / .transfer-hero {
   position: relative;
   min-height: 190px;
@@ -357,12 +384,18 @@ Hero section / .transfer-hero {
   );
 }
 
+/*
+ * Decorative letter in the hero.
+ */
 .hero-decoration span {
   color: #d6ad65;
   font-size: 85px;
   opacity: 0.85;
 }
 
+/*
+ * Cards: gradient background, border and hover highlight.
+ */
 Cards / .transfer-card {
   background: linear-gradient(145deg, #172239, #10182a);
   border: 1px solid #303d59;
@@ -382,6 +415,9 @@ Cards / .transfer-card {
 }
 
 Select box / .transfer-card select,
+/*
+ * Inputs inside transfer cards.
+ */
 .transfer-card input:not([type="checkbox"]) {
   border-radius: 8px;
   border: 1px solid #34445b;
@@ -397,6 +433,9 @@ Select box / .transfer-card select,
   box-shadow: 0 0 0 3px rgba(214, 173, 101, 0.1);
 }
 
+/*
+ * Rule option rows with hover state.
+ */
 Rule options .rule-option {
   padding: 20px 10px;
   transition: background 0.2s;
@@ -414,6 +453,9 @@ Rule options .rule-option {
 .rule-option small {
   color: #9daac0;
 }
+/*
+ * Gold primary button for this page.
+ */
 Buttons / .primary-button {
   background: linear-gradient(135deg, #e8bd70, #b8863f);
   color: #111827;
@@ -429,10 +471,16 @@ Buttons / .primary-button {
   box-shadow: 0 5px 18px rgba(214, 173, 101, 0.2);
 }
 
+/*
+ * Keep hidden transfer cards hidden.
+ */
 .transfer-card[hidden] {
   display: none !important;
 }
 
+/*
+ * Phone layout for the newer design.
+ */
 @media (max-width: 700px) {
   .main-content {
     padding: 22px 15px;
@@ -457,6 +505,9 @@ Buttons / .primary-button {
   }
 }
 
+/*
+ * Active rules section heading and security icon.
+ */
 ACTIVE RULES .section-heading {
   display: flex;
   justify-content: space-between;
@@ -527,6 +578,9 @@ create-rule-button:hover {
   white-space: nowrap;
 }} */
 
+/*
+ * Gold button style used on the Transfer Rules page.
+ */
 .gold-button {
   display: inline-flex;
   align-items: center;
@@ -553,6 +607,9 @@ create-rule-button:hover {
   transform: translateY(-2px);
 }
 
+/*
+ * Empty state card shown when no rules exist yet.
+ */
 .empty-rules {
   padding: 30px 15px;
   text-align: center;
@@ -561,6 +618,9 @@ create-rule-button:hover {
   border-radius: 10px;
 }
 
+/*
+ * Rule summary card with a grid of summary items.
+ */
 RULE SUMMARY .rule-summary-card {
   margin-top: 25px;
 }
@@ -595,6 +655,9 @@ RULE SUMMARY .rule-summary-card {
   font-size: 22px;
 }
 
+/*
+ * Summary icons: green (compliance), blue (active rules), orange (pending).
+ */
 .summary-icon.green {
   color: #55d69a;
   background: rgba(85, 214, 154, 0.12);
@@ -636,6 +699,9 @@ RULE SUMMARY .rule-summary-card {
   }
 }
 
+/*
+ * Active rule items: row style, status pill and hover effect.
+ */
 /* ===== ACTIVE RULE ITEMS ===== */
 
 .active-rule-item {
@@ -789,6 +855,9 @@ Asset selection heading .transfer-card > h2 {
   gap: 1px;
 }
 
+/*
+ * Asset rows inside the empty-state card (image, text, status).
+ */
 .empty-rules .asset-row {
   display: flex;
   align-items: center;
@@ -838,6 +907,9 @@ Asset selection heading .transfer-card > h2 {
   white-space: nowrap;
 }
 
+/*
+ * Green active button and its states.
+ */
 .active-btn {
   cursor: pointer;
   transition: all 0.3s ease;
@@ -858,6 +930,9 @@ Asset selection heading .transfer-card > h2 {
   outline-offset: 3px;
 }
 
+/*
+ * Active rules card and its create-rule button.
+ */
 .active-rules-card .section-heading {
   display: flex;
   align-items: center;
@@ -888,6 +963,9 @@ Asset selection heading .transfer-card > h2 {
   box-shadow: none;
 }
 
+/*
+ * Decorative security shield with a hover animation.
+ */
 .security-shield {
   width: 65px;
   height: 65px;
@@ -910,6 +988,9 @@ Asset selection heading .transfer-card > h2 {
   filter: drop-shadow(0 0 13px #00ffae);
 }
 
+/*
+ * Second rule summary style: heading with icon, three columns, icons, text and hover.
+ */
 .rule-summary-card {
   width: 100%;
   min-height: 340px;
@@ -1051,6 +1132,9 @@ Hover / .summary-item {
   transform: translateY(-4px);
 }
 
+/*
+ * Rule summary on tablets and phones: fewer columns and smaller text.
+ */
 @media (max-width: 1000px) {
   .summary-content {
     display: flex;
@@ -1166,6 +1250,9 @@ Hover / .summary-item {
   transform: translateY(-4px);
 }
 
+/*
+ * Create-rule button at the end of the page.
+ */
 .create-rule-btn {
   background: linear-gradient(135deg, #d4af62, #b89546);
   color: #101c30;

@@ -1,5 +1,7 @@
+<!-- Owner assets page. public/js/assets.js lists assets, registers new assets and assigns beneficiary shares. -->
 <!doctype html>
 <html lang="en">
+  <!-- Page head: title and stylesheets for the workspace and the assets page. -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,6 +24,7 @@
 
         <p class="sidebar-label">WORKSPACE</p>
 
+        <!-- Menu links to each workspace page. CSS and role-navigation.js hide links that the current role cannot use. -->
         <nav class="sidebar-nav">
           <a href="dashboard.html" class="nav-link"
             ><span aria-hidden="true">▦</span>Dashboard</a
@@ -81,6 +84,7 @@
         </section>
 
         <!-- Asset statistics -->
+        <!-- Two numbers: how many assets exist and their total estimated value. assets.js updates both. -->
         <section class="asset-stats">
           <div class="stat-card">
             <p>Total Assets</p>
@@ -101,6 +105,7 @@
             <p>Add an asset to your digital estate.</p>
           </div>
 
+          <!-- Asset form. assets.js sends name, type, estimated value and description to /api/assets. -->
           <form id="assetForm">
             <div class="form-grid">
               <div class="form-group">
@@ -168,6 +173,7 @@
             </p>
           </div>
 
+          <!-- Share form. Choose an asset, a beneficiary and a share between 0.01% and 100%. -->
           <form id="assignmentForm">
             <div class="form-grid">
               <div class="form-group">
@@ -208,6 +214,7 @@
           </form>
 
           <!-- Current allocation -->
+          <!-- Shows how much of the selected asset is already assigned and who gets which share. -->
           <div class="allocation-summary">
             <h3>Current Allocation</h3>
 
@@ -237,8 +244,10 @@
             <p>Review the assets currently registered in your estate.</p>
           </div>
 
+          <!-- Loading text. assets.js hides it when the table is ready. -->
           <p id="loadingMessage">Loading assets...</p>
 
+          <!-- Table of registered assets. assets.js fills the body rows. -->
           <div id="assetsTableWrapper" class="table-wrapper">
             <table class="assets-table">
               <thead>
@@ -254,6 +263,7 @@
             </table>
           </div>
 
+          <!-- Shown when the owner has no assets yet. -->
           <div id="emptyState" class="empty-state" style="display: none">
             <span class="empty-icon">◇</span>
             <h3>No Assets Registered</h3>
@@ -269,6 +279,7 @@
       </main>
     </div>
 
+    <!-- ui-enhancements.js adds navigation, language and theme. assets.js loads and saves the data. -->
     <script src="js/ui-enhancements.js" defer></script>
     <script src="js/assets.js"></script>
     <script src="js/role-navigation.js" defer></script>

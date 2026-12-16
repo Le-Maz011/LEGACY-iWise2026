@@ -1,3 +1,4 @@
+<!-- This doc reviews the companion ZIP. It says what was copied, what was not copied and why. -->
 # Companion ZIP integration review
 
 ## What was found

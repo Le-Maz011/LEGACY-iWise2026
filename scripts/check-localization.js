@@ -1,17 +1,25 @@
 /* این اسکریپت متن‌های ثابت HTML و ویژگی‌هایی را که کاربر می‌بیند بررسی می‌کند.
    Agar matne jadid ezafe shod, bayad dar dictionary baraye hame zabanha tarjome beshe. */
+// npm test step 5: localization check.
+// It loads the translation dictionaries from public/js/ui-enhancements.js in a safe sandbox (node:vm) and checks that
+// all visible HTML text, dynamic UI messages, server API messages and example audit details have a translation
+// for all 8 non-English languages (fa, ar, es, de, nl, fr, pl, it).
+// fs reads files, path joins paths, vm runs a small piece of the browser script in an isolated sandbox.
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
+// Locate the public folder and the shared UI script that holds all translation dictionaries.
 const publicDir = path.join(__dirname, "..", "public");
 const enhancementPath = path.join(publicDir, "js", "ui-enhancements.js");
 const source = fs.readFileSync(enhancementPath, "utf8");
+// Cut only the dictionary part of ui-enhancements.js: from "const languageNames" to the line before "function translateTextNode".
 const start = source.indexOf("  const languageNames =");
 const end = source.indexOf("  function translateTextNode", start);
 if (start < 0 || end < 0)
   throw new Error("Localization dictionary could not be located.");
 
+// Fake browser objects so the cut code can run in Node: document and localStorage.
 const context = {
   document: {
     title: "",
@@ -24,14 +32,18 @@ const context = {
     },
   },
 };
+// Run the cut code in the sandbox and keep translate() as __translateForCheck. The 5 second timeout stops endless loops.
 vm.runInNewContext(
   source.slice(start, end) + "\nglobalThis.__translateForCheck = translate;",
   context,
   { timeout: 5000 },
 );
 
+// The eight translated languages, in the order the dictionaries use.
 const languages = ["fa", "ar", "es", "de", "nl", "fr", "pl", "it"];
 // Some technical terms and international abbreviations are correctly identical in these locales.
+// Some words are correct as written in a language (for example "ID" everywhere, or "Home" in Dutch and Italian).
+// These few identical results are accepted on purpose.
 const validIdentical = {
   fa: new Set(["ID", "L", "example@email.com"]),
   ar: new Set(["ID", "L", "example@email.com"]),
@@ -85,6 +97,7 @@ const validIdentical = {
   ]),
 };
 
+// decodeEntities: turn HTML entities such as &amp; back into normal characters before checking.
 function decodeEntities(value) {
   return value
     .replace(/&amp;/g, "&")
@@ -95,16 +108,20 @@ function decodeEntities(value) {
     .replace(/&gt;/g, ">");
 }
 
+// missing collects every text that has no translation.
 const missing = [];
 for (const filename of fs
   .readdirSync(publicDir)
   .filter((name) => name.endsWith(".html"))) {
+  // Check every HTML page in public.
   let html = fs.readFileSync(path.join(publicDir, filename), "utf8");
+  // Remove HTML comments, script blocks and style blocks, so only visible page text is checked.
   html = html
     .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/<script\b[\s\S]*?<\/script>/gi, "")
     .replace(/<style\b[\s\S]*?<\/style>/gi, "");
 
+  // Collect visible text between > and <. Skip empty text, the brand name LEGACY, and text that is only punctuation, symbols or numbers.
   const strings = [];
   for (const match of html.matchAll(/>([^<>]+)</g)) {
     const value = decodeEntities(match[1]).replace(/\s+/g, " ").trim();
@@ -113,12 +130,14 @@ for (const filename of fs
     strings.push(value);
   }
   for (const match of html.matchAll(
+    // Also collect visible attributes: placeholder, title, aria-label and alt. Links starting with http are skipped.
     /\b(?:placeholder|title|aria-label|alt)\s*=\s*(["'])(.*?)\1/gi,
   )) {
     const value = decodeEntities(match[2]).trim();
     if (value && !/^https?:\/\//i.test(value)) strings.push(value);
   }
 
+  // For each text and each language, call translate(). If the answer is still English and not in validIdentical, the translation is missing.
   for (const value of new Set(strings)) {
     for (const language of languages) {
       if (validIdentical[language].has(value)) continue;
@@ -130,6 +149,7 @@ for (const filename of fs
 }
 
 // Client-side messages created after page load must also be present in the dictionaries.
+// Messages that browser scripts show later (status lines, prompts, audit labels). Each one must exist in the dictionaries.
 const dynamicUiMessages = [
   "The passwords do not match.",
   "Use at least 12 characters.",
@@ -353,6 +373,7 @@ const dynamicUiMessages = [
   "Cryptocurrency",
   "General record",
 ];
+// Check every dynamic message in every language. A few words are the same in some languages and are skipped on purpose.
 for (const message of dynamicUiMessages) {
   for (const language of languages) {
     if (message === "System" && ["de", "pl"].includes(language)) continue;
@@ -365,6 +386,7 @@ for (const message of dynamicUiMessages) {
 }
 
 // Exercise the interpolation paths used by dynamic API messages, not just their dictionary templates.
+// extractFunction: cut one complete function out of the source text by counting { and }.
 function extractFunction(source, functionStart) {
   const open = source.indexOf("{", functionStart);
   let depth = 0;
@@ -377,18 +399,21 @@ function extractFunction(source, functionStart) {
   }
   throw new Error("Could not extract dynamic API translation function.");
 }
+// Find translateApiMessage(), the function that translates messages coming from the server API.
 const apiFunctionStart = source.indexOf(
   "  function translateApiMessage(message)",
 );
 if (apiFunctionStart < 0)
   throw new Error("Dynamic API message translator is missing.");
 const apiFunctionSource = extractFunction(source, apiFunctionStart);
+// Test four example API messages in different languages. Each translated result must differ from the English input.
 for (const [language, message] of [
   ["es", "Your independent consent was approved."],
   ["fr", "Request moved to Under Review."],
   ["de", "Cooling-off period ends 2026-12-08T12:00:00.000Z."],
   ["it", "beneficiary_approval_required must be true or false."],
 ]) {
+  // Small fake context for translateApiMessage: current language, translate() and a simple {{value}} filler.
   const apiContext = {
     currentLanguage: language,
     translate: context.__translateForCheck,
@@ -411,11 +436,13 @@ for (const [language, message] of [
 }
 
 // Test audit-detail interpolation while preserving dynamic IDs, names, and hashes.
+// Find window.LEGACY_TRANSLATE_AUDIT_DETAILS, the helper that translates audit log detail lines.
 const auditHelperStart = source.indexOf(
   "  window.LEGACY_TRANSLATE_AUDIT_DETAILS = (detail) => {",
 );
 if (auditHelperStart < 0)
   throw new Error("Audit detail localization helper is missing.");
+// Cut the arrow-function body by counting braces, the same way as extractFunction.
 const auditBodyStart = source.indexOf("{", auditHelperStart);
 let auditDepth = 0;
 let auditBodyEnd = -1;
@@ -432,6 +459,7 @@ for (let index = auditBodyStart; index < source.length; index += 1) {
 if (auditBodyEnd < 0)
   throw new Error("Could not extract audit detail localization helper.");
 const auditHelperSource = source.slice(auditHelperStart, auditBodyEnd);
+// Test example audit detail lines (with names, ids and percentages) in six languages.
 for (const [language, detail] of [
   ["es", "Created asset: Family house (ID: 27)"],
   ["fr", "Request 15 moved to Approved"],
@@ -443,6 +471,7 @@ for (const [language, detail] of [
   ["it", "Updated beneficiary 4 allocation on asset 8 to 25%."],
   ["nl", "Original administrator role restored after schema migration."],
 ]) {
+  // Small fake context for the audit helper.
   const auditContext = {
     currentLanguage: language,
     translate: context.__translateForCheck,
@@ -464,8 +493,11 @@ for (const [language, detail] of [
 }
 
 // API error/success messages are also visible in the interface after fetch().json(); verify their translations.
+// Collect all user-facing messages from the server code: message: "...", message: '...' and new Error("...").
 const serverDir = path.join(__dirname, "..", "server");
+// apiMessages holds every message text found in the server files.
 const apiMessages = new Set();
+// collectApiMessages: walk the server folder and search each .js file for message strings.
 function collectApiMessages(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     const fullPath = path.join(directory, entry.name);
@@ -485,6 +517,7 @@ function collectApiMessages(directory) {
   }
 }
 collectApiMessages(serverDir);
+// These messages are only for logs or the console. Users never see them, so they do not need translation.
 const internalOnlyMessages = new Set([
   "Admin safety check failed. Nothing was deleted.",
   "LEGACY server is running successfully!",
@@ -492,6 +525,7 @@ const internalOnlyMessages = new Set([
   "Safety check failed. No account was changed.",
   "Unexpected number of users deleted. Rolling back.",
 ]);
+// Every other server message must have a translation in every language.
 for (const message of apiMessages) {
   if (internalOnlyMessages.has(message)) continue;
   for (const language of languages) {
@@ -501,6 +535,7 @@ for (const message of apiMessages) {
   }
 }
 
+// Any missing text: print the list and exit with code 1 so npm test fails. Otherwise print the success line.
 if (missing.length) {
   process.stderr.write(
     `Localization check failed: ${missing.length} untranslated static strings.\n`,

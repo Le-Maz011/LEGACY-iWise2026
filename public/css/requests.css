@@ -1,4 +1,7 @@
 /* Request-page styles. The shared layout and sidebar come from dashboard.css. */
+/*
+ * Sections: intro, account card, stat counters, create form, filter, request table, status badges and action buttons.
+ */
 
 button,
 input,
@@ -7,6 +10,9 @@ select {
   font: inherit;
 }
 
+/*
+ * Intro row: title and description on the left.
+ */
 .requests-intro {
   display: flex;
   justify-content: space-between;
@@ -23,6 +29,9 @@ select {
   font-size: 14px;
   line-height: 1.7;
 }
+/*
+ * Small card on the right that shows the logged-in user's name and role.
+ */
 .request-user-card {
   min-width: 175px;
   padding: 17px 21px;
@@ -47,6 +56,9 @@ select {
   text-transform: capitalize;
 }
 
+/*
+ * Four stat cards: total, pending, approved and rejected requests.
+ */
 .stats-grid {
   margin-bottom: 24px;
 }
@@ -58,6 +70,9 @@ select {
   font-size: 11px;
 }
 
+/*
+ * Panel used for the create form and for the request table.
+ */
 .request-panel {
   padding: 27px;
   margin-bottom: 24px;
@@ -65,6 +80,9 @@ select {
   border: 1px solid #29364a;
   border-radius: 9px;
 }
+/*
+ * Panel heading row: title on the left, filter on the right.
+ */
 .request-section-heading {
   display: flex;
   justify-content: space-between;
@@ -81,6 +99,9 @@ select {
   font-size: 13px;
   line-height: 1.6;
 }
+/*
+ * Create-request form: asset id and message fields.
+ */
 .request-form-grid {
   display: grid;
   grid-template-columns: minmax(180px, 0.7fr) minmax(280px, 1.3fr);
@@ -99,6 +120,9 @@ select {
 }
 .request-form-group input,
 .request-form-group textarea,
+/*
+ * Status filter dropdown.
+ */
 #statusFilter {
   width: 100%;
   padding: 12px 13px;
@@ -116,6 +140,9 @@ select {
 .request-form-group textarea {
   resize: vertical;
 }
+/*
+ * Submit button and form message.
+ */
 .primary-button {
   border: 0;
   cursor: pointer;
@@ -143,6 +170,9 @@ select {
 #statusFilter {
   cursor: pointer;
 }
+/*
+ * Request table: scroll wrapper, header colors and row hover.
+ */
 .request-table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -177,6 +207,9 @@ select {
   padding: 35px !important;
   color: #929eb0 !important;
 }
+/*
+ * Status badges: pending (gold), under review (blue), approved (green), rejected (red), executed (green).
+ */
 .status-badge {
   display: inline-block;
   padding: 6px 10px;
@@ -204,6 +237,9 @@ select {
   background: #303052;
   color: #b7b4ff;
 }
+/*
+ * Action buttons inside table rows (review, approve, reject, execute, verify).
+ */
 .action-btn {
   padding: 7px 10px;
   margin: 3px;
@@ -222,6 +258,9 @@ select {
   cursor: not-allowed;
 }
 
+/*
+ * Responsive rules: form fields stack under 1000px; panels and filter tighten under 700px.
+ */
 @media (max-width: 1000px) {
   .request-form-grid {
     grid-template-columns: 1fr;

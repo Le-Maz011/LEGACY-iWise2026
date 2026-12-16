@@ -1,4 +1,10 @@
+/*
+ * Readable layout for the Transfer Rules page (transfers.html): wider workspace, cards, step list, condition checkboxes, summary and light-theme rules.
+ */
 /* Clear, accessible transfer-rule editor */
+/*
+ * Page wrapper: width limit.
+ */
 .transfer-workspace {
   max-width: 1500px;
 }
@@ -19,6 +25,9 @@
   line-height: 1.7;
 }
 .transfer-explainer,
+/*
+ * Transfer card: dark panel with rounded corners.
+ */
 .transfer-card {
   margin: 0 0 18px;
   padding: 24px;
@@ -32,6 +41,9 @@
   color: #f2f4f7;
   font-size: 19px;
 }
+/*
+ * Five-step explainer list with numbered gold circles.
+ */
 .transfer-explainer ol {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -78,6 +90,9 @@
 }
 .asset-picker-card > div > p:last-child,
 .transfer-section-heading p:last-child,
+/*
+ * Text, email input and feedback line inside cards.
+ */
 .transfer-card > p:not(.eyebrow) {
   color: #aab6c8;
   font-size: 13px;
@@ -105,6 +120,9 @@
   color: #aab6c8;
   font-size: 12px;
 }
+/*
+ * Section heading row with a read-only note.
+ */
 .transfer-section-heading {
   display: flex;
   justify-content: space-between;
@@ -120,6 +138,9 @@
   font-size: 11px;
   white-space: nowrap;
 }
+/*
+ * Group of checkboxes for one kind of condition.
+ */
 .condition-group {
   padding: 17px 0;
   border-top: 1px solid #2b3b51;
@@ -129,6 +150,9 @@
   color: #e7c681;
   font-size: 14px;
 }
+/*
+ * One checkbox row: box on the left, bold title and small help text.
+ */
 .rule-option {
   display: flex;
   align-items: flex-start;
@@ -168,6 +192,9 @@
 .field-help {
   margin-top: 7px;
 }
+/*
+ * Plain-English summary box and the Save button.
+ */
 .transfer-flow-preview {
   margin: 18px 0;
   padding: 16px;
@@ -194,7 +221,13 @@
   opacity: 0.62;
   cursor: not-allowed;
 }
+/*
+ * Tablets and phones: the step list wraps into fewer columns.
+ */
 @media (max-width: 1000px) {
+  /*
+   * Phones: step list in two columns, then one column under 560px.
+   */
   .transfer-explainer ol {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -217,6 +250,9 @@
 
 /* این قوانین بعد از فایل ui-enhancements بارگذاری می‌شوند تا ظاهر حالت روشن را یکدست نگه دارند.
    Hame panel-ha, card-ha, step-ha, label-ha va text-haye komaki ro readable mikonand. */
+/*
+ * Light theme rules for this page: headings, cards, inputs, placeholders and the explainer list.
+ */
 html[data-theme="light"] .transfer-page-heading {
   border-color: #d7dee8 !important;
 }
@@ -303,6 +339,9 @@ html[data-theme="light"] .transfer-workspace .transfer-explainer,
 html[data-theme="light"] .transfer-workspace .transfer-card,
 html[data-theme="light"] .transfer-workspace .transfer-flow-preview,
 html[data-theme="light"] .transfer-workspace .transfer-explainer li,
+/*
+ * Final light-theme contrast pass for headings, explanatory text and the step numbers.
+ */
 html[data-theme="light"] .transfer-workspace .rule-option {
   background: #ffffff !important;
   color: #172334 !important;

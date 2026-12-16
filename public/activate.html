@@ -1,5 +1,10 @@
+<!--
+  Account activation page. An invited beneficiary or lawyer enters the invitation token here and chooses a password.
+  public/js/activate.js sends this form to the server.
+-->
 <!doctype html>
 <html lang="en">
+  <!-- Page head: title and stylesheets (base style, auth page, shared UI, contrast fixes). -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,6 +14,7 @@
     <link rel="stylesheet" href="css/ui-enhancements.css" />
     <link rel="stylesheet" href="css/contrast-fixes.css?v=20261212-1" />
   </head>
+  <!-- Top bar with the logo and a Login link, then one centered card with the activation form. -->
   <body class="auth-page">
     <header class="auth-header">
       <a href="index.html" class="auth-logo">LEGACY<span>.</span></a>
@@ -23,19 +29,23 @@
             Enter the invitation token shared with you and choose a password.
           </p>
         </div>
+        <!-- Activation form. activate.js reads these fields and posts them to /api/auth/activate. -->
         <form id="activationForm">
           <label for="accountType">Account Type</label>
+          <!-- Account type of the invitation. The server checks that it matches the invitation. -->
           <select id="accountType" required>
             <option value="beneficiary">Beneficiary</option>
             <option value="lawyer">Lawyer</option>
           </select>
           <label for="activationTokenInput">Activation Token</label>
+          <!-- Paste the one-time invitation token that the owner or lawyer shared with you. -->
           <textarea
             id="activationTokenInput"
             rows="3"
             required
             autocomplete="off"
           ></textarea>
+          <!-- Choose a password (12 to 128 characters), then type it again to confirm. -->
           <label for="activationPassword">Create Password</label>
           <input
             id="activationPassword"
@@ -52,14 +62,17 @@
             maxlength="128"
             required
           />
+          <!-- Submit the form. On success the account is activated and the browser moves on to login. -->
           <button type="submit" class="auth-submit">Activate Account</button>
         </form>
+        <!-- activate.js shows success or error text here. -->
         <p id="activationMessage" role="status"></p>
         <div class="auth-footer">
           LEGACY. Protect what matters. Plan what comes next.
         </div>
       </div>
     </main>
+    <!-- ui-enhancements.js adds navigation, language and theme. activate.js handles this form. -->
     <script src="js/ui-enhancements.js" defer></script>
     <script src="js/activate.js"></script>
   </body>

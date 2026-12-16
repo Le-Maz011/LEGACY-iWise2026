@@ -1,16 +1,19 @@
-const express = require("express");
-const db = require("../database/database");
-const { requireAuth } = require("../middleware/auth");
+const express = require("express"); // Web server framework. It gives us the Router class.
+const db = require("../database/database"); // The shared SQLite database connection.
+const { requireAuth } = require("../middleware/auth"); // Helper that requires a logged-in user.
 
-const router = express.Router();
+const router = express.Router(); // Make a small router for the /api/audit URLs.
 
+// GET /api/audit/ -> the activity history that this user is allowed to see.
+// requireAuth runs first: the user must be logged in.
 router.get("/", requireAuth, (req, res) => {
   try {
-    const userId = req.session.user.id;
-    const role = req.session.user.role;
+    const userId = req.session.user.id; // Id of the logged-in user.
+    const role = req.session.user.role; // Role of the logged-in user.
 
-    let logs;
+    let logs; // This will hold the list of log rows.
     if (role === "admin") {
+      // Admin sees the newest 500 rows from all users.
       logs = db
         .prepare(
           `
@@ -24,6 +27,8 @@ router.get("/", requireAuth, (req, res) => {
         )
         .all();
     } else if (role === "owner") {
+      // Owner sees rows made by this owner, and rows about this owner's assets.
+      // The Subquery (SELECT id FROM assets WHERE owner_id = ?) lists the owner's assets.
       logs = db
         .prepare(
           `
@@ -37,8 +42,9 @@ router.get("/", requireAuth, (req, res) => {
         LIMIT 250
       `,
         )
-        .all(userId, userId);
+        .all(userId, userId); // First ? is the user id, second ? is the owner id.
     } else {
+      // Beneficiary, lawyer and other roles see only rows made by themselves.
       logs = db
         .prepare(
           `
@@ -54,8 +60,10 @@ router.get("/", requireAuth, (req, res) => {
         .all(userId);
     }
 
+    // Send the list to the page.
     res.json({ success: true, logs });
   } catch (error) {
+    // Any database problem is written to the server log and sent as a 500 error.
     console.error("Audit log error:", error);
     res
       .status(500)
@@ -63,4 +71,4 @@ router.get("/", requireAuth, (req, res) => {
   }
 });
 
-module.exports = router;
+module.exports = router; // Export the router so server.js can mount it.

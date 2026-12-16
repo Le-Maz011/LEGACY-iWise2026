@@ -1,3 +1,6 @@
+/*
+ * This file fixes color contrast everywhere. It is loaded last on every page (after all other CSS), so light-theme text, tables, links, inputs and hover states stay readable.
+ */
 /* LEGACY global contrast and hover corrections.
    Loaded last on every page so role/page styles cannot reintroduce unreadable states. */
 
@@ -85,6 +88,9 @@ html[data-theme="light"]
   color: #536174 !important;
 }
 
+/*
+ * Hover and focus states in the light theme: cards and buttons keep a light background with dark text.
+ */
 /* Light theme: hover must not turn a light card or control dark. */
 html[data-theme="light"]
   body
@@ -144,6 +150,9 @@ html[data-theme="light"]
   color: #26364b;
 }
 
+/*
+ * Links in the light theme keep readable colors on hover, focus and on the active menu item.
+ */
 /* Light navigation and links: maintain contrast on hover/focus/active. */
 html[data-theme="light"]
   body
@@ -190,12 +199,18 @@ html[data-theme="light"]
   filter: brightness(0.97);
 }
 html[data-theme="light"] body :is(input, select, textarea):hover,
+/*
+ * Form fields in the light theme: white background and dark text, including when focused.
+ */
 html[data-theme="light"] body :is(input, select, textarea):focus {
   background: #ffffff !important;
   color: #172334 !important;
   border-color: #9aabc0 !important;
 }
 
+/*
+ * Admin console in the light theme: stronger rules override the old dark admin styles.
+ */
 /* Admin console had a dark row-hover rule with higher specificity than the
    generic light palette. This explicitly neutralizes it in light mode. */
 html[data-theme="light"] body.admin-role-layout,
@@ -217,6 +232,9 @@ html[data-theme="light"]
   color: #26364b !important;
 }
 
+/*
+ * Dark theme: empty state text and table text must stay light on dark backgrounds.
+ */
 /* Dark theme: empty states and table text stay light on dark surfaces. */
 html[data-theme="dark"]
   body
@@ -246,12 +264,18 @@ html[data-theme="dark"]
   color: #c6d0df !important;
 }
 
+/*
+ * Keyboard focus ring: a visible outline for links, buttons and fields, even without a mouse.
+ */
 /* Clear keyboard focus without relying on hover alone. */
 html body :is(a, button, input, select, textarea):focus-visible {
   outline: 2px solid #c69b50 !important;
   outline-offset: 2px !important;
 }
 
+/*
+ * Cleanup rules: remove accidental banner-like backgrounds behind headings and status messages.
+ */
 /* Remove accidental white/coloured text strips from page-intro and status copy.
    These are text containers, not cards; they must sit directly on the page canvas. */
 html

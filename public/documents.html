@@ -1,5 +1,7 @@
+<!-- Documents page. public/js/documents.js saves document records, uploads files to the server and lists saved documents. -->
 <!doctype html>
 <html lang="en">
+  <!-- Page head: title and stylesheets. -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,6 +17,7 @@
       <aside class="sidebar">
         <a href="index.html" class="logo">LEGACY<span>.</span></a>
         <p class="sidebar-label">WORKSPACE</p>
+        <!-- Sidebar menu. Documents is the active item. -->
         <nav class="sidebar-nav">
           <a href="dashboard.html" class="nav-link"
             ><span aria-hidden="true">▦</span>Dashboard</a
@@ -47,6 +50,7 @@
         </div>
       </aside>
       <main class="main-content">
+        <!-- Top bar with the page name. -->
         <header class="topbar">
           <div>
             <p class="eyebrow">LEGACY WORKSPACE</p>
@@ -54,6 +58,7 @@
           </div>
         </header>
 
+        <!-- Page title and short description. -->
         <section class="workspace-intro">
           <p class="eyebrow">YOUR RECORDS</p>
           <h1>Important Documents</h1>
@@ -63,6 +68,7 @@
           </p>
         </section>
         <section class="workspace-grid">
+          <!-- Left card: form to create a document record. A file (PDF, JPG or PNG, up to 5 MB) is optional. -->
           <article class="workspace-card" id="documentFormCard">
             <div class="card-heading">
               <h3>Add a document record</h3>
@@ -70,6 +76,7 @@
                 Save its details and, if available, a secure reference link.
               </p>
             </div>
+            <!-- Document form. documents.js collects these fields and sends them to /api/documents. -->
             <form id="documentForm" class="workspace-form">
               <label for="documentTitle">Document title</label>
               <input
@@ -131,22 +138,27 @@
               ></p>
             </form>
           </article>
+          <!-- Right card: list of saved document records. -->
           <article class="workspace-card">
             <div class="card-heading">
               <h3>Document register</h3>
               <p id="documentCount">Loading records...</p>
             </div>
+            <!-- documents.js builds one card per document here. -->
             <div id="documentsList" class="record-list"></div>
+            <!-- Shown when there are no document records yet. -->
             <div id="documentsEmpty" class="empty-state" hidden>
               No document records yet. Add your first record.
             </div>
           </article>
         </section>
 
+        <!-- documents.js writes general status or error text here. -->
         <p id="pageMessage" class="workspace-message" role="status"></p>
         <footer>LEGACY © 2026 — Digital Inheritance Management</footer>
       </main>
     </div>
+    <!-- ui-enhancements.js adds shared UI. documents.js loads and saves the records. -->
     <script src="js/ui-enhancements.js" defer></script>
     <script src="js/documents.js"></script>
     <script src="js/role-navigation.js" defer></script>

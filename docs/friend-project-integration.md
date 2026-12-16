@@ -1,3 +1,4 @@
+<!-- This doc records what the teammate ZIP changed and how it was adapted to live data. -->
 # Teammate ZIP integration notes
 
 ## What was in the companion ZIP

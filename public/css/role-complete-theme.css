@@ -1,11 +1,17 @@
 /* این فایل ظاهر همه نقش‌ها را یکدست می‌کند. چون آخر از همه بارگذاری می‌شود، رنگ‌های تیره‌ای را که از فایل‌های قدیمی باقی مانده‌اند هم اصلاح می‌کند. */
 
 /* Shared motion inspired by the teammate's hover transitions; intentionally restrained. */
+/*
+ * Motion speed variables (fast and soft). The next block adds a small reveal animation only when the user allows motion.
+ */
 :root {
   --legacy-motion-fast: 160ms ease;
   --legacy-motion-soft: 240ms ease;
 }
 @media (prefers-reduced-motion: no-preference) {
+  /*
+   * Final theme layer, loaded last on every page. It gives all roles one look, adds subtle motion, styles the summary panels and provides the full light theme.
+   */
   .legacy-reveal {
     transform: translateY(10px);
     transition-duration: 380ms;
@@ -68,6 +74,9 @@
     transform: translateY(-2px);
   }
 }
+/*
+ * Users who ask for less motion get no animations.
+ */
 @media (prefers-reduced-motion: reduce) {
   html body *,
   html body *::before,
@@ -80,6 +89,9 @@
 }
 
 /* Friend design adapted to LEGACY's real role-aware dashboard and live data. */
+/*
+ * Role dashboard welcome card and stat cards: final style adapted from the teammate's design, filled with live data.
+ */
 .role-dashboard .role-welcome {
   position: relative;
   overflow: hidden;
@@ -129,6 +141,9 @@
 }
 
 /* Adapted Rule Summary: all figures come from the selected asset's actual saved rules. */
+/*
+ * Rule summary panels: heading, grid of summary items with icons, and smaller layouts on tablets and phones.
+ */
 .friend-rule-summary {
   margin: 18px 0 22px;
   padding: 24px;
@@ -201,6 +216,9 @@
 }
 
 /* در حالت روشن، پنل‌ها، متن‌ها، فرم‌ها و منوها رنگ‌بندی خوانا و هماهنگی دارند. */
+/*
+ * Light theme starts here: readable background, text and panel colors across all pages.
+ */
 html[data-theme="light"] body {
   background: #f3f5f8 !important;
   color: #172334 !important;
@@ -366,6 +384,9 @@ html[data-theme="light"]
   ) {
   color: #536174 !important;
 }
+/*
+ * Light theme form fields and placeholders.
+ */
 html[data-theme="light"] body :is(input, select, textarea, #statusFilter) {
   background: #ffffff !important;
   color: #172334 !important;
@@ -469,6 +490,9 @@ html[data-theme="light"] body :is(.mainfooter, .role-dashboard-footer) {
   color: #536174 !important;
 }
 
+/*
+ * Landing page and login / activation pages in the light theme.
+ */
 /* Landing and authentication screens retain their own layouts but use the same readable palette. */
 html[data-theme="light"]
   body
@@ -693,6 +717,9 @@ html[data-theme="light"]
   :is(h1, h2, h3, p, span, strong) {
   color: #26364b !important;
 }
+/*
+ * Light theme progress bars, avatars and status colors (green success, blue info, orange pending).
+ */
 html[data-theme="light"] body :is(.progress-track) {
   background: #e4eaf1 !important;
 }

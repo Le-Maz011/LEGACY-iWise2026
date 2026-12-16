@@ -1,6 +1,12 @@
+/*
+ * Styles for guide.html (How to use LEGACY): heading, role step lists, caution notes, shared summary list and phone layout.
+ */
 .guide-main {
   max-width: 1100px !important;
 }
+/*
+ * Guide title block.
+ */
 .guide-heading {
   margin: 12px 0 24px;
 }
@@ -14,6 +20,9 @@
 }
 .guide-role-note,
 .guide-role,
+/*
+ * Shared summary box at the bottom: a list of what each page does.
+ */
 .guide-shared {
   padding: clamp(18px, 3vw, 28px);
   margin: 18px 0;
@@ -31,6 +40,9 @@
   margin-top: 0;
   color: var(--legacy-gold-strong);
 }
+/*
+ * Role step list: numbered steps, bold step names and gold caution notes.
+ */
 .guide-role ol {
   padding-inline-start: 24px;
   line-height: 1.8;
@@ -62,6 +74,9 @@
   margin: 0;
   color: var(--legacy-muted);
 }
+/*
+ * Role sections are hidden by default. guide.js adds .is-current to show only the section for the logged-in role.
+ */
 [data-role] {
   display: none;
 }
@@ -69,6 +84,9 @@
   display: block;
   animation: legacy-fade-up 0.3s ease both;
 }
+/*
+ * Phone layout: the shared summary list stacks into one column.
+ */
 @media (max-width: 560px) {
   .guide-shared dl {
     grid-template-columns: 1fr;

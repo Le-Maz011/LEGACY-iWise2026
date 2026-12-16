@@ -1,5 +1,7 @@
+<!-- Administrator system health page. public/js/admin-health.js runs read-only database checks and shows the results. -->
 <!doctype html>
 <html lang="en">
+  <!-- Page head: title and stylesheets for the admin layout. -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,6 +13,7 @@
   </head>
   <body>
     <div class="admin-layout admin-role-layout">
+      <!-- Sidebar: admin menu. The active link marks this page (System Health). -->
       <aside class="sidebar">
         <a href="admin.html" class="logo">LEGACY<span>.</span></a>
         <p class="sidebar-label">SYSTEM CONTROL</p>
@@ -37,6 +40,7 @@
         </div>
       </aside>
       <main class="admin-main">
+        <!-- Header: page title and the Run checks button. -->
         <header class="admin-top">
           <div>
             <p class="eyebrow">READ-ONLY DIAGNOSTICS</p>
@@ -48,9 +52,11 @@
           </div>
           <button id="refreshHealthButton" type="button">Run checks</button>
         </header>
+        <!-- admin-health.js writes the overall status here. -->
         <p id="healthMessage" class="message" role="status">
           Loading system health…
         </p>
+        <!-- Four result boxes: overall status, database integrity, foreign-key problems and invitation tables. -->
         <section class="stats-grid">
           <article class="stat">
             <span>Overall status</span><strong id="healthStatus">—</strong>
@@ -69,11 +75,13 @@
           </article>
         </section>
         <section class="panel">
+          <!-- Shows the newest audit event and the time of the last check. -->
           <div class="panel-head"><h2>Latest recorded activity</h2></div>
           <p id="lastActivity">No activity data available.</p>
           <small id="checkedAt"></small>
         </section>
         <section class="panel">
+          <!-- Plain-English explanation of what each check does and does not prove. -->
           <div class="panel-head"><h2>What these checks mean</h2></div>
           <p>
             Database integrity checks whether SQLite can read the database
@@ -85,6 +93,7 @@
         <footer>LEGACY © 2026 — Digital Inheritance Management</footer>
       </main>
     </div>
+    <!-- ui-enhancements.js and role-navigation.js add shared UI. admin-health.js runs the checks. -->
     <script src="js/ui-enhancements.js" defer></script>
     <script src="js/role-navigation.js" defer></script>
     <script src="js/admin-health.js" defer></script>

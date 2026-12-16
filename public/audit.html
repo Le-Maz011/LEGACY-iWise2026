@@ -1,5 +1,7 @@
+<!-- User audit log page. public/js/audit.js loads the activity history for the logged-in user. -->
 <!doctype html>
 <html lang="en">
+  <!-- Page head: title and stylesheets. -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,6 +17,7 @@
       <aside class="sidebar">
         <a href="index.html" class="logo">LEGACY<span>.</span></a>
         <p class="sidebar-label">WORKSPACE</p>
+        <!-- Sidebar menu. Audit Log is the active item. -->
         <nav class="sidebar-nav">
           <a href="dashboard.html" class="nav-link"
             ><span aria-hidden="true">▦</span>Dashboard</a
@@ -47,6 +50,7 @@
         </div>
       </aside>
       <main class="main-content">
+        <!-- Top bar with the page name. -->
         <header class="topbar">
           <div>
             <p class="eyebrow">LEGACY WORKSPACE</p>
@@ -54,6 +58,7 @@
           </div>
         </header>
 
+        <!-- Short introduction that explains what the audit log is. -->
         <section class="workspace-intro">
           <p class="eyebrow">ACCOUNTABILITY</p>
           <h1>Activity History</h1>
@@ -62,6 +67,7 @@
             workspace.
           </p>
         </section>
+        <!-- Card with the activity table: action, details, user and date. -->
         <section class="workspace-card">
           <div class="card-heading">
             <h3>Audit Log</h3>
@@ -77,18 +83,22 @@
                   <th>Date</th>
                 </tr>
               </thead>
+              <!-- audit.js adds one row per recorded event here. -->
               <tbody id="auditTableBody"></tbody>
             </table>
           </div>
+          <!-- Shown when no activity has been recorded yet. -->
           <div id="auditEmpty" class="empty-state" hidden>
             No activity has been recorded yet.
           </div>
         </section>
 
+        <!-- audit.js writes loading or error text here. -->
         <p id="pageMessage" class="workspace-message" role="status"></p>
         <footer>LEGACY © 2026 — Digital Inheritance Management</footer>
       </main>
     </div>
+    <!-- ui-enhancements.js adds shared UI. audit.js loads the log. role-navigation.js adapts the menu to the role. -->
     <script src="js/ui-enhancements.js" defer></script>
     <script src="js/audit.js"></script>
     <script src="js/role-navigation.js" defer></script>

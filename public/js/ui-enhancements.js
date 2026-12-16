@@ -1,9 +1,11 @@
 /* راهنمای هم‌تیمی‌ها: تابع‌ها و مسیرهای مرتبط را از روی اسم و روند اجرای کد دنبال کنید. کنترل دسترسی و اعتبارسنجی را حذف نکنید. */
 /* LEGACY UI enhancements: navigation, localization, theme and subtle motion. */
 /* این فایل بخش‌های مختلف رابط کاربری را مدیریت می‌کند؛ برای تغییرش، اول واژه‌نامه ترجمه‌ها و بعد زبان، پوسته و انیمیشن‌ها را بررسی کنید. */
+// Shared browser script loaded on every page. It has two big parts: translation dictionaries (English text -> 8 languages) and functions that add the shared navigation, switch language, switch theme and add small animations.\nIt is wrapped in an IIFE (a function that runs at once) with "use strict", so helper names stay private to this file.
 (() => {
   "use strict";
 
+  // Language code -> name shown in the language menu.
   const languageNames = {
     en: "English",
     fa: "فارسی",
@@ -15,6 +17,7 @@
     pl: "Polski",
     it: "Italiano",
   };
+  // First dictionary: English text -> [Persian, Arabic, Spanish].
   const translations = {
     "About Us": ["درباره ما", "من نحن", "Acerca de"],
     Features: ["امکانات", "المميزات", "Funciones"],
@@ -801,6 +804,7 @@
 
   // Core navigation labels translated for the five additional language choices.
   // Longer page copy is still being localized in the page dictionaries.
+  // Second dictionary: English text -> [Persian, Arabic, Spanish] for navigation and shared labels.
   const additionalTranslations = {
     "Your Assigned Assets": [
       "دارایی\u200cهای تخصیص\u200cیافته به شما",
@@ -1186,6 +1190,7 @@
 
   // ترجمه‌های تکمیلی رابط کاربری در این بخش قرار دارند؛ ترتیب زبان‌ها آلمانی، هلندی، فرانسوی، لهستانی و ایتالیایی است.
   // اینجا متن‌های پرکاربرد هم ترجمه می‌شوند تا منوها و فرم‌ها به انگلیسی باقی نمانند.
+  // Third dictionary: English text -> [German, Dutch, French, Polish, Italian] (5 items).
   const localizedPhrases = {
     Invitation: [
       "Einladung",
@@ -4443,6 +4448,7 @@
   };
 
   // متن‌های پرتکرار صفحه‌های کاری برای فارسی، عربی و اسپانیایی هم در این بخش تکمیل شده‌اند.
+  // Fourth dictionary: English text -> [Persian, Arabic, Spanish] (3 items).
   const legacyThreePhrases = {
     Invitation: ["دعوت‌نامه", "دعوة", "Invitación"],
     "Awaiting activation": [
@@ -5052,6 +5058,7 @@
 
   // این واژه‌نامه، متن‌های راهنما و مراحل انتقال را برای هر هشت زبان ترجمه می‌کند.
   // ترتیب آرایه زبان‌ها این است: fa، ar، es، بعد de، nl، fr، pl و it. هر متن تازه باید برای همه این زبان‌ها ترجمه داشته باشد.
+  // Adds more phrases to legacyThreePhrases (fa, ar, es).
   Object.assign(legacyThreePhrases, {
     "How to Use LEGACY | LEGACY": [
       "راهنمای استفاده از LEGACY | LEGACY",
@@ -5530,6 +5537,7 @@
     ],
   });
 
+  // Adds more phrases to localizedPhrases (de, nl, fr, pl, it).
   Object.assign(localizedPhrases, {
     "This guide is showing the instructions for your owner account.": [
       "Diese Anleitung zeigt die Hinweise für Ihr Eigentümerkonto.",
@@ -6195,6 +6203,7 @@
 
   // متن‌های باقی‌مانده در صفحه‌های اصلی، مدیریت، مدارک و گواهی هم در این بخش تکمیل شده‌اند.
   // متن‌های ثابت برای هر هشت زبان ترجمه شده‌اند؛ اطلاعات شخصی مثل نام و ایمیل ترجمه نمی‌شوند.
+  // Adds more phrases to legacyThreePhrases (fa, ar, es).
   Object.assign(legacyThreePhrases, {
     "Ownership Transfer Certificate | LEGACY": [
       "گواهی انتقال مالکیت | LEGACY",
@@ -6621,6 +6630,7 @@
     ],
   });
 
+  // Adds more phrases to localizedPhrases (de, nl, fr, pl, it).
   Object.assign(localizedPhrases, {
     "Ownership Transfer Certificate | LEGACY": [
       "Eigentumsübertragungszertifikat | LEGACY",
@@ -7161,6 +7171,7 @@
   });
 
   // برچسب‌ها و توضیحات ثابت باقی‌مانده صفحه‌ها را هم اینجا پوشش می‌دهیم.
+  // Adds more phrases to legacyThreePhrases (fa, ar, es).
   Object.assign(legacyThreePhrases, {
     "LEGACY | Digital Inheritance": [
       "LEGACY | میراث دیجیتال",
@@ -7180,6 +7191,7 @@
     Profile: ["پروفایل", "الملف الشخصي", "Perfil"],
   });
 
+  // Adds more phrases to localizedPhrases (de, nl, fr, pl, it).
   Object.assign(localizedPhrases, {
     "Create Transfer Rule | LEGACY": [
       "Übertragungsregel erstellen | LEGACY",
@@ -7666,11 +7678,13 @@
     ],
   });
 
+  // Two WeakMaps remember the English text of each node and attribute, so switching language twice does not translate a translation again.
   const textState = new WeakMap();
   const attrState = new WeakMap();
   // Expanded page-copy translations. Keep all five locale columns in this order: de, nl, fr, pl, it.
   // این واژه‌نامه متن‌های صفحه‌ها را ترجمه می‌کند؛ اگر متن تازه‌ای اضافه کردید،
   // برای هر پنج زبان ترجمه‌اش را هم اضافه کنید تا متن انگلیسی به‌عنوان جایگزین باقی نماند.
+  // Adds more phrases to localizedPhrases (de, nl, fr, pl, it).
   Object.assign(localizedPhrases, {
     "Your Legacy.": [
       "Ihr Vermächtnis.",
@@ -8078,6 +8092,7 @@
   });
 
   // Remaining page labels and fragments used by the role workspaces and guide.
+  // Adds more phrases to localizedPhrases (de, nl, fr, pl, it).
   Object.assign(localizedPhrases, {
     "Check your dashboard.": [
       "Prüfen Sie Ihr Dashboard.",
@@ -8562,6 +8577,7 @@
   });
 
   // Final compact labels and full sentences shared by pages and dynamically rendered tables.
+  // Adds more phrases to localizedPhrases (de, nl, fr, pl, it).
   Object.assign(localizedPhrases, {
     Owner: [
       "Eigentümer",
@@ -8654,6 +8670,7 @@
       ],
   });
 
+  // Adds more phrases to localizedPhrases (de, nl, fr, pl, it).
   Object.assign(localizedPhrases, {
     Use: ["Verwenden", "Gebruik", "Utiliser", "Użyj", "Usa"],
     "Administrator | LEGACY": [
@@ -8680,6 +8697,7 @@
   });
 
   // متن جای‌نگهدار، aria-label، عنوان‌ها و راهنمای شناور هم در همه زبان‌ها ترجمه می‌شوند.
+  // Adds more phrases to legacyThreePhrases (fa, ar, es).
   Object.assign(legacyThreePhrases, {
     "Enter full name": [
       "نام کامل را وارد کنید",
@@ -8762,6 +8780,7 @@
     Administrator: ["مدیر سامانه", "المسؤول", "Administrador"],
   });
 
+  // Adds more phrases to localizedPhrases (de, nl, fr, pl, it).
   Object.assign(localizedPhrases, {
     "Enter full name": [
       "Vollständigen Namen eingeben",
@@ -8901,11 +8920,13 @@
   });
 
   // نام دارایی‌ها و گزینه‌های انتخاب آیکن هم ترجمه می‌شوند.
+  // Adds more phrases to legacyThreePhrases (fa, ar, es).
   Object.assign(legacyThreePhrases, {
     house: ["خانه", "منزل", "casa"],
     vehicle: ["وسیله نقلیه", "مركبة", "vehículo"],
     financial: ["مالی", "مالي", "financiero"],
   });
+  // Adds more phrases to localizedPhrases (de, nl, fr, pl, it).
   Object.assign(localizedPhrases, {
     house: ["Haus", "huis", "maison", "dom", "casa"],
     vehicle: ["Fahrzeug", "voertuig", "véhicule", "pojazd", "veicolo"],
@@ -8919,6 +8940,7 @@
   });
 
   // برچسب‌های جدول، منو و وضعیت صفحه‌ها برای همه زبان‌ها تکمیل شده‌اند.
+  // Adds more phrases to legacyThreePhrases (fa, ar, es).
   Object.assign(legacyThreePhrases, {
     Legal: ["حقوقی", "قانوني", "Legal"],
     "SESSION ACTIVE": ["نشست فعال", "الجلسة نشطة", "SESIÓN ACTIVA"],
@@ -8940,6 +8962,7 @@
     Accounts: ["حساب‌ها", "الحسابات", "Cuentas"],
     ID: ["شناسه", "المعرّف", "ID"],
   });
+  // Adds more phrases to localizedPhrases (de, nl, fr, pl, it).
   Object.assign(localizedPhrases, {
     "Administrator | LEGACY": [
       "Administrator | LEGACY",
@@ -9013,6 +9036,7 @@
   });
 
   // پیام‌هایی که جاوااسکریپت در لحظه می‌سازد هم از واژه‌نامه ترجمه می‌شوند؛ اطلاعات شخصی مثل نام و ایمیل دست‌نخورده می‌مانند.
+  // Adds more phrases to legacyThreePhrases (fa, ar, es).
   Object.assign(legacyThreePhrases, {
     "The passwords do not match.": [
       "رمزهای عبور یکسان نیستند.",
@@ -9363,6 +9387,7 @@
     ],
   });
 
+  // Adds more phrases to localizedPhrases (de, nl, fr, pl, it).
   Object.assign(localizedPhrases, {
     "The passwords do not match.": [
       "Die Passwörter stimmen nicht überein.",
@@ -9864,6 +9889,7 @@
   });
 
   // پیام‌های موفقیت و خطایی که از API می‌آیند هم برای زبان‌های مختلف ترجمه شده‌اند.
+  // Adds more phrases to legacyThreePhrases (fa, ar, es).
   Object.assign(legacyThreePhrases, {
     "Please log in first.": [
       "لطفاً ابتدا وارد شوید.",
@@ -10193,6 +10219,7 @@
     ],
   });
 
+  // Adds more phrases to localizedPhrases (de, nl, fr, pl, it).
   Object.assign(localizedPhrases, {
     "Please log in first.": [
       "Bitte melden Sie sich zuerst an.",
@@ -10625,6 +10652,7 @@
   });
 
   // متن منوی هر نقش و عبارت‌های متغیر با استفاده از الگوهای ترجمه، به زبان انتخاب‌شده درمی‌آیند.
+  // Adds more phrases to legacyThreePhrases (fa, ar, es).
   Object.assign(legacyThreePhrases, {
     "Owner workspace": [
       "فضای کاری مالک",
@@ -10733,6 +10761,7 @@
       "Pendiente de revisión",
     ],
   });
+  // Adds more phrases to localizedPhrases (de, nl, fr, pl, it).
   Object.assign(localizedPhrases, {
     "Owner workspace": [
       "Arbeitsbereich des Eigentümers",
@@ -10884,6 +10913,7 @@
   });
 
   // دکمه‌های عملیات و پیام‌های مربوط به بررسی درخواست هم ترجمه می‌شوند.
+  // Adds more phrases to legacyThreePhrases (fa, ar, es).
   Object.assign(legacyThreePhrases, {
     Approve: ["تأیید", "موافقة", "Aprobar"],
     "Approve consent": [
@@ -10931,6 +10961,7 @@
     ACTIVITY: ["فعالیت", "نشاط", "ACTIVIDAD"],
     DELETE: ["حذف", "حذف", "ELIMINAR"],
   });
+  // Adds more phrases to localizedPhrases (de, nl, fr, pl, it).
   Object.assign(localizedPhrases, {
     Approve: ["Genehmigen", "Goedkeuren", "Approuver", "Zatwierdź", "Approva"],
     "Approve consent": [
@@ -11018,6 +11049,7 @@
   });
 
   // پیام‌های باقی‌مانده اعتبارسنجی و موفقیت API را هم برای روندهای کاری کاربر ترجمه می‌کنیم.
+  // Adds more phrases to legacyThreePhrases (fa, ar, es).
   Object.assign(legacyThreePhrases, {
     "A valid asset type is required.": [
       "نوع دارایی معتبر الزامی است.",
@@ -11468,6 +11500,7 @@
     ],
   });
 
+  // Adds more phrases to localizedPhrases (de, nl, fr, pl, it).
   Object.assign(localizedPhrases, {
     "A valid asset type is required.": [
       "Ein gültiger Vermögenswerttyp ist erforderlich.",
@@ -12097,6 +12130,7 @@
   });
 
   // چند پیام خطای مربوط به نشست، فعال‌سازی حساب و وکیل هم به ترجمه‌ها اضافه شده‌اند.
+  // Adds more phrases to legacyThreePhrases (fa, ar, es).
   Object.assign(legacyThreePhrases, {
     "Could not create your session.": [
       "ایجاد نشست شما ممکن نبود.",
@@ -12129,6 +12163,7 @@
       "No se encontró la cuenta del abogado.",
     ],
   });
+  // Adds more phrases to localizedPhrases (de, nl, fr, pl, it).
   Object.assign(localizedPhrases, {
     "Could not create your session.": [
       "Ihre Sitzung konnte nicht erstellt werden.",
@@ -12175,6 +12210,7 @@
   });
 
   // کد عملیات و جزئیات خودکاری که در گزارش فعالیت‌ها ثبت می‌شوند، با الگوهای مشخص ترجمه می‌شوند.
+  // Adds more phrases to legacyThreePhrases (fa, ar, es).
   Object.assign(legacyThreePhrases, {
     "ASSET CREATED": ["دارایی ایجاد شد", "تم إنشاء الأصل", "ACTIVO CREADO"],
     "BENEFICIARY ASSIGNED": [
@@ -12361,6 +12397,7 @@
         "Se transfirió el {{share}} % del activo {{asset}} al beneficiario {{beneficiary}}; certificado {{certificate}}; SHA-256 {{hash}}",
       ],
   });
+  // Adds more phrases to localizedPhrases (de, nl, fr, pl, it).
   Object.assign(localizedPhrases, {
     "ASSET CREATED": [
       "VERMÖGENSWERT ERSTELLT",
@@ -12633,6 +12670,7 @@
   });
 
   // پیام‌های پویای API که سمت سرور مقدارگذاری می‌شوند هم با الگوهای ترجمه پردازش می‌شوند.
+  // Adds more phrases to legacyThreePhrases (fa, ar, es).
   Object.assign(legacyThreePhrases, {
     approved: ["تأییدشده", "موافق عليه", "aprobado"],
     rejected: ["ردشده", "مرفوض", "rechazado"],
@@ -12677,6 +12715,7 @@
       "aprobación de ejecución del administrador",
     ],
   });
+  // Adds more phrases to localizedPhrases (de, nl, fr, pl, it).
   Object.assign(localizedPhrases, {
     approved: [
       "genehmigt",
@@ -12745,6 +12784,7 @@
   });
 
   // برچسب فیلدهای گواهی و گزینه‌های چاپ و بازگشت برای همه زبان‌ها ترجمه شده‌اند.
+  // Adds more phrases to legacyThreePhrases (fa, ar, es).
   Object.assign(legacyThreePhrases, {
     "Transferred from": ["انتقال از", "تم النقل من", "Transferido desde"],
     "Transferred to": ["انتقال به", "تم النقل إلى", "Transferido a"],
@@ -12766,6 +12806,7 @@
       "Volver a las solicitudes",
     ],
   });
+  // Adds more phrases to localizedPhrases (de, nl, fr, pl, it).
   Object.assign(localizedPhrases, {
     "Transferred from": [
       "Übertragen von",
@@ -12819,6 +12860,7 @@
   });
 
   // کدهای نقش که به‌صورت حروف کوچک از API می‌آیند هم به برچسب ترجمه‌شده تبدیل می‌شوند.
+  // Adds more phrases to legacyThreePhrases (fa, ar, es).
   Object.assign(legacyThreePhrases, {
     owner: ["مالک", "مالك", "propietario"],
     beneficiary: ["وارث", "مستفيد", "beneficiario"],
@@ -12832,6 +12874,7 @@
       "revisor autorizado",
     ],
   });
+  // Adds more phrases to localizedPhrases (de, nl, fr, pl, it).
   Object.assign(localizedPhrases, {
     owner: [
       "Eigentümer",
@@ -12873,11 +12916,13 @@
   });
 
   // وضعیت‌ها و نوع دارایی‌های دیگری که ممکن است در جدول یا پاسخ API دیده شوند هم پوشش داده شده‌اند.
+  // Adds more phrases to legacyThreePhrases (fa, ar, es).
   Object.assign(legacyThreePhrases, {
     Inactive: ["غیرفعال", "غير نشط", "Inactivo"],
     "Bank Account": ["حساب بانکی", "حساب مصرفي", "Cuenta bancaria"],
     Cryptocurrency: ["رمزارز", "عملة مشفرة", "Criptomoneda"],
   });
+  // Adds more phrases to localizedPhrases (de, nl, fr, pl, it).
   Object.assign(localizedPhrases, {
     Inactive: ["Inaktiv", "Inactief", "Inactif", "Nieaktywny", "Inattivo"],
     "Bank Account": [
@@ -12897,9 +12942,11 @@
   });
 
   // برچسب پیش‌فرض سوابق و مدارک برای مواقعی که دارایی مشخصی وجود ندارد.
+  // Adds more phrases to legacyThreePhrases (fa, ar, es).
   Object.assign(legacyThreePhrases, {
     "General record": ["سابقه عمومی", "سجل عام", "Registro general"],
   });
+  // Adds more phrases to localizedPhrases (de, nl, fr, pl, it).
   Object.assign(localizedPhrases, {
     "General record": [
       "Allgemeiner Eintrag",
@@ -12911,6 +12958,7 @@
   });
 
   // برچسب‌های دسترس‌پذیری منوی پیمایش هم ترجمه می‌شوند، نه فقط متنی که روی صفحه دیده می‌شود.
+  // Adds more phrases to legacyThreePhrases (fa, ar, es).
   Object.assign(legacyThreePhrases, {
     "LEGACY home": [
       "صفحه اصلی LEGACY",
@@ -12934,6 +12982,7 @@
       "Cómo usar LEGACY",
     ],
   });
+  // Adds more phrases to localizedPhrases (de, nl, fr, pl, it).
   Object.assign(localizedPhrases, {
     "LEGACY home": [
       "LEGACY-Startseite",
@@ -12972,13 +13021,16 @@
     ],
   });
 
-  let currentLanguage = "en";
+  // Start language. The saved choice from localStorage is read next, before the page paints, to avoid an English flash.
+  let currentLanguage = "en"; // Active interface language. English is the default.
   // Preference ro zودtar az API call-ha load mikonim ta matn English flash nazanad.
+  // Read the saved language before the first paint, so the English text does not flash.
   try {
     currentLanguage = localStorage.getItem("legacy-language") || "en";
   } catch (_) {}
-  if (!languageNames[currentLanguage]) currentLanguage = "en";
-  document.documentElement.lang = currentLanguage;
+  if (!languageNames[currentLanguage]) currentLanguage = "en"; // Unknown language: use English.
+  document.documentElement.lang = currentLanguage; // Tell the browser the page language.
+  // Right-to-left direction for Persian and Arabic. Left-to-right for other languages.
   document.documentElement.dir = ["fa", "ar"].includes(currentLanguage)
     ? "rtl"
     : "ltr";
@@ -12987,18 +13039,20 @@
       "legacy-rtl",
       ["fa", "ar"].includes(currentLanguage),
     );
-  const originalTitle = document.title;
+  const originalTitle = document.title; // Keep the English title to translate it later.
 
 // این تابع متن‌های صفحه را با زبان انتخاب‌شده ترجمه می‌کند؛ قبل از تغییرش، ورودی‌ها و اعتبارسنجی مربوط به آن را هم بررسی کنید.
 
+  // translate: return the text in the wanted language, or the English text when no translation exists.
   function translate(source, language) {
-    if (language === "en") return source;
+    if (language === "en") return source; // English needs no work.
     // Normalize HTML indentation/newlines so multi-line text nodes still match dictionary entries.
-    const key = source.trim().replace(/\s+/g, " ");
-    const index = { de: 0, nl: 1, fr: 2, pl: 3, it: 4 }[language];
-    const oldIndex = { fa: 0, ar: 1, es: 2 }[language];
-    const localized = localizedPhrases[key] || additionalTranslations[key];
-    const legacy = legacyThreePhrases[key];
+    const key = source.trim().replace(/\s+/g, " "); // Dictionary key: trimmed text, single spaces.
+    const index = { de: 0, nl: 1, fr: 2, pl: 3, it: 4 }[language]; // Position in the five-language entries.
+    const oldIndex = { fa: 0, ar: 1, es: 2 }[language]; // Position in the first three-language entries.
+    const localized = localizedPhrases[key] || additionalTranslations[key]; // First dictionary to check.
+    const legacy = legacyThreePhrases[key]; // Second dictionary to check.
+    // Five-language list: keep spaces at the start and end of the source text.
     if (index !== undefined && localized && localized[index]) {
       return (
         (source.match(/^\s*/)?.[0] || "") +
@@ -13006,6 +13060,7 @@
         (source.match(/\s*$/)?.[0] || "")
       );
     }
+    // Three-language list: same idea with the old index.
     if (oldIndex !== undefined && legacy && legacy[oldIndex]) {
       return (
         (source.match(/^\s*/)?.[0] || "") +
@@ -13013,60 +13068,70 @@
         (source.match(/\s*$/)?.[0] || "")
       );
     }
-    const entry = translations[key];
-    if (!entry) return source;
+    const entry = translations[key]; // Last dictionary to check.
+    if (!entry) return source; // Not in any dictionary: keep the English text.
     const translated = entry[oldIndex];
-    if (!translated) return source;
-    const leading = source.match(/^\s*/)?.[0] || "";
-    const trailing = source.match(/\s*$/)?.[0] || "";
+    if (!translated) return source; // No text for this language: keep English.
+    const leading = source.match(/^\s*/)?.[0] || ""; // Spaces before the text.
+    const trailing = source.match(/\s*$/)?.[0] || ""; // Spaces after the text.
     return leading + translated + trailing;
   }
 
 // این تابع متن داخل گره‌های صفحه را ترجمه می‌کند؛ قبل از تغییرش، ورودی‌ها و اعتبارسنجی مربوط به آن را هم بررسی کنید.
 
+  // translateTextNode: translate one text node and remember its English original.
   function translateTextNode(node, language) {
-    let state = textState.get(node);
+    let state = textState.get(node); // Saved original text of this node, if it was seen before.
     if (!state) {
+      // First time this text node is translated: remember the original text.
       state = { original: node.nodeValue, lastTranslated: null };
       textState.set(node, state);
     } else if (
       state.lastTranslated !== null &&
       node.nodeValue !== state.lastTranslated
     ) {
+      // The page script changed the text. Use the new text as the new original.
       state.original = node.nodeValue;
     }
-    const next = translate(state.original, language);
+    const next = translate(state.original, language); // Text for the selected language.
     state.lastTranslated = next;
-    if (node.nodeValue !== next) node.nodeValue = next;
+    if (node.nodeValue !== next) node.nodeValue = next; // Update the page only when needed.
   }
 
 // این تابع ویژگی‌های قابل مشاهده عناصر را ترجمه می‌کند؛ قبل از تغییرش، ورودی‌ها و اعتبارسنجی مربوط به آن را هم بررسی کنید.
 
+  // translateAttribute: translate visible attributes such as placeholder, title, aria-label and alt.
   function translateAttribute(element, name, language) {
-    let state = attrState.get(element);
+    let state = attrState.get(element); // Saved original values for this element.
     if (!state) {
+      // First time this element is seen: make an empty record with no prototype keys.
       state = Object.create(null);
       attrState.set(element, state);
     }
-    const current = element.getAttribute(name);
+    const current = element.getAttribute(name); // Current attribute text, or null when missing.
     if (current === null) return;
+    // Remember the original text of this attribute the first time.
     if (!(name in state))
       state[name] = { original: current, lastTranslated: null };
     const item = state[name];
+    // A page script changed this attribute: use the new text as the new original.
     if (item.lastTranslated !== null && current !== item.lastTranslated)
       item.original = current;
-    const next = translate(item.original, language);
+    const next = translate(item.original, language); // Text for the selected language.
     item.lastTranslated = next;
-    if (current !== next) element.setAttribute(name, next);
+    if (current !== next) element.setAttribute(name, next); // Update only when needed.
   }
 
 // این تابع عناصر صفحه را برای ترجمه بررسی می‌کند؛ قبل از تغییرش، ورودی‌ها و اعتبارسنجی مربوط به آن را هم بررسی کنید.
 
+  // translateTree: run translateTextNode and translateAttribute on one part of the page.
   function translateTree(root, language) {
     if (!root) return;
+    // Walk every text node inside root.
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode())) {
+      // Skip text inside the language dropdown, scripts and styles.
       if (
         node.parentElement?.closest(
           ".legacy-navbar select, script, style, noscript",
@@ -13075,13 +13140,16 @@
         continue;
       translateTextNode(node, language);
     }
+    // Collect root itself and all elements below it.
     const elements =
       root.nodeType === Node.ELEMENT_NODE
         ? [root, ...root.querySelectorAll("*")]
         : [...root.querySelectorAll("*")];
     for (const element of elements) {
+      // Translate the visible attribute texts of each element.
       for (const attr of ["placeholder", "title", "aria-label", "alt"])
         translateAttribute(element, attr, language);
+      // Submit and button inputs show their text in the value attribute.
       if (element.matches('input[type="submit"], input[type="button"]'))
         translateAttribute(element, "value", language);
     }
@@ -13089,27 +13157,32 @@
 
 // این تابع منوی پیمایش متناسب با نقش کاربر را می‌سازد؛ قبل از تغییرش، ورودی‌ها و اعتبارسنجی مربوط به آن را هم بررسی کنید.
 
+  // buildNavigation: add the shared top bar (brand, menu links, language select, theme button, mobile menu button).
   function buildNavigation() {
-    const file = location.pathname.split("/").pop() || "index.html";
+    const file = location.pathname.split("/").pop() || "index.html"; // Current page file name.
+    // Workspace pages have .dashboard-layout or .admin-layout.
     const isWorkspace = !!document.querySelector(
       ".dashboard-layout, .admin-layout",
     );
-    const sourceNav = document.querySelector(".sidebar-nav");
-    const links = [];
+    const sourceNav = document.querySelector(".sidebar-nav"); // Original sidebar menu.
+    const links = []; // New links for the shared top bar.
 
     if (isWorkspace && sourceNav) {
+      // Workspace page: copy each sidebar link into the shared top bar.
       sourceNav.querySelectorAll("a").forEach((source) => {
         const link = document.createElement("a");
         link.className = "legacy-nav-link";
         link.href = source.getAttribute("href") || "#";
-        const iconSource = source.querySelector("span");
+        const iconSource = source.querySelector("span"); // Icon element, when there is one.
         let label = source.textContent.trim();
         if (iconSource) {
+          // Remove the icon text from the label and copy the icon node.
           label = label.replace(iconSource.textContent.trim(), "").trim();
           const icon = iconSource.cloneNode(true);
           icon.setAttribute("aria-hidden", "true");
           link.appendChild(icon);
         } else {
+          // No icon element: take the first symbol when it is not a letter or digit.
           const symbol = [...label][0];
           if (symbol && !/[\p{L}\p{N}]/u.test(symbol)) {
             const icon = document.createElement("span");
@@ -13119,11 +13192,12 @@
             label = label.slice(symbol.length).trim();
           }
         }
-        link.appendChild(document.createTextNode(label));
-        if (source.classList.contains("active")) link.classList.add("active");
+        link.appendChild(document.createTextNode(label)); // Add the link text.
+        if (source.classList.contains("active")) link.classList.add("active"); // Keep the active state.
         links.push(link);
       });
       // راهنمای مشترک مالک، وارث و وکیل به منوی فضای کاری اضافه می‌شود.
+      // Admin pages get the admin guide link. Other workspaces get the user guide link.
       if (document.querySelector(".admin-layout")) {
         if (
           file !== "admin-guide.html" &&
@@ -13136,6 +13210,7 @@
         links.push(makeLink("guide.html", "How to use LEGACY"));
       }
     } else if (file === "index.html" || file === "") {
+      // Public home page links.
       [
         ["#about", "About Us"],
         ["#features", "Features"],
@@ -13143,29 +13218,34 @@
         ["activate.html", "Activate Invitation"],
       ].forEach(([href, label]) => links.push(makeLink(href, label)));
     } else if (file === "login.html") {
+      // Login page links.
       links.push(
         makeLink("index.html", "Home"),
         makeLink("activate.html", "Activate Invitation"),
       );
     } else if (file === "activate.html") {
+      // Activation page links.
       links.push(
         makeLink("index.html", "Home"),
         makeLink("login.html", "Login"),
       );
     } else {
+      // Any other page: home and login links.
       links.push(
         makeLink("index.html", "Home"),
         makeLink("login.html", "Login"),
       );
     }
 
-    const header = document.createElement("header");
+    const header = document.createElement("header"); // The shared top bar.
     header.className = "legacy-navbar";
+    // Brand link target: admin page, dashboard page, or home page.
     const brandTarget = document.querySelector(".admin-layout")
       ? "admin.html"
       : document.querySelector(".dashboard-layout")
         ? "dashboard.html"
         : "index.html";
+    // Top bar markup: brand, mobile menu button, link list, language list and theme button.
     header.innerHTML = `
       <a class="legacy-brand" href="${brandTarget}" aria-label="LEGACY home">LEGACY<span>.</span></a>
       <button class="legacy-menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
@@ -13185,7 +13265,8 @@
         </select>
         <button class="legacy-theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">☼ <span>Light</span></button>
       </div>`;
-    const nav = header.querySelector(".legacy-nav-links");
+    const nav = header.querySelector(".legacy-nav-links"); // Link container in the top bar.
+    // Add each link and mark the current page as active.
     links.forEach((link) => {
       const href = link.getAttribute("href") || "";
       if (
@@ -13197,13 +13278,16 @@
       nav.appendChild(link);
     });
 
+    // Put the top bar at the top of the page.
     document.body.insertBefore(header, document.body.firstChild);
+    // Mark the old page headers so the CSS can hide them.
     document
       .querySelectorAll(".sidebar, .mainheader, .auth-header")
       .forEach((element) => {
         element.classList.add("legacy-original-navigation");
       });
 
+    // Mobile menu button: open or close the link list.
     const toggle = header.querySelector(".legacy-menu-toggle");
     toggle.addEventListener("click", () => {
       const open = header.classList.toggle("menu-open");
@@ -13213,19 +13297,22 @@
         open ? "Close navigation" : "Open navigation",
       );
     });
+    // Language dropdown: switch the language when the value changes.
     header
       .querySelector(".legacy-language-select")
       .addEventListener("change", (event) => setLanguage(event.target.value));
-    initTheme(header.querySelector(".legacy-theme-toggle"));
+    initTheme(header.querySelector(".legacy-theme-toggle")); // Theme button.
   }
 
 // این تابع لینک موردنظر را ایجاد می‌کند؛ قبل از تغییرش، ورودی‌ها و اعتبارسنجی مربوط به آن را هم بررسی کنید.
 
+  // makeLink: create one navigation link element.
   function makeLink(href, label) {
-    const link = document.createElement("a");
+    const link = document.createElement("a"); // New link element.
     link.className = "legacy-nav-link";
-    link.href = href;
-    link.textContent = label;
+    link.href = href; // Link target.
+    link.textContent = label; // Link text. It is translated later.
+    // Mark the link as active when it points to the current page.
     if (href === location.pathname.split("/").pop())
       link.classList.add("active");
     return link;
@@ -13233,13 +13320,15 @@
 
   // با تغییر زبان، انتخاب کاربر ذخیره می‌شود و متن‌های ثابت و پویا به‌روزرسانی می‌شوند.
 // این تابع زبان انتخاب‌شده را اعمال می‌کند؛ قبل از تغییرش، ورودی‌ها و اعتبارسنجی مربوط به آن را هم بررسی کنید.
+  // setLanguage: save the choice, set page language and direction (right-to-left for fa and ar), translate the page and share helper functions.
   function setLanguage(language) {
-    if (!languageNames[language]) language = "en";
-    currentLanguage = language;
+    if (!languageNames[language]) language = "en"; // Unknown language: use English.
+    currentLanguage = language; // Save the active language in memory.
     try {
-      localStorage.setItem("legacy-language", language);
+      localStorage.setItem("legacy-language", language); // Remember the choice for the next visit.
     } catch (_) {}
-    document.documentElement.lang = language;
+    document.documentElement.lang = language; // Page language for the browser.
+    // Right-to-left for Persian and Arabic. Left-to-right for the other languages.
     document.documentElement.dir = ["fa", "ar"].includes(language)
       ? "rtl"
       : "ltr";
@@ -13247,13 +13336,16 @@
       "legacy-rtl",
       ["fa", "ar"].includes(language),
     );
-    const select = document.getElementById("legacyLanguage");
-    if (select) select.value = language;
-    translateTree(document.body, language);
-    document.title = translate(originalTitle, language);
-    window.LEGACY_LANGUAGE = language;
+    const select = document.getElementById("legacyLanguage"); // Language dropdown.
+    if (select) select.value = language; // Show the active language in the dropdown.
+    translateTree(document.body, language); // Translate all visible texts.
+    document.title = translate(originalTitle, language); // Translate the tab title.
+    window.LEGACY_LANGUAGE = language; // Let other scripts read the language.
+    // Public translate helper for text.
+    // Helpers that other scripts use: LEGACY_TRANSLATE(text) and LEGACY_TRANSLATE_TEMPLATE(text, values) fill {{name}} slots.
     window.LEGACY_TRANSLATE = (source) =>
       translate(String(source), currentLanguage);
+    // Public translate helper for texts with {{name}} values.
     window.LEGACY_TRANSLATE_TEMPLATE = (source, values = {}) =>
       Object.entries(values).reduce(
         (result, [key, value]) =>
@@ -13264,12 +13356,14 @@
 
   // Theme preference is stored locally; dark remains the first-visit default.
 // این تابع پوسته صفحه را راه‌اندازی می‌کند؛ قبل از تغییرش، ورودی‌ها و اعتبارسنجی مربوط به آن را هم بررسی کنید.
+  // initTheme: read the saved theme (dark by default) and apply it.
   function initTheme(button) {
-    let theme = "dark";
+    let theme = "dark"; // Dark is the default for a first visit.
     try {
-      theme = localStorage.getItem("legacy-theme") || "dark";
+      theme = localStorage.getItem("legacy-theme") || "dark"; // Read the saved theme.
     } catch (_) {}
-    applyTheme(theme, button);
+    applyTheme(theme, button); // Apply the saved theme.
+    // Theme button click: switch between light and dark and save the choice.
     button.addEventListener("click", () => {
       theme =
         document.documentElement.dataset.theme === "light" ? "dark" : "light";
@@ -13282,10 +13376,13 @@
 
   // رنگ‌های پوسته روی تگ اصلی صفحه تنظیم می‌شوند تا ظاهر همه صفحه‌ها هماهنگ بماند.
 // این تابع پوسته انتخاب‌شده را روی صفحه اعمال می‌کند؛ قبل از تغییرش، ورودی‌ها و اعتبارسنجی مربوط به آن را هم بررسی کنید.
+  // applyTheme: set data-theme on <html> so the CSS light-theme rules start working.
   function applyTheme(theme, button) {
-    const light = theme === "light";
+    const light = theme === "light"; // True for the light theme.
+    // The CSS reads these values from the root element on every page.
     document.documentElement.dataset.theme = light ? "light" : "dark";
     document.documentElement.style.colorScheme = light ? "light" : "dark";
+    // The button shows the theme that a click will switch to.
     button.innerHTML = light ? "☾ <span>Dark</span>" : "☼ <span>Light</span>";
     button.setAttribute(
       "aria-label",
@@ -13296,10 +13393,13 @@
 
 // این تابع افکت‌های حرکتی صفحه را راه‌اندازی می‌کند؛ قبل از تغییرش، ورودی‌ها و اعتبارسنجی مربوط به آن را هم بررسی کنید.
 
+  // initMotion: add the fade-in effect on scroll when the user does not prefer reduced motion.
   function initMotion() {
+    // Cards and panels that get a small entrance animation when they enter the screen.
     const selectors =
       ".stat-card, .panel, .workspace-card, .feature-card, .profile-card, .request-panel, .transfer-card, .summary-card, .login-card, .auth-card, .role-card, .security-panel";
     const items = document.querySelectorAll(selectors);
+    // No IntersectionObserver, or the user asked for less motion: show everything at once.
     if (
       !("IntersectionObserver" in window) ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -13309,6 +13409,7 @@
       );
       return;
     }
+    // Observer: when an item enters the screen, make it visible and stop watching it.
     const observer = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((entry) => {
@@ -13320,11 +13421,12 @@
       },
       { threshold: 0.08, rootMargin: "0px 0px -24px 0px" },
     );
+    // Start each item hidden and watch it.
     items.forEach((item, index) => {
       item.classList.add("legacy-reveal");
       item.style.setProperty(
         "--reveal-delay",
-        `${Math.min(index % 4, 3) * 65}ms`,
+        `${Math.min(index % 4, 3) * 65}ms`, // Small delay: 0, 65, 130 or 195 ms.
       );
       observer.observe(item);
     });
@@ -13332,7 +13434,9 @@
 
 // این تابع بخش‌های لازم صفحه را راه‌اندازی می‌کند؛ قبل از تغییرش، ورودی‌ها و اعتبارسنجی مربوط به آن را هم بررسی کنید.
 
+  // init: run when the page is ready. Add the stylesheet if missing, build the navigation, apply theme and saved language, and watch the page for new text to translate.
   function init() {
+    // Make sure the shared stylesheet is on the page. Add it when the page did not include it.
     let stylesheet = document.querySelector(
       'link[href$="ui-enhancements.css"]',
     );
@@ -13343,26 +13447,31 @@
       document.head.appendChild(stylesheet);
     }
 
-    buildNavigation();
-    initMotion();
+    buildNavigation(); // Add the shared top bar.
+    initMotion(); // Add the small entrance animation.
 
+    // Read the saved language. Use English when nothing is saved.
     let saved = "en";
     try {
       saved = localStorage.getItem("legacy-language") || "en";
     } catch (_) {}
-    setLanguage(saved);
+    setLanguage(saved); // Apply the saved language.
 
+    // Watch the page for new or changed text, because scripts fill the page after load.
     const observer = new MutationObserver((mutations) => {
       for (const mutation of mutations) {
         if (mutation.type === "characterData") {
+          // Text inside an existing node changed.
           translateTextNode(mutation.target, currentLanguage);
         } else if (mutation.type === "attributes") {
+          // A visible attribute changed.
           translateAttribute(
             mutation.target,
             mutation.attributeName,
             currentLanguage,
           );
         } else {
+          // New nodes were added to the page.
           mutation.addedNodes.forEach((node) => {
             if (node.nodeType === Node.TEXT_NODE)
               translateTextNode(node, currentLanguage);
@@ -13380,6 +13489,7 @@
       attributeFilter: ["placeholder", "title", "aria-label", "alt", "value"],
     });
 
+    // Public helpers for the other page scripts.
     window.legacySetLanguage = setLanguage;
     window.legacyTranslate = (text) => translate(String(text), currentLanguage);
     window.legacyTranslateTemplate = (text, values = {}) =>
@@ -13404,8 +13514,11 @@
   window.legacyTranslateTemplate = window.LEGACY_TRANSLATE_TEMPLATE;
 
   // پیام‌های پویای سرور با الگوهای مشخص ترجمه می‌شوند و جزئیات خطا هم حفظ می‌شود.
+  // translateApiMessage: translate common server messages (consent, status changes, end of cooling-off, setting errors). Names, dates and numbers stay unchanged.
   function translateApiMessage(message) {
-    const value = String(message || "");
+    const value = String(message || ""); // Server message as text.
+    // Each pattern below matches one known server message and translates its fixed parts.
+    // Names, emails, numbers and hashes inside the message stay unchanged.
     let match = value.match(
       /^Your independent consent was (approved|rejected)\.$/,
     );
@@ -13454,8 +13567,11 @@
   }
 
   // جزئیات گزارش فعالیت با الگوهای ثابت خوانده می‌شوند؛ نام، ایمیل، شناسه و هش بدون تغییر باقی می‌مانند.
+  // LEGACY_TRANSLATE_AUDIT_DETAILS: translate audit log detail lines with fixed patterns while keeping names, ids, emails, percentages and hashes.
   window.LEGACY_TRANSLATE_AUDIT_DETAILS = (detail) => {
-    const value = String(detail || "");
+    const value = String(detail || ""); // Audit details text as a string.
+    // Each entry is: [regular expression, English template, value names].
+    // The first pattern that matches wins. Values are placed into {{name}} slots.
     const patterns = [
       [
         /^Administrator role granted to (.+) using the local promotion script\.$/,
@@ -13571,14 +13687,17 @@
         ["share", "asset", "beneficiary", "certificate", "hash"],
       ],
     ];
+    // Try each pattern until one matches the text.
     for (const [pattern, template, keys] of patterns) {
       const match = value.match(pattern);
       if (!match) continue;
+      // The template can be a fixed text or a small function.
       const selectedTemplate =
         typeof template === "function" ? template(match) : template;
-      const replacements = {};
+      const replacements = {}; // Values for the {{name}} slots.
       keys.forEach((key, index) => {
-        const raw = match[index + 1];
+        const raw = match[index + 1]; // The captured part of the text.
+        // Decision and status words are translated. Other values stay as they are.
         replacements[key] =
           key === "decision" || key === "status"
             ? translate(raw, currentLanguage)
@@ -13586,10 +13705,12 @@
       });
       return window.LEGACY_TRANSLATE_TEMPLATE(selectedTemplate, replacements);
     }
+    // No pattern matched: translate the whole text with the dictionary.
     return translate(value, currentLanguage);
   };
 
   // تنظیم پوسته را قبل از نمایش صفحه اعمال می‌کنیم تا رنگ‌های تیره و روشن برای لحظه‌ای چشمک نزنند.
+  // Apply the saved theme now, before init(), so the colors do not flash on page load.
   try {
     const earlyTheme = localStorage.getItem("legacy-theme") || "dark";
     document.documentElement.dataset.theme =
@@ -13597,21 +13718,26 @@
     document.documentElement.style.colorScheme =
       earlyTheme === "light" ? "light" : "dark";
   } catch (_) {
+    // Storage is blocked: use the dark theme.
     document.documentElement.dataset.theme = "dark";
     document.documentElement.style.colorScheme = "dark";
   }
 
   // پاسخ‌های API را هم ترجمه می‌کنیم، اما فقط فیلد پیام؛ نام، ایمیل و اطلاعات شخصی کاربر تغییر نمی‌کنند.
+  // installApiMessageLocalization: wrap window.fetch so each response.json() also translates the message text into the user language.
   function installApiMessageLocalization() {
+    // Run only once, and only when fetch exists.
     if (window.__legacyFetchLocalized || typeof window.fetch !== "function")
       return;
     window.__legacyFetchLocalized = true;
-    const nativeFetch = window.fetch.bind(window);
+    const nativeFetch = window.fetch.bind(window); // Keep the real fetch function.
+    // Wrap fetch: every response gets a wrapped json() method that translates the message field.
     window.fetch = async (...args) => {
       const response = await nativeFetch(...args);
-      const nativeJson = response.json.bind(response);
+      const nativeJson = response.json.bind(response); // Keep the real json() method.
       response.json = async (...jsonArgs) => {
-        const payload = await nativeJson(...jsonArgs);
+        const payload = await nativeJson(...jsonArgs); // Read the real answer.
+        // Translate only the message texts. Other fields stay exactly as the server sent them.
         if (payload && typeof payload === "object") {
           if (typeof payload.message === "string")
             payload.message = translateApiMessage(payload.message);
@@ -13623,8 +13749,11 @@
       return response;
     };
   }
-  installApiMessageLocalization();
+  // Turn on the fetch wrapper, then start the page init below.
+  installApiMessageLocalization(); // Turn on translated API messages.
 
+  // Start when the page is ready. If the page is still loading, wait for DOMContentLoaded.
+  // Start now when the DOM is ready; otherwise wait for DOMContentLoaded.
   if (document.readyState === "loading")
     document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();

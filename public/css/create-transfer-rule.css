@@ -1,7 +1,14 @@
+/*
+ * Styles for create-transfer-rule.html (the static transfer-rule mockup): intro, progress steps, asset choice cards, buttons, footer and phone layout.
+ * Note: some blocks in this file start with plain words such as "PROGRESS /" instead of a valid selector. They were already like this and are left unchanged.
+ */
 .create-rule-intro {
   margin: 35px 0 30px;
 }
 
+/*
+ * Intro block: small gold label, title and description.
+ */
 .create-rule-intro .eyebrow {
   color: #c5a45e;
   font-size: 11px;
@@ -20,6 +27,9 @@
   font-size: 14px;
 }
 
+/*
+ * Progress steps row: numbered circles with labels, joined by lines.
+ */
 PROGRESS / .progress-container {
   display: flex;
   align-items: center;
@@ -28,6 +38,9 @@ PROGRESS / .progress-container {
   max-width: 850px;
 }
 
+/*
+ * One step: number circle, label and the active (gold) state.
+ */
 .progress-step {
   text-align: center;
   min-width: 75px;
@@ -69,6 +82,9 @@ PROGRESS / .progress-container {
   margin: 0 8px 22px;
 }
 
+/*
+ * Card that holds the content of the current step.
+ */
 MAIN CARD / .create-rule-card {
   background: #182438;
   border: 1px solid rgba(197, 164, 94, 0.18);
@@ -89,12 +105,18 @@ MAIN CARD / .create-rule-card {
   margin-bottom: 28px;
 }
 
+/*
+ * Grid of three radio cards to pick an asset type.
+ */
 ASSET OPTIONS / .asset-options {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
 }
 
+/*
+ * One radio card: hidden radio input, icon, title and small text, with hover and checked styles.
+ */
 .asset-option {
   cursor: pointer;
 }
@@ -140,6 +162,9 @@ ASSET OPTIONS / .asset-options {
   font-size: 11px;
 }
 
+/*
+ * Back and Next Step buttons.
+ */
 BUTTONS / .create-rule-actions {
   max-width: 850px;
   display: flex;
@@ -180,6 +205,9 @@ BUTTONS / .create-rule-actions {
 }
 
 FOOTER / .create-rule-page footer,
+/*
+ * Footer line of the page.
+ */
 .main-content footer {
   color: #747f91;
   font-size: 11px;
@@ -187,6 +215,9 @@ FOOTER / .create-rule-page footer,
   margin-top: 55px;
 }
 
+/*
+ * Phone layout: asset cards stack and the progress row gets smaller.
+ */
 @media (max-width: 700px) {
   .asset-options {
     grid-template-columns: 1fr;

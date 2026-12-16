@@ -1,4 +1,7 @@
 /* Administrator profile styling, using the separate light system console */
+/*
+ * Page styles for admin-profile.html only. Every rule starts with .admin-profile-main, so these changes do not touch other admin pages.
+ */
 .admin-profile-main .profile-intro {
   margin: 24px 0 25px;
 }
@@ -11,6 +14,9 @@
   color: var(--admin-muted);
   font-size: 13px;
 }
+/*
+ * Two-column layout: account details on the left, forms on the right. It becomes one column under 900px (see the media query at the end).
+ */
 .admin-profile-main .profile-grid {
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
@@ -42,6 +48,9 @@
   font-size: 12px;
   line-height: 1.6;
 }
+/*
+ * Round avatar with the user's initials. profile.js fills the text.
+ */
 .admin-profile-main .profile-avatar {
   width: 72px;
   height: 72px;
@@ -70,6 +79,9 @@
   font-size: 11px;
   text-transform: capitalize;
 }
+/*
+ * One detail row: label on the left, value on the right.
+ */
 .admin-profile-main .detail-row {
   display: flex;
   justify-content: space-between;
@@ -87,9 +99,15 @@
   text-align: right;
   overflow-wrap: anywhere;
 }
+/*
+ * Green text for the account status (Active).
+ */
 .admin-profile-main .active-status {
   color: #16845b !important;
 }
+/*
+ * Forms inside the cards: stacked labels and full-width inputs.
+ */
 .admin-profile-main .profile-card form {
   display: flex;
   flex-direction: column;
@@ -118,6 +136,9 @@
   color: #8a95a6;
   cursor: not-allowed;
 }
+/*
+ * Gold Save / Update button, and the red Sign Out button.
+ */
 .admin-profile-main .profile-button {
   margin-top: 10px;
   padding: 12px 15px;
@@ -140,6 +161,9 @@
   font-weight: 700;
   cursor: pointer;
 }
+/*
+ * Line where profile.js shows success or error text.
+ */
 .admin-profile-main .profile-message {
   min-height: 22px;
   margin-top: 17px;
@@ -149,6 +173,9 @@
 .admin-profile-main .signout-card {
   border-color: #eadede;
 }
+/*
+ * Narrow screens: the account card and the forms stack in one column.
+ */
 @media (max-width: 900px) {
   .admin-profile-main .profile-grid {
     grid-template-columns: 1fr;

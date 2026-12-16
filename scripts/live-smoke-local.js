@@ -1,3 +1,8 @@
+// npm test step 4: live API smoke test.
+// It starts the real server on port 3191 with a temporary database and temp upload folder,
+// then calls the API like a browser: users, assets, shares, rules, requests, documents, admin approval,
+// audit, invitations and password change. The temp folder is deleted at the end.
+// Test helpers: assert stops on failure, spawn starts the server, DatabaseSync edits the temp database directly, bcrypt hashes test passwords.
 const assert = require("node:assert/strict");
 const { spawn } = require("node:child_process");
 const { DatabaseSync } = require("node:sqlite");
@@ -6,11 +11,14 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 
+// Main test function. It is async because HTTP calls and waits use Promises.
 (async () => {
+  // Use a temp database and temp private folder, so real data is never touched. Port 3191 avoids a normal dev server on 3000.
   const root = path.resolve(__dirname, "..");
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "legacy-live-"));
   const dbPath = path.join(tempDir, "legacy.db");
   const port = 3191;
+  // Start the server as a child process with test settings: temp database, temp documents folder, port 3191 and a fixed test secret.
   const server = spawn(process.execPath, ["server/server.js"], {
     cwd: root,
     env: {
@@ -22,13 +30,16 @@ const path = require("node:path");
     },
     stdio: ["ignore", "pipe", "pipe"],
   });
+  // Keep the server console output, so it can be shown when a test fails.
   let serverOutput = "";
   server.stdout.on("data", (chunk) => (serverOutput += chunk.toString()));
   server.stderr.on("data", (chunk) => (serverOutput += chunk.toString()));
+  // sleep waits for a number of milliseconds. waitServer asks /api/status until the server answers.
   const base = `http://127.0.0.1:${port}`;
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   async function waitServer() {
     for (let i = 0; i < 60; i++) {
+      // Run the test steps. The finally block always stops the server and deletes the temp folder.
       try {
         const r = await fetch(`${base}/api/status`);
         if (r.ok) return;
@@ -37,12 +48,14 @@ const path = require("node:path");
     }
     throw new Error(`Server did not start: ${serverOutput}`);
   }
+  // cookieOf: read the connect.sid session cookie from a response header.
   function cookieOf(response) {
     const value = response.headers.get("set-cookie") || "";
     const match = value.match(/connect\.sid=[^;]+/);
     assert.ok(match, `Missing session cookie: ${value}`);
     return match[0];
   }
+  // request: call the API with fetch, send the session cookie, read the JSON answer and keep any new cookie.
   async function request(url, { method = "GET", cookie, body } = {}) {
     const headers = {};
     if (cookie) headers.Cookie = cookie;
@@ -65,6 +78,7 @@ const path = require("node:path");
     return { response, data, cookie: nextCookie };
   }
   try {
+    // Step 1: register an owner and check that the owner can open the protected transfer-rule page.
     await waitServer();
     const register = await request("/api/auth/register", {
       method: "POST",
@@ -85,6 +99,7 @@ const path = require("node:path");
       "Owner should be allowed to open the protected transfer-rule page",
     );
 
+    // Create an admin and a lawyer directly in the temp database, because only owners can register themselves.
     const adminHash = await bcrypt.hash("smoke-admin-password-123", 10);
     const lawyerHash = await bcrypt.hash("smoke-lawyer-password-123", 10);
     const db = new DatabaseSync(dbPath);
@@ -104,6 +119,8 @@ const path = require("node:path");
     );
     db.close();
 
+    // addBeneficiary: the owner creates a beneficiary and gets a token, the beneficiary activates the account with the token, then logs in.
+    // Returns the beneficiary id and session cookie.
     async function addBeneficiary(name, email) {
       const made = await request("/api/beneficiaries", {
         method: "POST",
@@ -130,12 +147,14 @@ const path = require("node:path");
       assert.equal(login.response.status, 200, JSON.stringify(login.data));
       return { id: made.data.beneficiaryId, cookie: login.cookie };
     }
+    // Create six activated beneficiaries for the next tests.
     const beneficiaries = [];
     for (let i = 1; i <= 6; i++)
       beneficiaries.push(
         await addBeneficiary(`Beneficiary ${i}`, `beneficiary${i}@smoke.test`),
       );
 
+    // createAsset: the owner adds an asset and the function returns the new asset id.
     const createAsset = async (name) => {
       const result = await request("/api/assets", {
         method: "POST",
@@ -145,6 +164,7 @@ const path = require("node:path");
       assert.equal(result.response.status, 201, JSON.stringify(result.data));
       return result.data.assetId;
     };
+    // Share precision: 0.07, 0.29, 1.1 and 1.15 percent must be accepted, and 0.29 must update correctly.
     const shareAsset = await createAsset("Share Precision Asset");
     for (const [i, share] of [0.07, 0.29, 1.1, 1.15].entries()) {
       const result = await request(`/api/assets/${shareAsset}/beneficiaries`, {
@@ -171,6 +191,7 @@ const path = require("node:path");
       200,
       `Share update rejected: ${JSON.stringify(shareUpdate.data)}`,
     );
+    // Exact share cap: 0.07 + 99.93 = 100 percent is allowed, but adding 0.01 percent more must fail with HTTP 400.
     const nearFullAsset = await createAsset("Exact Share Cap Asset");
     let result = await request(`/api/assets/${nearFullAsset}/beneficiaries`, {
       method: "POST",
@@ -195,6 +216,7 @@ const path = require("node:path");
       "100% allocation cap was not enforced",
     );
 
+    // Admin gate: the rule requires admin execution. A beneficiary with 0.07% then submits a request.
     const gatedAsset = await createAsset("Admin Gate Asset");
     result = await request(`/api/assets/${gatedAsset}/beneficiaries`, {
       method: "POST",
@@ -226,6 +248,7 @@ const path = require("node:path");
     });
     assert.equal(result.response.status, 201, JSON.stringify(result.data));
     const requestId = result.data.requestId;
+    // Remember the request id, then change the rule to no longer require admin approval. The request must keep its old conditions.
     // Rule edits after submission must not rewrite this request's original conditions.
     result = await request(`/api/transfer-rules/${gatedAsset}`, {
       method: "PUT",
@@ -241,6 +264,7 @@ const path = require("node:path");
       },
     });
     assert.equal(result.response.status, 200, JSON.stringify(result.data));
+    // The owner moves the request to Under Review, then approves it.
     result = await request(`/api/requests/${requestId}/review`, {
       method: "PATCH",
       cookie: ownerCookie,
@@ -257,6 +281,7 @@ const path = require("node:path");
       body: { action: "Approved", note: "Approved" },
     });
     assert.equal(result.response.status, 200, JSON.stringify(result.data));
+    // The owner tries to execute before admin approval: this must fail with HTTP 409.
     result = await request(`/api/requests/${requestId}/execute`, {
       method: "PATCH",
       cookie: ownerCookie,
@@ -267,6 +292,7 @@ const path = require("node:path");
       409,
       "Owner bypassed required administrator approval",
     );
+    // The admin logs in and approves execution. Then the owner executes successfully. The share must still be exactly 0.07.
     const adminLogin = await request("/api/auth/login", {
       method: "POST",
       body: { email: "admin@smoke.test", password: "smoke-admin-password-123" },
@@ -294,6 +320,7 @@ const path = require("node:path");
       "Executed share amount lost decimal precision",
     );
 
+    // Missing lawyer: a rule needs lawyer verification but no lawyer is assigned, so creating a request must fail with HTTP 409.
     const noLawyerAsset = await createAsset("Missing Lawyer Asset");
     result = await request(`/api/assets/${noLawyerAsset}/beneficiaries`, {
       method: "POST",
@@ -315,6 +342,7 @@ const path = require("node:path");
       "Request was accepted without a required assigned lawyer",
     );
 
+    // Lawyer document review: assign the lawyer to this asset in the database, then the beneficiary submits a request.
     const lawyerAsset = await createAsset("Lawyer Document Review Asset");
     result = await request(`/api/assets/${lawyerAsset}/beneficiaries`, {
       method: "POST",
@@ -351,6 +379,7 @@ const path = require("node:path");
       },
     });
     assert.equal(result.response.status, 200, JSON.stringify(result.data));
+    // Upload a tiny PDF as base64 text. The document type "Death Certificate" is a valid type.
     const pdf = Buffer.from("%PDF-1.4\n% smoke test\n").toString("base64");
     result = await request("/api/documents/upload", {
       method: "POST",
@@ -367,6 +396,7 @@ const path = require("node:path");
     });
     assert.equal(result.response.status, 201, JSON.stringify(result.data));
     const docId = result.data.documentId;
+    // A misspelled document type ("Death Certifcate") must be rejected with HTTP 400.
     const invalidDoc = await request("/api/documents/upload", {
       method: "POST",
       cookie: ownerCookie,
@@ -385,6 +415,7 @@ const path = require("node:path");
       400,
       "Unrecognized document type was accepted",
     );
+    // The owner tries to review the document, but the rule snapshot requires the assigned lawyer: this must fail with HTTP 403.
     result = await request(`/api/documents/${docId}/review`, {
       method: "PATCH",
       cookie: ownerCookie,
@@ -395,6 +426,7 @@ const path = require("node:path");
       403,
       "Owner was able to review a document requiring lawyer verification",
     );
+    // The assigned lawyer logs in and marks the document reviewed: this succeeds.
     const lawyerLogin = await request("/api/auth/login", {
       method: "POST",
       body: {
@@ -415,6 +447,8 @@ const path = require("node:path");
     assert.equal(result.response.status, 200, JSON.stringify(result.data));
 
     // A lawyer shared by two owners must not leak the second owner's audit events.
+    // Audit scoping: a second owner (B) has an asset with a private audit event.
+    // Owner A must see the event for A's own asset, but not the event for B's asset.
     const ownerB = await request("/api/auth/register", {
       method: "POST",
       body: {
@@ -438,6 +472,7 @@ const path = require("node:path");
       201,
       JSON.stringify(ownerBAsset.data),
     );
+    // Insert two audit events in the temp database: one linked to B's asset and one linked to A's asset (both written by the lawyer).
     const auditDb = new DatabaseSync(dbPath);
     auditDb
       .prepare("INSERT INTO asset_lawyers(asset_id,lawyer_id) VALUES(?,?)")
@@ -471,6 +506,8 @@ const path = require("node:path");
     );
 
     // Expired invitation is still visible and can be reissued.
+    // Expired invitation: create an invitation, make it expired in the database, check it still shows in the owner list,
+    // then reissue the token and activate the account.
     const expiredInvite = await request("/api/beneficiaries", {
       method: "POST",
       cookie: ownerCookie,
@@ -515,6 +552,7 @@ const path = require("node:path");
     );
 
     // Password change invalidates another previously authenticated session, but keeps current one alive.
+    // Session revocation: log the owner in twice (A and B). Changing the password in A must keep A working and make B get HTTP 401.
     const loginA = await request("/api/auth/login", {
       method: "POST",
       body: { email: "owner@smoke.test", password: "smoke-password-123" },
@@ -541,6 +579,7 @@ const path = require("node:path");
       401,
       "Password change did not invalidate the other session",
     );
+    // The old session B must also fail on role-protected routes, not only on the profile route.
     const staleRoleAction = await request("/api/assets", {
       method: "POST",
       cookie: loginB.cookie,
@@ -564,14 +603,17 @@ const path = require("node:path");
       `Current session was not retained after password change: ${JSON.stringify(current.data)} cookie=${loginA.cookie} updated=${result.cookie}`,
     );
 
+    // All live checks passed: print the summary.
     console.log(
       "Live LEGACY API smoke tests passed: registration, share decimals/cap, admin execution gate, missing-lawyer prevention, lawyer-only document review, invitation reissue, session revocation, and protected page access.",
     );
+  // Stop the server and delete the temp folder, even when a check failed.
   } finally {
     server.kill("SIGTERM");
     await sleep(250);
     fs.rmSync(tempDir, { recursive: true, force: true });
   }
+// If any error escapes: print it and exit with code 1, so npm test reports a failure.
 })().catch((error) => {
   console.error(error);
   process.exit(1);

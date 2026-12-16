@@ -1,3 +1,4 @@
+<!-- Administrator profile page. public/js/profile.js loads the account, saves a new name and changes the password. -->
 <!doctype html>
 <html lang="en">
   <head>
@@ -5,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Administrator Profile | LEGACY</title>
 
+    <!-- Page head: title and stylesheets (admin layout, admin profile, shared UI, contrast fixes). -->
     <link rel="stylesheet" href="css/admin.css" />
     <link rel="stylesheet" href="css/admin-profile.css" />
     <link rel="stylesheet" href="css/ui-enhancements.css" />
@@ -13,6 +15,7 @@
 
   <body>
     <div class="admin-layout">
+      <!-- Sidebar: admin menu. My Profile is the active item. -->
       <aside class="sidebar">
         <a href="index.html" class="logo">LEGACY<span>.</span></a>
         <p class="sidebar-label">SYSTEM CONTROL</p>
@@ -39,6 +42,7 @@
         </div>
       </aside>
       <main class="admin-main admin-profile-main">
+        <!-- Header: page title and short description. -->
         <header class="admin-top">
           <div>
             <p class="eyebrow">ADMINISTRATOR SETTINGS</p>
@@ -47,6 +51,7 @@
           </div>
         </header>
 
+        <!-- Two columns: account details on the left; edit name, change password and sign out on the right. -->
         <section class="profile-grid">
           <!-- Account details -->
           <article class="profile-card">
@@ -55,6 +60,7 @@
               <p>Your personal account information.</p>
             </div>
 
+            <!-- profile.js fills the avatar initials, name, role, account id, email and created date from /api/auth/profile. -->
             <div class="profile-avatar" id="profileInitials">--</div>
 
             <div class="account-summary">
@@ -151,12 +157,14 @@
           </div>
         </section>
 
+        <!-- profile.js writes success or error messages here. -->
         <p id="profileMessage" class="profile-message"></p>
 
         <footer>LEGACY © 2026 — Digital Inheritance Management</footer>
       </main>
     </div>
 
+    <!-- ui-enhancements.js adds navigation, language and theme. profile.js handles this page. -->
     <script src="js/ui-enhancements.js" defer></script>
     <script src="js/profile.js"></script>
   </body>

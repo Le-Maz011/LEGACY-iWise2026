@@ -1,4 +1,7 @@
 /* Admin workspace: a clean, light layout that stays separate from the main dashboard. */
+/*
+ * Color variables for the light admin console (background, gold accent, text colors).
+ */
 :root {
   --admin-ink: #172338;
   --admin-muted: #738096;
@@ -25,6 +28,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/*
+ * Overall admin page layout: sidebar on the left, main area on the right.
+ */
 .admin-layout {
   display: flex;
   min-height: 100vh;
@@ -33,6 +39,9 @@ body {
 
 /* The shared sidebar stylesheet targets dashboard layout, the admin console
    has its own layout class, so its matching styles live here too. */
+/*
+ * Admin sidebar: dark panel with the logo, menu links and a small bottom note.
+ */
 .admin-layout > .sidebar {
   position: sticky;
   top: 0;
@@ -117,12 +126,18 @@ body {
   font-size: 11px;
 }
 
+/*
+ * Main area with padding; it takes the rest of the width.
+ */
 .admin-main {
   flex: 1 1 auto;
   min-width: 0;
   margin: 0;
   padding: 38px clamp(22px, 3.2vw, 52px) 26px;
 }
+/*
+ * Header row: title on the left, action button (Refresh / Run checks) on the right.
+ */
 .admin-top {
   display: flex;
   align-items: flex-start;
@@ -178,6 +193,9 @@ a:focus-visible {
   outline: 3px solid rgba(184, 143, 77, 0.45);
   outline-offset: 3px;
 }
+/*
+ * Status message line (loading, success or error).
+ */
 .message {
   min-height: 20px;
   margin: 0 0 17px;
@@ -185,12 +203,18 @@ a:focus-visible {
   font-size: 12px;
 }
 
+/*
+ * Grid of summary number cards on the admin overview and health pages.
+ */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 13px;
   margin: 0 0 22px;
 }
+/*
+ * One summary card: small label and big number, with a gold bar on the left.
+ */
 .stat {
   position: relative;
   min-height: 105px;
@@ -226,6 +250,9 @@ a:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+/*
+ * White panel that holds a heading and a table or text.
+ */
 .panel {
   margin: 0 0 17px;
   padding: 19px 20px 15px;
@@ -235,6 +262,9 @@ a:focus-visible {
   background: var(--admin-surface);
   box-shadow: 0 4px 16px rgba(24, 39, 62, 0.035);
 }
+/*
+ * Panel header: title on the left, link or count on the right.
+ */
 .panel-head {
   display: flex;
   align-items: center;
@@ -262,10 +292,16 @@ a:focus-visible {
   color: #795626;
   text-decoration: underline;
 }
+/*
+ * Wrapper that lets wide tables scroll sideways on small screens.
+ */
 .table-wrap {
   width: 100%;
   overflow-x: auto;
 }
+/*
+ * Admin tables: full width, light divider lines, hover color on rows.
+ */
 table {
   width: 100%;
   min-width: 650px;
@@ -296,6 +332,9 @@ tbody tr:hover td {
 tbody tr:last-child td {
   border-bottom: 0;
 }
+/*
+ * Small rounded labels: role names. .ok and .no color yes/no values.
+ */
 .role-pill {
   display: inline-block;
   padding: 4px 9px;
@@ -321,6 +360,9 @@ tbody tr:last-child td {
   font-size: 10px;
 }
 
+/*
+ * Tablets: narrower sidebar and fewer stat columns.
+ */
 @media (max-width: 1100px) {
   .admin-layout > .sidebar {
     flex-basis: 225px;
@@ -336,6 +378,9 @@ tbody tr:last-child td {
     padding: 28px 25px 22px;
   }
 }
+/*
+ * Phones: the sidebar becomes a bar at the top and the layout is one column.
+ */
 @media (max-width: 700px) {
   .admin-layout {
     display: block;
@@ -392,12 +437,18 @@ tbody tr:last-child td {
     padding: 16px 13px 12px;
   }
 }
+/*
+ * Very narrow phones: one stat card per row.
+ */
 @media (max-width: 380px) {
   .stats-grid {
     grid-template-columns: 1fr;
   }
 }
 
+/*
+ * Pill buttons used inside admin tables, and the empty-state box.
+ */
 .action-pill {
   display: inline-block;
   padding: 4px 9px;
@@ -415,6 +466,9 @@ tbody tr:last-child td {
 }
 
 /* Administrator-specific contrast and layout corrections */
+/*
+ * Admin role layout (admin.html, admin-health.html, admin-guide.html): final overrides for text, panels, buttons and the active menu item.
+ */
 .admin-role-layout {
   background: #080f1d;
   color: #edf1f7;
@@ -476,6 +530,9 @@ tbody tr:last-child td {
 .admin-role-layout footer {
   color: #8593a8;
 }
+/*
+ * Below 900px the admin role layout stacks: sidebar on top, main area below.
+ */
 @media (max-width: 900px) {
   .admin-role-layout {
     flex-direction: column;

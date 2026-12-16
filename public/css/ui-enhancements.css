@@ -1,4 +1,7 @@
 /* LEGACY premium interface layer: responsive layout, navigation and motion. */
+/*
+ * Color, radius and spacing variables for the default dark theme.
+ */
 :root {
   --legacy-gold: #d9b777;
   --legacy-gold-strong: #edcf91;
@@ -87,6 +90,9 @@ a {
 }
 
 /* Shared floating navigation */
+/*
+ * Global look and layout for every page, loaded after the page's own stylesheet. Sections: shared top navigation, workspaces, cards and forms, tables, landing page, motion, premium login page, right-to-left layout, responsive rules, theme toggle, light theme, dashboard polish and Modam fonts.
+ */
 .legacy-navbar {
   position: sticky;
   inset-block-start: 0;
@@ -207,6 +213,9 @@ a {
 
 /* Workspace and admin pages */
 .dashboard-layout,
+/*
+ * Workspace and admin layout tweaks.
+ */
 .admin-layout {
   display: block !important;
   width: 100%;
@@ -257,6 +266,9 @@ a {
 
 /* Auto-fit grids keep the UI from overflowing tablets and phones. */
 .stats-grid,
+/*
+ * Auto-fit grids that stop horizontal overflow on tablets and phones.
+ */
 .asset-stats {
   display: grid;
   grid-template-columns: repeat(
@@ -309,6 +321,9 @@ a {
 .assignment-section,
 .assets-list-section,
 .feature-card,
+/*
+ * Card, panel and surface colors.
+ */
 .role-card {
   background: linear-gradient(
     145deg,
@@ -374,6 +389,9 @@ a {
 #registerForm input,
 #activationForm input,
 #activationForm select,
+/*
+ * Forms and controls: inputs, buttons and the disabled state.
+ */
 #activationForm textarea {
   width: 100%;
   max-width: 100%;
@@ -435,6 +453,9 @@ button:disabled {
 /* Data tables remain usable on narrow screens. */
 .table-wrap,
 .table-wrapper,
+/*
+ * Wide tables can scroll sideways on small screens.
+ */
 .request-table-wrap {
   display: block;
   width: 100%;
@@ -464,6 +485,9 @@ button:disabled {
 }
 
 /* Landing page */
+/*
+ * Landing page colors and layout.
+ */
 .herosection {
   min-height: min(760px, 78vh);
   padding: clamp(54px, 9vw, 120px) clamp(20px, 8vw, 120px);
@@ -498,6 +522,9 @@ button:disabled {
 }
 
 /* Entrance and interaction motion */
+/*
+ * Motion keyframes: nav entrance, fade up, float, orbit and pulse. The .legacy-reveal class fades elements in when they become visible.
+ */
 @keyframes legacy-nav-enter {
   from {
     opacity: 0;
@@ -562,6 +589,9 @@ button:disabled {
 }
 
 /* Premium login / registration experience */
+/*
+ * Premium login and registration layout: two-column shell with the story on the left and the card on the right.
+ */
 .auth-page {
   min-height: 100vh;
   overflow-x: hidden;
@@ -592,6 +622,9 @@ button:disabled {
   width: min(100%, 1120px);
   margin: 0 auto;
 }
+/*
+ * Left column: kicker, emblem, title, description and benefits.
+ */
 .auth-story {
   position: relative;
   padding: 20px 0;
@@ -708,6 +741,9 @@ button:disabled {
   margin-inline-end: 7px;
   color: var(--legacy-gold);
 }
+/*
+ * Right column: login card with top strip, tabs, forms and footer.
+ */
 .auth-card {
   position: relative;
   width: 100%;
@@ -896,6 +932,9 @@ button:disabled {
 }
 
 /* Right-to-left layouts */
+/*
+ * Right-to-left layout for Persian and Arabic.
+ */
 html[dir="rtl"] body {
   text-align: right;
 }
@@ -925,7 +964,13 @@ html[dir="rtl"] .panel {
   text-align: right;
 }
 
+/*
+ * Responsive rules: narrower navigation and single-column login shell under 1080px.
+ */
 @media (max-width: 1080px) {
+  /*
+   * Shared floating top navigation added by ui-enhancements.js: brand, menu links, language select, theme button and mobile menu button.
+   */
   .legacy-navbar {
     gap: 12px;
     padding-inline: 18px;
@@ -1174,6 +1219,9 @@ html[dir="rtl"] .panel {
   }
 }
 
+/*
+ * Theme button and light theme. Dark stays the default; saving "light" sets the data-theme attribute to light.
+ */
 /* User-selectable light palette. Dark is the default unless the user opts in. */
 .legacy-theme-toggle {
   min-height: 39px;
@@ -1290,6 +1338,9 @@ html[data-theme="light"] .admin-sidebar {
   }
 }
 
+/*
+ * Light theme contrast pass: readable surfaces, inputs, tables and links on all pages.
+ */
 /* Light theme contrast pass: keep every workspace surface readable, not merely the navbar. */
 html[data-theme="light"] {
   color-scheme: light;
@@ -1493,6 +1544,9 @@ html[data-theme="light"] :is(.btn-primary, button.primary, .primary-btn) {
 
 /* این بخش رنگ‌بندی حالت روشن را در صفحه اصلی، ورود و همه فضاهای کاری هماهنگ می‌کند.
    Rang-e matn va background bayad contrast dashte bashan; class-haye safhe-haye ghadimi ham override mishan. */
+/*
+ * Light theme for the landing page and login page.
+ */
 html[data-theme="light"] .herosection {
   background: linear-gradient(
     125deg,
@@ -1969,6 +2023,9 @@ html[data-theme="light"]
 html[data-theme="light"] body :is(.badge, .status-badge, .status-pill) {
   border-color: #d7dee8 !important;
 }
+/*
+ * Light theme sidebar, footer and table text.
+ */
 html[data-theme="light"] :is(.sidebar, .admin-sidebar) {
   background: #ffffff !important;
   color: #172334 !important;
@@ -2024,6 +2081,9 @@ html[data-theme="light"] .mainfooter :is(p, a, small) {
 
 /* Role dashboards and role badge: explicit readable light-theme treatment. */
 html[data-theme="light"] .role-dashboard,
+/*
+ * Light theme for the role dashboard and admin console: welcome card, role badge, stat cards and tables.
+ */
 html[data-theme="light"] .admin-main {
   background: #f4f6fa !important;
   color: #172334 !important;
@@ -2082,6 +2142,9 @@ html[data-theme="light"] .admin-main td {
   border-color: #dce3ec !important;
 }
 
+/*
+ * Small staggered entrance animation for admin panels and stat cards. It turns off when reduced motion is requested.
+ */
 /* Subtle page entrance motion for workspace and administrator panels. */
 .role-welcome,
 .role-dashboard .role-stat-card,
@@ -2112,6 +2175,9 @@ html[data-theme="light"] .admin-main td {
 .admin-main .panel:nth-of-type(4) {
   animation-delay: 0.2s;
 }
+/*
+ * Small inline edit controls for beneficiary shares.
+ */
 .assignment-edit-controls {
   display: inline-flex;
   align-items: center;
@@ -2137,6 +2203,9 @@ html[data-theme="light"] .admin-main td {
   }
 }
 
+/*
+ * Final light-theme polish for dashboard action links, panels and footers.
+ */
 /* Final light-theme polish for dashboard actions, panels, and footers. */
 html[data-theme="light"] .role-dashboard .role-actions a,
 html[data-theme="light"] .role-dashboard .role-actions a:visited {
@@ -2212,6 +2281,9 @@ html[data-theme="light"] .lawyer-beneficiary-table td {
 }
 
 
+/*
+ * First attempt at loading the Modam font family. The v2 block below loads all eight weights and applies them to Persian and Arabic pages.
+ */
 /* Legacy_modam_font_v1 */
 @font-face {
     font-family: "Modam";
@@ -2284,6 +2356,9 @@ html:lang(ar) body {
 /* End legacy_modam_font_v1 */
 
 
+/*
+ * Modam typography v2: @font-face for all eight weights with font-display: swap, then font rules for right-to-left text.
+ */
 /* Legacy_modam_typography_v2 */
 
 /* Register all eight Modam weights */

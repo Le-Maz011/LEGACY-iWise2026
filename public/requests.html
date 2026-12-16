@@ -1,11 +1,14 @@
+<!-- Requests page. public/js/requests.js lists requests and lets a beneficiary create one. Owners, lawyers and admins see actions for their role. -->
 <!doctype html>
 <html lang="en">
+  <!-- Page head: title, stylesheets and the two scripts (shared UI and this page). -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Requests | LEGACY</title>
     <link rel="stylesheet" href="css/dashboard.css" />
     <link rel="stylesheet" href="css/requests.css" />
+    <!-- Shared UI script (navigation, translations, theme) and the page script. Both use defer, so they run after the HTML is ready. -->
     <script src="js/ui-enhancements.js" defer></script>
     <script src="js/requests.js" defer></script>
     <link rel="stylesheet" href="css/sidebar.css" />
@@ -19,6 +22,7 @@
         <a href="index.html" class="logo">LEGACY<span>.</span></a>
         <p class="sidebar-label">WORKSPACE</p>
 
+        <!-- Sidebar menu. Requests is the active item. -->
         <nav class="sidebar-nav">
           <a href="dashboard.html" class="nav-link"
             ><span aria-hidden="true">▦</span>Dashboard</a
@@ -53,6 +57,7 @@
       </aside>
 
       <main class="main-content">
+        <!-- Top bar with the page name. -->
         <header class="topbar">
           <div>
             <p class="eyebrow">MANAGEMENT</p>
@@ -60,6 +65,7 @@
           </div>
         </header>
 
+        <!-- Intro line and a small account card that shows who is logged in. -->
         <section class="requests-intro">
           <div>
             <p class="eyebrow">TRANSFER WORKFLOW</p>
@@ -73,6 +79,7 @@
           </div>
         </section>
 
+        <!-- Four counters: total, pending, approved and rejected requests. -->
         <section class="stats-grid">
           <article class="stat-card">
             <p>Total Requests</p>
@@ -96,6 +103,7 @@
           </article>
         </section>
 
+        <!-- Create form for beneficiaries. requests.js hides it for other roles. -->
         <section class="request-panel" id="createRequestSection">
           <div class="request-section-heading">
             <div>
@@ -105,6 +113,7 @@
             </div>
           </div>
 
+          <!-- Request form: asset id and a short message (up to 1000 characters). -->
           <form id="requestForm">
             <div class="request-form-grid">
               <div class="request-form-group">
@@ -137,6 +146,7 @@
           </form>
         </section>
 
+        <!-- Request register: a status filter and a table of requests. -->
         <section class="request-panel">
           <div class="request-section-heading request-table-heading">
             <div>
@@ -157,6 +167,7 @@
             </label>
           </div>
 
+          <!-- Table of requests. requests.js adds the rows and the action buttons for the user's role. -->
           <div class="request-table-wrap">
             <table>
               <thead>
@@ -182,6 +193,7 @@
         <footer>LEGACY © 2026 — Digital Inheritance Management</footer>
       </main>
     </div>
+    <!-- role-navigation.js adjusts the sidebar for the role. -->
     <script src="js/role-navigation.js" defer></script>
   </body>
 </html>

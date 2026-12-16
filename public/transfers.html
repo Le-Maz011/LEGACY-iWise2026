@@ -1,5 +1,10 @@
+<!--
+  Transfer Rules page. public/js/transfers.js lets owners set conditions for an asset and invite or assign a lawyer.
+  Other roles can only view the conditions.
+-->
 <!doctype html>
 <html lang="en">
+  <!-- Page head: title and stylesheets. -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,6 +21,7 @@
       <aside class="sidebar">
         <a href="index.html" class="logo">LEGACY<span>.</span></a>
         <p class="sidebar-label">WORKSPACE</p>
+        <!-- Sidebar menu. Links with data-roles are shown only for the roles listed there. -->
         <nav class="sidebar-nav">
           <a href="dashboard.html" class="nav-link"><span>▦</span>Dashboard</a>
           <a
@@ -41,6 +47,7 @@
         </div>
       </aside>
       <main class="main-content transfer-workspace">
+        <!-- Header: page name and short description. -->
         <header class="transfer-page-heading">
           <div>
             <p class="eyebrow">INHERITANCE SAFEGUARDS</p>
@@ -52,6 +59,7 @@
           </div>
         </header>
 
+        <!-- Short explanation of the transfer workflow steps. -->
         <section class="transfer-explainer">
           <h2>How a transfer is protected</h2>
           <ol>
@@ -98,6 +106,7 @@
           </p>
         </section>
 
+        <!-- Step 1: choose an asset. transfers.js fills the dropdown with assets the user can see. -->
         <section class="transfer-card asset-picker-card">
           <div>
             <p class="eyebrow">STEP 1</p>
@@ -121,6 +130,7 @@
           ></p>
         </section>
 
+        <!-- Step 2: conditions for the selected asset. Hidden until an asset is chosen. -->
         <section class="transfer-card" id="rulesSection" hidden>
           <div class="transfer-section-heading">
             <div>
@@ -135,6 +145,7 @@
               >Owner controls</span
             >
           </div>
+          <!-- Approval checkboxes. An owner can require beneficiary approval, all co-beneficiaries, lawyer verification and admin execution approval. -->
           <div class="condition-group">
             <h3>Required approvals</h3>
             <label class="rule-option"
@@ -174,6 +185,7 @@
               ></label
             >
           </div>
+          <!-- Required document checkboxes: death certificate and identity document. -->
           <div class="condition-group">
             <h3>Required documents</h3>
             <label class="rule-option"
@@ -194,6 +206,7 @@
               ></label
             >
           </div>
+          <!-- Cooling-off period in days (0 to 365). -->
           <div class="condition-group">
             <h3>Additional safeguard</h3>
             <label for="coolingOffDays" class="cooling-label"
@@ -211,17 +224,20 @@
               passed after the required approval stage.</small
             >
           </div>
+          <!-- Plain-English summary of the selected conditions. -->
           <div class="transfer-flow-preview" id="transferFlowPreview">
             <h3>What this means</h3>
             <p id="flowSummary">
               Select an asset to see its transfer conditions.
             </p>
           </div>
+          <!-- Save the conditions to the server. -->
           <button id="saveRulesButton" class="primary-button">
             Save these conditions
           </button>
         </section>
 
+        <!-- Invite a lawyer: transfers.js creates a one-time activation token. -->
         <section class="transfer-card lawyer-invite-card">
           <p class="eyebrow">LEGAL SUPPORT</p>
           <h2>Invite a lawyer</h2>
@@ -229,6 +245,7 @@
             Create an invitation for a lawyer who should review requests for
             your assets.
           </p>
+          <!-- Lawyer invitation form: name and email. -->
           <form id="lawyerInviteForm">
             <label for="lawyerFullName">Lawyer full name</label
             ><input id="lawyerFullName" type="text" maxlength="100" required />
@@ -239,6 +256,7 @@
             </button>
           </form>
           <p id="lawyerInviteMessage" role="status"></p>
+          <!-- Hidden until the server returns a token. Share the token with the lawyer securely. -->
           <div id="lawyerTokenBox" hidden>
             <strong>Lawyer activation token</strong>
             <p>Share this token securely. It expires in 24 hours.</p>
@@ -253,6 +271,7 @@
           </div>
         </section>
 
+        <!-- Assign a lawyer to the selected asset. Hidden for roles that cannot assign. -->
         <section class="transfer-card" id="lawyerSection" hidden>
           <p class="eyebrow">LEGAL ASSIGNMENT</p>
           <h2>Assign a lawyer to this asset</h2>
@@ -269,6 +288,7 @@
         <footer>LEGACY © 2026 — Digital Inheritance Management</footer>
       </main>
     </div>
+    <!-- ui-enhancements.js adds shared UI. transfers.js loads and saves rules. role-navigation.js adjusts the menu. -->
     <script src="js/ui-enhancements.js" defer></script>
     <script src="js/transfers.js" defer></script>
     <script src="js/role-navigation.js" defer></script>

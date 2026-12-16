@@ -1,4 +1,10 @@
+/*
+ * Shared sidebar styles for workspace pages. Rules start with .dashboard-layout > .sidebar so the sidebar looks the same on every page that uses the dashboard layout.
+ */
 /* One consistent sidebar across every Legacy workspace page */
+/*
+ * Sidebar box: fixed width, full height, dark background and a vertical layout.
+ */
 .dashboard-layout > .sidebar {
   width: 250px;
   min-width: 250px;
@@ -16,6 +22,9 @@
   overflow-y: auto;
 }
 
+/*
+ * Logo text and its gold dot.
+ */
 .dashboard-layout > .sidebar > .logo {
   display: block;
   margin: 0 0 65px;
@@ -41,6 +50,9 @@
   letter-spacing: 2px;
 }
 
+/*
+ * Menu list and nav links (icon, label, hover, active gold bar).
+ */
 .dashboard-layout > .sidebar > .sidebar-nav {
   display: flex;
   flex: 0 0 auto;
@@ -87,6 +99,9 @@
   border-left-color: #d6ad65;
 }
 
+/*
+ * Small bottom note with brand text.
+ */
 .dashboard-layout > .sidebar > .sidebar-bottom {
   display: block;
   margin-top: auto;
@@ -107,6 +122,9 @@
   font-size: 11px;
 }
 
+/*
+ * Phones: the sidebar becomes a full-width bar at the top.
+ */
 @media (max-width: 700px) {
   .dashboard-layout {
     flex-direction: column;

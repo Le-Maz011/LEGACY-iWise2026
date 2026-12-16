@@ -1,9 +1,18 @@
+/*
+ * Dashboard styles for the role-aware dashboard.html: top bar, welcome card, role badge, four stat cards, quick links, session indicator and footer.
+ */
 /* Role-specific dashboard cleanup */
+/*
+ * Main dashboard area: padding and dark background.
+ */
 .role-dashboard {
   padding: 34px clamp(22px, 4vw, 58px) 28px;
   background: #080f1d;
   color: #eef2f8;
 }
+/*
+ * Top bar: page name on the left, link to the profile on the right.
+ */
 .role-dashboard-top {
   display: flex;
   align-items: center;
@@ -25,6 +34,9 @@
 .role-profile-link:hover {
   color: #f5d99e;
 }
+/*
+ * Welcome card: greeting with the user's name and a role badge on the right.
+ */
 .role-welcome {
   display: flex;
   align-items: center;
@@ -70,6 +82,9 @@
   font-size: 17px;
   text-transform: capitalize;
 }
+/*
+ * Status message line, with green (success) and red (error) variants.
+ */
 .dashboard-message {
   min-height: 18px;
   margin: 0 0 14px;
@@ -82,6 +97,9 @@
 .dashboard-message.is-error {
   color: #f0a0a0;
 }
+/*
+ * Grid of four summary cards; the column count changes on smaller screens.
+ */
 .role-stats-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -111,6 +129,9 @@
   color: #8190a6;
   font-size: 11px;
 }
+/*
+ * Two cards below the stats: workspace links on the left, account security on the right.
+ */
 .role-dashboard-grid {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
@@ -140,6 +161,9 @@
   gap: 9px;
   margin-top: 20px;
 }
+/*
+ * Quick links inside the workspace card, styled as dark buttons with a gold arrow.
+ */
 .role-actions a {
   display: inline-flex;
   align-items: center;
@@ -159,6 +183,9 @@
 .role-actions a span {
   font-size: 16px;
 }
+/*
+ * Green dot and text that show the session is active.
+ */
 .session-indicator {
   display: inline-flex;
   align-items: center;
@@ -176,6 +203,9 @@
   background: #61bd8a;
   box-shadow: 0 0 0 4px #61bd8a22;
 }
+/*
+ * Footer line of the dashboard.
+ */
 .role-dashboard-footer {
   margin-top: 36px;
   padding-top: 18px;
@@ -183,9 +213,15 @@
   color: #718097;
   font-size: 11px;
 }
+/*
+ * Keep elements that have the hidden attribute hidden.
+ */
 [hidden] {
   display: none !important;
 }
+/*
+ * Responsive rules: fewer columns on tablets (1050px, 760px) and tighter padding on phones (480px).
+ */
 @media (max-width: 1050px) {
   .role-stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

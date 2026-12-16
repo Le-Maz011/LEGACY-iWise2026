@@ -1,5 +1,7 @@
+<!-- Administrator audit log page. public/js/admin-audit.js loads all platform activity from the audit API. -->
 <!doctype html>
 <html lang="en">
+  <!-- Page head: title and stylesheets for the admin layout. -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,6 +12,7 @@
   </head>
   <body>
     <div class="admin-layout">
+      <!-- Sidebar: admin menu. The active link marks this page (System Audit Log). -->
       <aside class="sidebar">
         <a href="index.html" class="logo">LEGACY<span>.</span></a>
         <p class="sidebar-label">SYSTEM CONTROL</p>
@@ -36,6 +39,7 @@
         </div>
       </aside>
       <main class="admin-main">
+        <!-- Header: page title and a button to reload the log. -->
         <header class="admin-top">
           <div>
             <p class="eyebrow">SYSTEM ACCOUNTABILITY</p>
@@ -47,9 +51,11 @@
           </div>
           <button id="refreshAuditButton" type="button">Refresh log</button>
         </header>
+        <!-- admin-audit.js writes status and error messages here. -->
         <p id="pageMessage" class="message" role="status"></p>
         <section class="panel">
           <div class="panel-head">
+            <!-- Table of every recorded action: action, details, user, email and date. -->
             <h2>All platform activity</h2>
             <span id="auditCount">Loading activity...</span>
           </div>
@@ -64,6 +70,7 @@
                   <th>Date</th>
                 </tr>
               </thead>
+              <!-- admin-audit.js fills these rows. While loading, one placeholder row is shown. -->
               <tbody id="auditTableBody">
                 <tr>
                   <td colspan="5">Loading...</td>
@@ -71,6 +78,7 @@
               </tbody>
             </table>
           </div>
+          <!-- Shown instead of the table when there are no audit events yet. -->
           <div id="auditEmpty" class="empty-state" hidden>
             No platform activity has been recorded yet.
           </div>
@@ -78,6 +86,7 @@
         <footer>LEGACY © 2026 — Digital Inheritance Management</footer>
       </main>
     </div>
+    <!-- ui-enhancements.js adds navigation, language and theme. admin-audit.js loads the log. -->
     <script src="js/ui-enhancements.js" defer></script>
     <script src="js/admin-audit.js"></script>
   </body>

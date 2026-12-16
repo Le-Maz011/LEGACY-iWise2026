@@ -1,5 +1,7 @@
+<!-- Dashboard page for all roles. public/js/dashboard.js loads the summary numbers and changes the labels for the user's role. -->
 <!doctype html>
 <html lang="en">
+  <!-- Page head: title and stylesheets. -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,6 +17,7 @@
       <aside class="sidebar">
         <a href="index.html" class="logo">LEGACY<span>.</span></a>
         <p class="sidebar-label">YOUR WORKSPACE</p>
+        <!-- Sidebar menu. Links with data-roles are shown only for the roles listed there. -->
         <nav class="sidebar-nav">
           <a href="dashboard.html" class="nav-link active"
             ><span aria-hidden="true">▦</span>Dashboard</a
@@ -69,6 +72,7 @@
       </aside>
 
       <main class="main-content role-dashboard">
+        <!-- Top bar with the page name and a link to the profile. -->
         <header class="role-dashboard-top">
           <div>
             <p class="eyebrow">PRIVATE WORKSPACE</p>
@@ -82,6 +86,7 @@
           >
         </header>
 
+        <!-- Welcome card: the user's name and role. dashboard.js fills them from /api/auth/me. -->
         <section class="role-welcome">
           <div>
             <p class="eyebrow">ACCOUNT OVERVIEW</p>
@@ -94,6 +99,7 @@
         </section>
 
         <p
+          <!-- dashboard.js writes loading or error text here. -->
           id="dashboardMessage"
           class="dashboard-message"
           role="status"
@@ -102,6 +108,7 @@
           Loading your account information…
         </p>
 
+        <!-- Four summary cards. dashboard.js sets each label, number and hint for the current role. -->
         <section class="role-stats-grid" aria-label="Account statistics">
           <article class="role-stat-card">
             <span id="assetLabel">Your assets</span
@@ -125,6 +132,7 @@
           </article>
         </section>
 
+        <!-- Left card: role-specific description and quick links. Right card: account security note. -->
         <section class="role-dashboard-grid">
           <article class="role-info-card">
             <p class="eyebrow" id="workspaceEyebrow">YOUR WORKSPACE</p>
@@ -164,6 +172,7 @@
         </footer>
       </main>
     </div>
+    <!-- ui-enhancements.js adds shared UI. dashboard.js loads the data. role-navigation.js adjusts the menu. -->
     <script src="js/ui-enhancements.js" defer></script>
     <script src="js/dashboard.js" defer></script>
     <script src="js/role-navigation.js" defer></script>

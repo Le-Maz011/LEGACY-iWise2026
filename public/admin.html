@@ -1,5 +1,7 @@
+<!-- Administrator overview page. public/js/admin.js loads read-only platform numbers and tables from /api/admin/overview. -->
 <!doctype html>
 <html lang="en">
+  <!-- Page head: title and stylesheets for the admin layout. -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,6 +13,7 @@
   </head>
   <body>
     <div class="admin-layout admin-role-layout">
+      <!-- Sidebar: admin menu with links to Overview, System Health, Audit Log, Guide and Profile. -->
       <aside class="sidebar">
         <a href="index.html" class="logo">LEGACY<span>.</span></a>
         <p class="sidebar-label">SYSTEM CONTROL</p>
@@ -37,6 +40,7 @@
         </div>
       </aside>
       <main class="admin-main">
+        <!-- Header: page title and the Refresh data button. -->
         <header class="admin-top">
           <div>
             <p class="eyebrow">SYSTEM CONTROL · ADMINISTRATOR</p>
@@ -48,9 +52,11 @@
           </div>
           <button id="refreshButton">Refresh data</button>
         </header>
+        <!-- admin.js writes loading, success or error text here. -->
         <p id="adminMessage" class="message" role="status">
           Loading system data...
         </p>
+        <!-- Eight summary numbers. admin.js fills each one by its id (usersCount, ownersCount, and so on). -->
         <section class="stats-grid" id="statsGrid">
           <article class="stat">
             <span>Registered users</span><strong id="usersCount">—</strong>
@@ -79,6 +85,7 @@
         </section>
         <section class="panel">
           <div class="panel-head">
+            <!-- Read-only table of all registered assets. -->
             <h2>Registered assets</h2>
             <span>Read-only system view</span>
           </div>
@@ -102,6 +109,7 @@
         </section>
         <section class="panel">
           <div class="panel-head">
+            <!-- Table of the latest transfer requests and their lawyer verification state. -->
             <h2>Recent requests</h2>
             <span>Latest 100 requests</span>
           </div>
@@ -126,6 +134,7 @@
         </section>
         <section class="panel">
           <div class="panel-head">
+            <!-- Table of the latest audit events. The link opens the full audit page. -->
             <h2>Recent audit activity</h2>
             <a href="admin-audit.html">Open full audit log</a>
           </div>
@@ -150,6 +159,7 @@
         <footer>LEGACY © 2026 — Digital Inheritance Management</footer>
       </main>
     </div>
+    <!-- ui-enhancements.js adds navigation, language and theme. admin.js loads the data for this page. -->
     <script src="js/ui-enhancements.js" defer></script>
     <script src="js/admin.js"></script>
   </body>

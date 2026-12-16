@@ -1,3 +1,7 @@
+/*
+ * Main dashboard styles (dashboard.html), plus older dashboard sample styles at the bottom.
+ * Sections: sidebar, top bar, welcome section, stat cards, panels, footer, responsive rules, then a newer dashboard with hero, readiness card, distribution chart, quick actions, recent list and beneficiary list.
+ */
 * {
   margin: 0;
   padding: 0;
@@ -17,6 +21,9 @@ body {
 
 /* Sidebar */
 
+/*
+ * Sidebar on the left (same look on every workspace page): width, colors, logo and menu.
+ */
 .sidebar {
   width: 250px;
   min-height: 100vh;
@@ -105,12 +112,18 @@ body {
 
 /* Main content */
 
+/*
+ * Main column to the right of the sidebar.
+ */
 .main-content {
   flex: 1;
   min-width: 0;
   padding: 35px 45px;
 }
 
+/*
+ * Top bar: page title on the left, actions on the right.
+ */
 .topbar {
   display: flex;
   justify-content: space-between;
@@ -141,6 +154,9 @@ body {
 
 /* Welcome section */
 
+/*
+ * Welcome section: greeting title and a small role card.
+ */
 .welcome-section {
   display: flex;
   justify-content: space-between;
@@ -186,6 +202,9 @@ body {
 
 /* Statistics */
 
+/*
+ * Grid of stat cards and the card style.
+ */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -223,6 +242,9 @@ body {
 
 /* Content panels */
 
+/*
+ * Two-column content panels.
+ */
 .content-grid {
   display: grid;
   grid-template-columns: 1.5fr 1fr;
@@ -250,6 +272,9 @@ body {
   margin: 18px 0;
 }
 
+/*
+ * Gold primary button and the security status pill.
+ */
 .primary-button {
   display: inline-block;
   margin-top: 10px;
@@ -275,6 +300,9 @@ body {
   font-weight: bold;
 }
 
+/*
+ * Footer line.
+ */
 footer {
   margin-top: 55px;
   padding-top: 20px;
@@ -285,6 +313,9 @@ footer {
 
 /* Responsive design */
 
+/*
+ * Responsive rules for the first dashboard layout (1000px, 700px, 420px).
+ */
 @media (max-width: 1000px) {
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -354,6 +385,9 @@ footer {
   margin-bottom: 30px;
 }
 
+/*
+ * Below: newer dashboard widgets: search box, user chip, notifications, hero, cards, readiness circle, distribution chart, quick actions, recent activity, beneficiary list and footer.
+ */
 .search-box {
   width: 430px;
   display: flex;
@@ -424,6 +458,9 @@ footer {
   padding: 3px 6px;
 }
 
+/*
+ * Hero banner: big heading, description and quote.
+ */
 .dashboard-hero {
   min-height: 155px;
   display: flex;
@@ -542,6 +579,9 @@ footer {
   text-decoration: none;
 }
 
+/*
+ * Middle row: readiness card, distribution card and quick actions.
+ */
 .dashboard-middle {
   display: grid;
   grid-template-columns: 2fr 1.1fr 0.8fr;
@@ -549,6 +589,9 @@ footer {
   margin-bottom: 20px;
 }
 
+/*
+ * Readiness card: circle with a percentage and progress rows.
+ */
 .readiness-card {
   border-left: 3px solid #d6b36b;
 }
@@ -641,6 +684,9 @@ footer {
   white-space: nowrap;
 }
 
+/*
+ * Distribution card: donut chart and legend with colors.
+ */
 .distribution-layout {
   display: flex;
   justify-content: space-around;
@@ -761,6 +807,9 @@ footer {
   gap: 18px;
 }
 
+/*
+ * Recent activity list with colored dots.
+ */
 .recent-list {
   margin-top: 22px;
 }
@@ -805,6 +854,9 @@ footer {
   background: #39265c;
 }
 
+/*
+ * Beneficiary list with avatars and an add button.
+ */
 .beneficiary-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -871,12 +923,18 @@ footer {
   font-size: 30px;
 }
 
+/*
+ * Footer of the newer dashboard layout.
+ */
 .dashboard-footer {
   color: #748197;
   font-size: 10px;
   margin-top: 20px;
 }
 
+/*
+ * Responsive rules for the newer dashboard widgets (1250px, 850px, 600px).
+ */
 @media (max-width: 1250px) {
   .dashboard-middle {
     grid-template-columns: 1fr 1fr;

@@ -1,5 +1,10 @@
+<!--
+  Static multi-step mockup for creating a transfer rule. It has no page-specific script.
+  The live rule editor is public/transfers.html.
+-->
 <!doctype html>
 <html lang="en">
+  <!-- Page head: title and stylesheets. -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,6 +27,7 @@
 
         <p class="sidebar-label">WORKSPACE</p>
 
+        <!-- Sidebar menu. -->
         <nav class="sidebar-nav">
           <a href="dashboard.html" class="nav-link"
             ><span aria-hidden="true">▦</span>Dashboard</a
@@ -57,6 +63,7 @@
 
       <!-- Main content -->
       <main class="main-content">
+        <!-- Top bar with the page title. -->
         <header class="topbar">
           <div>
             <p class="eyebrow">INHERITANCE MANAGEMENT</p>
@@ -77,6 +84,7 @@
 
         <!-- Progress steps -->
         <section class="progress-container">
+          <!-- Four steps: Asset, Conditions, Approval Flow and Review. Only step 1 is drawn in this mockup. -->
           <div class="progress-step active">
             <span>01</span>
             <p>Asset</p>
@@ -112,6 +120,7 @@
             Choose the asset for which you want to create a new transfer rule.
           </p>
 
+          <!-- Radio cards for the asset type. These values are example choices only and are not sent to the server. -->
           <div class="asset-options">
             <label class="asset-option">
               <input type="radio" name="asset" value="house" />
@@ -152,6 +161,7 @@
         </section>
 
         <!-- Buttons -->
+        <!-- Back goes to the Transfer Rules page. Next Step is a placeholder button. -->
         <div class="create-rule-actions">
           <button
             type="button"
@@ -170,6 +180,7 @@
       </main>
     </div>
 
+    <!-- ui-enhancements.js and role-navigation.js add the shared UI. -->
     <script src="js/ui-enhancements.js" defer></script>
     <script src="js/role-navigation.js" defer></script>
   </body>

@@ -1,3 +1,7 @@
+/*
+ * Styles for beneficiaries.html (owner's beneficiary list), plus older dashboard sample styles kept at the bottom.
+ * Sections: sidebar, top bar, intro, summary card, add form, table, empty state, footer and responsive rules.
+ */
 * {
   margin: 0;
   padding: 0;
@@ -15,6 +19,9 @@ body {
   min-height: 100vh;
 }
 
+/*
+ * Sidebar: dark panel on the left with logo, menu and bottom note.
+ */
 .sidebar {
   width: 250px;
   min-height: 100vh;
@@ -102,12 +109,18 @@ body {
   font-size: 11px;
 }
 
+/*
+ * Main column with padding.
+ */
 .main-content {
   flex: 1;
   min-width: 0;
   padding: 35px 45px;
 }
 
+/*
+ * Top bar with the page name and a logout button.
+ */
 .topbar {
   display: flex;
   justify-content: space-between;
@@ -135,6 +148,9 @@ body {
   color: #d6ad65;
 }
 
+/*
+ * Intro block: label, title and description.
+ */
 .page-intro {
   margin: 40px 0 25px;
 }
@@ -160,6 +176,9 @@ body {
   margin-bottom: 25px;
 }
 
+/*
+ * Summary card: total number of registered beneficiaries.
+ */
 .summary-card span {
   display: block;
   color: #929eb0;
@@ -173,6 +192,9 @@ body {
   font-size: 28px;
 }
 
+/*
+ * Heading block above the add form and above the list.
+ */
 .section-heading {
   margin-bottom: 25px;
 }
@@ -182,6 +204,9 @@ body {
   margin-top: 10px;
 }
 
+/*
+ * Add-beneficiary form: two fields (name and email) in a grid.
+ */
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -215,6 +240,9 @@ body {
   border-color: #d6ad65;
 }
 
+/*
+ * Gold submit button and the message line under the form.
+ */
 .primary-button {
   padding: 13px 22px;
   background: #d6ad65;
@@ -243,6 +271,9 @@ body {
   font-size: 12px;
 }
 
+/*
+ * Scroll wrapper and table style for the beneficiary list.
+ */
 .table-wrapper {
   width: 100%;
   overflow-x: auto;
@@ -275,6 +306,9 @@ tbody tr:hover {
   background: #1b2637;
 }
 
+/*
+ * Loading text, plus the empty-state box shown when the list is empty.
+ */
 #loadingMessage {
   color: #929eb0;
   font-size: 13px;
@@ -303,6 +337,9 @@ tbody tr:hover {
   line-height: 1.8;
 }
 
+/*
+ * Footer line at the bottom of the page.
+ */
 footer {
   margin-top: 45px;
   padding-top: 20px;
@@ -311,6 +348,9 @@ footer {
   font-size: 11px;
 }
 
+/*
+ * Tablet layout: sidebar becomes full width and menu links go into two columns.
+ */
 @media (max-width: 900px) {
   .sidebar {
     width: 220px;
@@ -358,6 +398,9 @@ footer {
 }
 
 .activation-token-box,
+/*
+ * Token box: shows the one-time activation token in a code block with a Copy button.
+ */
 #lawyerTokenBox {
   margin-top: 16px;
   padding: 16px;
@@ -387,6 +430,9 @@ footer {
   user-select: all;
 }
 
+/*
+ * Secondary gray button, used for Copy Token.
+ */
 .secondary-button {
   padding: 9px 13px;
   border: 1px solid #d6ad65;
@@ -400,6 +446,9 @@ footer {
   background: rgba(214, 173, 101, 0.1);
 }
 
+/*
+ * Below: older dashboard mockup styles (header, overview cards, donut chart, activity list). They stay for pages that still use these class names.
+ */
 .dashboard-header {
   display: flex;
   justify-content: space-between;
@@ -663,6 +712,9 @@ footer {
   font-size: 12px;
 }
 
+/*
+ * Smaller screens for the dashboard cards: fewer columns.
+ */
 @media (max-width: 1100px) {
   .overview-cards {
     grid-template-columns: repeat(2, 1fr);
@@ -673,6 +725,9 @@ footer {
   }
 }
 
+/*
+ * Phone layout for the dashboard cards: one column and a smaller chart.
+ */
 @media (max-width: 700px) {
   .dashboard-header h1 {
     font-size: 22px;

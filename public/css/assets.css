@@ -2,6 +2,9 @@
    GENERAL...
 ======================================== */
 
+/*
+ * Styles for assets.html (owner assets page): layout, sidebar, asset stats, forms, buttons, beneficiary assignment, asset table, footer and responsive rules.
+ */
 * {
   margin: 0;
   padding: 0;
@@ -25,6 +28,9 @@ body {
    (Sorry, Lame Joke)
 ======================================== */
 
+/*
+ * Sidebar: width, dark background, logo, menu links and bottom note.
+ */
 .sidebar {
   width: 250px;
   min-height: 100vh;
@@ -116,12 +122,18 @@ body {
    MAIN CONTENT
 ======================================== */
 
+/*
+ * Main area to the right of the sidebar: padding and the rest of the width.
+ */
 .main-content {
   flex: 1;
   min-width: 0;
   padding: 35px 45px;
 }
 
+/*
+ * Top bar: page title on the left, Secure Workspace status on the right.
+ */
 .topbar {
   display: flex;
   justify-content: space-between;
@@ -154,6 +166,9 @@ body {
    PAGE INTRODUCTION
 ======================================== */
 
+/*
+ * Intro block: small label, big title and one-line description.
+ */
 .page-intro {
   margin: 40px 0 25px;
 }
@@ -173,6 +188,9 @@ body {
    ASSET STATISTICS
 ======================================== */
 
+/*
+ * Two stat cards side by side: total asset count and total estimated value.
+ */
 .asset-stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -202,6 +220,9 @@ body {
    SECTIONS
 ======================================== */
 
+/*
+ * Shared box style for the three main sections (new asset, assign shares, asset list).
+ */
 .asset-form-section,
 .assignment-section,
 .assets-list-section {
@@ -212,6 +233,9 @@ body {
   margin-bottom: 25px;
 }
 
+/*
+ * Section heading: label, title and description above each form or table.
+ */
 .section-heading {
   margin-bottom: 25px;
 }
@@ -232,6 +256,9 @@ body {
    FORMS
 ======================================== */
 
+/*
+ * Two-column form grid. Inputs, selects and text areas share one dark style with a gold focus border.
+ */
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -289,6 +316,9 @@ body {
   line-height: 1.6;
 }
 
+/*
+ * Row with the submit button and its message line.
+ */
 .form-actions {
   display: flex;
   align-items: center;
@@ -301,6 +331,9 @@ body {
    BUTTONS
 ======================================== */
 
+/*
+ * Gold main button, plus its hover and disabled states. Message text color below.
+ */
 .primary-button {
   padding: 13px 22px;
   background: #d6ad65;
@@ -334,11 +367,17 @@ body {
    BENEFICIARY ASSIGNMENT
 ======================================== */
 
+/*
+ * Three-column grid for the beneficiary share form.
+ */
 .assignment-section .form-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-bottom: 25px;
 }
 
+/*
+ * Current allocation box: allocated %, remaining %, and the list of people who get a share.
+ */
 .allocation-summary {
   margin-top: 30px;
   padding-top: 22px;
@@ -391,6 +430,9 @@ body {
    REGISTERED ASSETS TABLE
 ======================================== */
 
+/*
+ * Scroll wrapper around the assets table. The table keeps a minimum width so columns stay readable.
+ */
 .table-wrapper {
   width: 100%;
   overflow-x: auto;
@@ -433,6 +475,9 @@ body {
   padding: 15px 0;
 }
 
+/*
+ * Empty state box, shown when the owner has no assets yet.
+ */
 .empty-state {
   text-align: center;
   padding: 45px 20px;
@@ -463,6 +508,9 @@ body {
    (Yeah, FOOTer, Please Laugh :( )
 ======================================== */
 
+/*
+ * Page footer with two small lines.
+ */
 .dashboard-footer {
   display: flex;
   justify-content: space-between;
@@ -557,6 +605,9 @@ body {
 .lawyer-beneficiary-details-row > td {
   padding: 10px 12px 18px;
 }
+/*
+ * Panel under an asset row for lawyers: shows who gets which share of that asset.
+ */
 .lawyer-beneficiary-details {
   padding: 16px;
   border: 1px solid #2a394e;
@@ -597,6 +648,9 @@ body {
   color: #e89b9b;
   font-size: 12px;
 }
+/*
+ * On phones the lawyer details table scrolls sideways inside its panel.
+ */
 @media (max-width: 760px) {
   .lawyer-beneficiary-table {
     min-width: 560px;

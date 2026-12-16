@@ -1,5 +1,7 @@
+<!-- Transfer certificate page. public/js/certificate.js loads one executed transfer certificate by the id in the URL. -->
 <!doctype html>
 <html lang="en">
+  <!-- Page head: title, shared stylesheets and page-specific styles below. -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,6 +9,7 @@
     <link rel="stylesheet" href="css/dashboard.css" />
     <link rel="stylesheet" href="css/workspace.css" />
     <link rel="stylesheet" href="css/ui-enhancements.css" />
+    <!-- Certificate-only styles: paper look, key/value grid, hash text and print rules. -->
     <style>
       .certificate {
         max-width: 900px;
@@ -50,6 +53,9 @@
         justify-content: center;
         margin: 20px;
       }
+      /*
+       * Print rules: hide the buttons and the sidebar, and let the certificate fill the page.
+       */
       @media print {
         .actions,
         .sidebar,
@@ -66,8 +72,10 @@
     </style>
     <link rel="stylesheet" href="css/contrast-fixes.css?v=20261212-1" />
   </head>
+  <!-- Body: the certificate sheet plus Print and Back buttons. -->
   <body>
     <main class="main-content">
+      <!-- The certificate card. certificate.js fills #fields (key/value list), #status and #hash. -->
       <article class="certificate" id="certificate" aria-live="polite">
         <p class="seal">LEGACY · DIGITAL OWNERSHIP RECORD</p>
         <h1>OWNERSHIP TRANSFER CERTIFICATE</h1>
@@ -82,11 +90,13 @@
           registration.
         </p>
       </article>
+      <!-- Buttons under the certificate. Print opens the browser print dialog; the link goes back to Requests. -->
       <div class="actions">
         <button type="button" onclick="window.print()">Print certificate</button
         ><a href="requests.html">Back to requests</a>
       </div>
     </main>
+    <!-- ui-enhancements.js adds shared UI. certificate.js loads and draws the certificate. -->
     <script src="js/ui-enhancements.js" defer></script>
     <script src="js/certificate.js" defer></script>
   </body>

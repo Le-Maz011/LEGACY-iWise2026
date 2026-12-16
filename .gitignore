@@ -1,9 +1,16 @@
+# Files and folders that Git must not upload to GitHub.
+# Packages installed by "npm install". They can be rebuilt from package-lock.json, so they are not stored here.
 node_modules/
+# Your local settings and secrets (PORT, SESSION_SECRET). Never upload this file.
 .env
+# The local SQLite database and its helper files. They hold real user data.
 *.db
 *.db-shm
 *.db-wal
+# Backup copies of files.
 *.bak
+# Log files written by tools or the server.
 *.log
 
+# Private uploaded documents. The server keeps them out of the public web folder.
 server/private-documents/

@@ -1,3 +1,7 @@
+/*
+ * Styles for the login and account activation pages (login.html and activate.html). ui-enhancements.css adds the final look.
+ * The rules below cover: top bar, centered card, tabs, forms, buttons, messages, footer and small screens.
+ */
 .auth-page {
   min-height: 100vh;
   background: #0c111c;
@@ -5,6 +9,9 @@
   font-family: Arial, sans-serif;
 }
 
+/*
+ * Top bar: LEGACY logo on the left and a login/home link on the right.
+ */
 .auth-header {
   padding: 25px 7%;
   display: flex;
@@ -30,6 +37,9 @@
   text-decoration: none;
 }
 
+/*
+ * Centers the card on the page.
+ */
 .auth-container {
   min-height: 85vh;
   display: flex;
@@ -38,6 +48,9 @@
   padding: 40px 20px;
 }
 
+/*
+ * The login/register card: padding, rounded corners and width limit.
+ */
 .auth-card {
   width: 100%;
   max-width: 440px;
@@ -69,6 +82,9 @@
   font-size: 14px;
 }
 
+/*
+ * Login and Register tab buttons. The active tab has the gold underline.
+ */
 .auth-tabs {
   display: flex;
   margin-bottom: 25px;
@@ -90,6 +106,9 @@
 }
 
 #loginForm,
+/*
+ * The register form is hidden at first. auth.js shows it when the Register tab is clicked.
+ */
 #registerForm {
   display: flex;
   flex-direction: column;
@@ -98,6 +117,9 @@
 
 #loginForm[hidden],
 #registerForm[hidden],
+/*
+ * Force hidden elements to stay hidden, because the display rules above would otherwise show them.
+ */
 #loggedInArea[hidden] {
   display: none;
 }
@@ -124,6 +146,9 @@
   border-color: #d6ad65;
 }
 
+/*
+ * Gold submit button, and the message line under the form.
+ */
 .auth-submit {
   padding: 14px;
   margin-top: 12px;
@@ -154,6 +179,9 @@
   text-align: center;
 }
 
+/*
+ * Small footer line at the bottom of the card.
+ */
 .auth-footer {
   margin-top: 30px;
   color: #78869b;
@@ -161,6 +189,9 @@
   text-align: center;
 }
 
+/*
+ * Small screens: less padding and a smaller title.
+ */
 @media (max-width: 500px) {
   .auth-card {
     padding: 25px 20px;
@@ -191,6 +222,9 @@
   text-decoration: underline;
 }
 
+/*
+ * Activation page form (activate.html): includes the larger text area for the invitation token.
+ */
 #activationForm {
   display: flex;
   flex-direction: column;
@@ -221,6 +255,9 @@
   border-color: #d6ad65;
 }
 
+/*
+ * Message line under the activation form.
+ */
 #activationMessage {
   min-height: 22px;
   margin-top: 15px;

@@ -1,5 +1,7 @@
+<!-- How-to guide page. It is static help text. public/js/guide.js shows the section for the user's role. -->
 <!doctype html>
 <html lang="en">
+  <!-- Page head: title and stylesheets. -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -15,6 +17,7 @@
       <aside class="sidebar">
         <a href="index.html" class="logo">LEGACY<span>.</span></a>
         <p class="sidebar-label">WORKSPACE</p>
+        <!-- Small sidebar with links to the Dashboard and this guide. -->
         <nav class="sidebar-nav">
           <a href="dashboard.html" class="nav-link"><span>▦</span>Dashboard</a
           ><a href="guide.html" class="nav-link active"
@@ -27,6 +30,7 @@
         </div>
       </aside>
       <main class="main-content guide-main">
+        <!-- Guide title and short description. -->
         <header class="guide-heading">
           <p class="eyebrow">QUICK START GUIDE</p>
           <h1>How to use LEGACY</h1>
@@ -35,7 +39,9 @@
             actions are available.
           </p>
         </header>
+        <!-- guide.js writes a note that names the user's role here. -->
         <div class="guide-role-note" id="guideRoleNote">Loading your role…</div>
+        <!-- Owner steps. guide.js shows this section only to owners. -->
         <section class="guide-role" data-role="owner">
           <h2>Owner guide</h2>
           <p>
@@ -76,6 +82,7 @@
             transfer workflow and its required approvals must be completed.
           </p>
         </section>
+        <!-- Beneficiary steps. Shown only to beneficiaries. -->
         <section class="guide-role" data-role="beneficiary">
           <h2>Beneficiary guide</h2>
           <p>
@@ -116,6 +123,7 @@
             execute a transfer unless the system explicitly grants that action.
           </p>
         </section>
+        <!-- Lawyer steps. Shown only to lawyers. -->
         <section class="guide-role" data-role="lawyer">
           <h2>Lawyer guide</h2>
           <p>
@@ -156,6 +164,7 @@
             those are required.
           </p>
         </section>
+        <!-- Shared summary of what each main page does. -->
         <section class="guide-shared">
           <h2>What the main sections do</h2>
           <dl>
@@ -183,6 +192,7 @@
         </section>
       </main>
     </div>
+    <!-- ui-enhancements.js adds shared UI. guide.js picks the right role section. role-navigation.js adjusts the menu. -->
     <script src="js/ui-enhancements.js" defer></script>
     <script src="js/role-navigation.js" defer></script>
     <script src="js/guide.js" defer></script>

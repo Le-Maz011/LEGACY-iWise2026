@@ -1,5 +1,7 @@
+<!-- Admin guide page. It is static help text for administrators and has no page-specific script. -->
 <!doctype html>
 <html lang="en">
+  <!-- Page head: title and stylesheets for the admin layout. -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,6 +13,7 @@
   </head>
   <body>
     <div class="admin-layout admin-role-layout">
+      <!-- Sidebar: admin menu. The active link marks this page (Admin Guide). -->
       <aside class="sidebar">
         <a href="admin.html" class="logo">LEGACY<span>.</span></a>
         <p class="sidebar-label">SYSTEM CONTROL</p>
@@ -37,6 +40,7 @@
         </div>
       </aside>
       <main class="admin-main">
+        <!-- Header: guide title and short description. -->
         <header class="admin-top">
           <div>
             <p class="eyebrow">ADMINISTRATOR HANDBOOK</p>
@@ -47,9 +51,11 @@
             </p>
           </div>
         </header>
+        <!-- Short reminder that this page is for administrator accounts only. -->
         <p class="message" id="adminGuideNote">
           This guide is for administrator accounts only.
         </p>
+        <!-- Each panel explains one admin page: System Overview, System Health, System Audit Log, My Profile and the limits of the admin role. -->
         <section class="panel">
           <div class="panel-head"><h2>System Overview</h2></div>
           <p>
@@ -98,6 +104,7 @@
         <footer>LEGACY © 2026 — Digital Inheritance Management</footer>
       </main>
     </div>
+    <!-- ui-enhancements.js adds shared navigation, language and theme. role-navigation.js adjusts the sidebar for the role. -->
     <script src="js/ui-enhancements.js" defer></script>
     <script src="js/role-navigation.js" defer></script>
   </body>

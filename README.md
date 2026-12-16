@@ -2,6 +2,34 @@
 
 LEGACY is a local full-stack digital-inheritance platform built with CommonJS JavaScript, Express, static HTML/CSS/JavaScript, and SQLite (`node:sqlite`).
 
+## What this is (simple map)
+
+This is a local digital-inheritance website. An owner records assets, adds beneficiaries and sets the share each person gets. A transfer request may need approvals from other beneficiaries and a lawyer before the owner can move the shares.
+
+### Files and folders
+
+- `public/` — the website the browser sees: HTML pages, CSS, JavaScript and fonts.
+- `public/css/` — stylesheets. Each page has its own file, plus shared files: `dashboard.css`, `sidebar.css`, `workspace.css`, `ui-enhancements.css`, `contrast-fixes.css` and `role-complete-theme.css`.
+- `public/fonts/` — the Modam font files used on Persian and Arabic pages.
+- `public/js/` — browser scripts. `ui-enhancements.js` holds all translations, the shared top bar and the theme switch. Each page has its own script, for example `assets.js` and `requests.js`.
+- `scripts/` — test scripts. `npm test` runs six checks in order: syntax, workflow, security, live API smoke, localization and light-theme contrast.
+- `docx/` is not here. The notes for the team live in `docs/` (`friend-backend-integration.md` and `friend-project-integration.md`).
+- `server/` — the backend. `server/server.js` is the entry point. In `server/database/` lives the SQLite database. In `server/middleware/` are the login and role guards. In `server/routes/` are the API route files. In `server/utils/` is the share helper. In `server/private-documents/` are uploaded files, not public ones.
+
+### Example support files
+
+- `package.json` — lists the project name, the main file, the npm scripts and the dependencies. JSON files cannot hold comments, so this file has no comments.
+- `package-lock.json` — records the exact versions of the dependencies so every computer installs the same ones.
+- `.env.example` — an example settings file. Copy it to `.env` and change the values, or let the server create it on first run. It explains `PORT` and `SESSION_SECRET`.
+- `.gitignore` — lists files Git must ignore, for example `node_modules/`, `.env` and database files.
+
+### npm install
+
+You run `npm install` (or `npm ci` from the lockfile) on your own computer, not in GitHub. It creates `node_modules/` with the dependencies. `node_modules/` is not uploaded to GitHub and is ignored by `.gitignore`. In the GitHub repository, only `package.json` and `package-lock.json` are stored. In this chat workspace there is no `node_modules/` folder yet.
+
+- The usual steps: `npm.cmd ci`, then `npm.cmd start`, then open `http://localhost:3000`.
+- The database is created automatically at `server/database/legacy.db` on first run. Back it up before you move to a new project version.
+
 ## Requirements
 
 - Node.js 22.13 or newer (Node.js 24/26 recommended)

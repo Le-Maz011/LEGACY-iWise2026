@@ -1,3 +1,6 @@
+/*
+ * Styles for profile.html (My Profile for owners, beneficiaries and lawyers): intro, two-column grid, account card, avatar, detail rows, forms, sign-out card and responsive rules.
+ */
 .profile-intro {
   margin: 38px 0 28px;
 }
@@ -12,6 +15,9 @@
   font-size: 14px;
 }
 
+/*
+ * Two columns: account card on the left, edit name, password and sign-out cards on the right.
+ */
 .profile-grid {
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
@@ -25,6 +31,9 @@
   gap: 20px;
 }
 
+/*
+ * Card style with a heading.
+ */
 .profile-card {
   background: #151e2d;
   border: 1px solid #29364a;
@@ -47,6 +56,9 @@
   line-height: 1.7;
 }
 
+/*
+ * Round avatar with the user's initials.
+ */
 .profile-avatar {
   width: 75px;
   height: 75px;
@@ -78,6 +90,9 @@
   text-transform: capitalize;
 }
 
+/*
+ * Detail rows: label and value, with a line under each row.
+ */
 .detail-row {
   display: flex;
   justify-content: space-between;
@@ -102,6 +117,9 @@
   color: #83c9a0;
 }
 
+/*
+ * Forms: stacked labels and inputs.
+ */
 .profile-card form {
   display: flex;
   flex-direction: column;
@@ -134,6 +152,9 @@
   opacity: 0.8;
 }
 
+/*
+ * Gold Save / Update button and the message line under the cards.
+ */
 .profile-button {
   margin-top: 12px;
   padding: 13px;
@@ -159,6 +180,9 @@
   font-size: 13px;
 }
 
+/*
+ * Narrow screens: one column under 1000px and tighter padding under 700px.
+ */
 @media (max-width: 1000px) {
   .profile-grid {
     grid-template-columns: 1fr;
@@ -175,6 +199,9 @@
   }
 }
 
+/*
+ * Sign-out card and its red button.
+ */
 .signout-card {
   border-color: rgba(190, 88, 96, 0.35);
 }
