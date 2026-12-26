@@ -29,7 +29,7 @@
 .role-profile-link {
   color: #e3bd73;
   text-decoration: none;
-  font-size: 13px;
+  font-size: 15px;
 }
 .role-profile-link:hover {
   color: #f5d99e;
@@ -59,7 +59,7 @@
 }
 .role-welcome > div > p:last-child {
   color: #aab6c8;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.6;
 }
 .role-chip {
@@ -72,7 +72,7 @@
 .role-chip span {
   display: block;
   color: #95a3b8;
-  font-size: 10px;
+  font-size: 14px;
   letter-spacing: 1.5px;
 }
 .role-chip strong {
@@ -89,7 +89,7 @@
   min-height: 18px;
   margin: 0 0 14px;
   color: #aebbd0;
-  font-size: 12px;
+  font-size: 14px;
 }
 .dashboard-message.is-success {
   color: #7fd0a7;
@@ -115,7 +115,7 @@
 .role-stat-card span {
   display: block;
   color: #aab6c8;
-  font-size: 13px;
+  font-size: 15px;
 }
 .role-stat-card strong {
   display: block;
@@ -127,7 +127,7 @@
 }
 .role-stat-card small {
   color: #8190a6;
-  font-size: 11px;
+  font-size: 14px;
 }
 /*
  * Two cards below the stats: workspace links on the left, account security on the right.
@@ -152,7 +152,7 @@
 .role-info-card > p:not(.eyebrow) {
   max-width: 680px;
   color: #aab6c8;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.8;
 }
 .role-actions {
@@ -174,7 +174,7 @@
   color: #e4c17c;
   background: #18283e;
   text-decoration: none;
-  font-size: 12px;
+  font-size: 14px;
 }
 .role-actions a:hover {
   border-color: #d6ad65;
@@ -192,7 +192,7 @@
   gap: 8px;
   margin-top: 18px;
   color: #83cba4;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 1.2px;
 }
@@ -211,7 +211,7 @@
   padding-top: 18px;
   border-top: 1px solid #263247;
   color: #718097;
-  font-size: 11px;
+  font-size: 14px;
 }
 /*
  * Keep elements that have the hidden attribute hidden.

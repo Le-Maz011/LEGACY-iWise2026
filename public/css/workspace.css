@@ -47,7 +47,7 @@
 .workspace-card .card-heading p {
   color: #929baa;
   margin: 0;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
 }
 /*
@@ -60,7 +60,7 @@
 }
 .workspace-form label {
   color: #c7ced8;
-  font-size: 13px;
+  font-size: 15px;
   margin-top: 7px;
 }
 .workspace-form input,
@@ -107,7 +107,7 @@
 .workspace-message {
   min-height: 20px;
   color: #d6ad65;
-  font-size: 13px;
+  font-size: 15px;
 }
 /*
  * List of record items (documents): box, heading, text, links and meta line.
@@ -131,22 +131,22 @@
 .record-item h4 {
   color: #f4f0e8;
   margin: 0 0 6px;
-  font-size: 15px;
+  font-size: 16px;
 }
 .record-item p {
   color: #9da5b3;
   margin: 5px 0;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
 .record-item a {
   color: #d6ad65;
-  font-size: 13px;
+  font-size: 15px;
 }
 .record-meta {
   color: #7f8998;
-  font-size: 11px;
+  font-size: 14px;
 }
 /*
  * Red delete button for records.
@@ -187,7 +187,7 @@
   padding: 14px 12px;
   text-align: left;
   border-bottom: 1px solid #293342;
-  font-size: 13px;
+  font-size: 15px;
 }
 .workspace-table th {
   color: #d6ad65;
@@ -212,7 +212,7 @@
   color: #dfbd7e;
   padding: 5px 8px;
   border-radius: 20px;
-  font-size: 11px;
+  font-size: 14px;
 }
 /*
  * Responsive rules: one column under 1000px and smaller cards under 600px.

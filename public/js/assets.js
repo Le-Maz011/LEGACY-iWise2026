@@ -459,7 +459,11 @@ async function loadCurrentAssignments() {
       percentageInput.value = Number(beneficiary.share_percentage).toString(); // Current share.
       percentageInput.setAttribute(
         "aria-label",
-        `Share percentage for ${name.textContent}`,
+        window.legacyTranslateTemplate
+          ? window.legacyTranslateTemplate("Share percentage for {{name}}", {
+              name: name.textContent,
+            })
+          : `Share percentage for ${name.textContent}`,
       );
       percentageInput.style.width = "92px";
       const percentLabel = document.createElement("span"); // Percent sign.
@@ -467,7 +471,9 @@ async function loadCurrentAssignments() {
       const saveButton = document.createElement("button"); // Save button.
       saveButton.type = "button";
       saveButton.className = "secondary-button";
-      saveButton.textContent = "Save";
+      saveButton.textContent = window.LEGACY_TRANSLATE
+        ? window.LEGACY_TRANSLATE("Save")
+        : "Save";
       // On click: send PATCH with the new share value.
       saveButton.addEventListener("click", async () => {
         const nextShare = Number(percentageInput.value); // New value as a number.

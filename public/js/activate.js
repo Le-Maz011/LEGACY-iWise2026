@@ -44,7 +44,10 @@ activationForm.addEventListener("submit", async (event) => {
     // A non-2xx answer is an error. Use the server message when it exists.
     if (!response.ok)
       throw new Error(data.message || "Could not activate account.");
-    activationMessage.textContent = data.message + " Redirecting to login...";
+    const redirectText = window.LEGACY_TRANSLATE
+      ? window.LEGACY_TRANSLATE("Redirecting to login...")
+      : "Redirecting to login...";
+    activationMessage.textContent = data.message + " " + redirectText;
     activationForm.reset(); // Clear the form fields.
     // Go to the login page after a short delay.
     setTimeout(() => {

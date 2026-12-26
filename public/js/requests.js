@@ -18,6 +18,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const API_URL = "/api/requests"; // Base URL of the request API.
 
+  // Translate dialog text and template text with the selected interface language.
+  const tr = (text) =>
+    window.LEGACY_TRANSLATE ? window.LEGACY_TRANSLATE(text) : text;
+  const trTemplate = (text, values) =>
+    window.legacyTranslateTemplate
+      ? window.legacyTranslateTemplate(text, values)
+      : Object.entries(values).reduce(
+          (result, [key, value]) =>
+            result.replaceAll(`{{${key}}}`, String(value)),
+          text,
+        );
+
   // ========================================
   // Api helper
   // ========================================
@@ -224,12 +236,16 @@ document.addEventListener("DOMContentLoaded", () => {
       const row = document.createElement("tr");
 
       addCell(row, request.id); // Request number.
-      addCell(row, request.asset_name || `Asset #${request.asset_id}`); // Asset name.
+      addCell(
+        row,
+        request.asset_name ||
+          trTemplate("Asset #{{id}}", { id: request.asset_id }),
+      ); // Asset name.
 
       // Show the beneficiary name, or the owner name, or "N/A".
       addCell(row, request.beneficiary_name || request.owner_name || "N/A");
 
-      addCell(row, request.message || "No details"); // Text of the request.
+      addCell(row, request.message || tr("No details")); // Text of the request.
 
       // Status badge
       const statusCell = document.createElement("td"); // Cell for the status.
@@ -386,8 +402,8 @@ document.addEventListener("DOMContentLoaded", () => {
         createButton(container, "Verify", () => verifyRequest(request.id));
       else {
         const verified = document.createElement("span");
+        verified.className = "request-verified";
         verified.textContent = "Verified";
-        verified.style.color = "#76d6a7";
         container.appendChild(verified);
       }
     }
@@ -416,11 +432,11 @@ document.addEventListener("DOMContentLoaded", () => {
     // A rejection asks for a reason. An approval note is optional.
     const note =
       action === "reject"
-        ? prompt("Please explain why you reject this request:") || ""
-        : prompt("Optional consent note:") || "";
+        ? prompt(tr("Please explain why you reject this request:")) || ""
+        : prompt(tr("Optional consent note:")) || "";
     // A rejection needs a reason with at least five characters.
     if (action === "reject" && note.trim().length < 5) {
-      alert("A rejection reason of at least five characters is required.");
+      alert(tr("A rejection reason of at least five characters is required."));
       return;
     }
     try {
@@ -442,7 +458,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // approveAdminExecution: send the admin execution approval with an optional note.
   async function approveAdminExecution(requestId) {
-    const note = prompt("Optional administrator execution note:") || "";
+    const note = prompt(tr("Optional administrator execution note:")) || "";
     try {
       const result = await apiRequest(`${API_URL}/${requestId}/admin-approve`, {
         method: "PATCH",
@@ -486,12 +502,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Approval and rejection ask for an optional note.
     if (action === "Approved" || action === "Rejected") {
-      note = prompt("Enter an optional review note:") || "";
+      note = prompt(tr("Enter an optional review note:")) || "";
     }
 
     // Starting the review asks for a simple confirmation.
     if (action === "Under Review") {
-      if (!confirm("Start reviewing this request?")) {
+      if (!confirm(tr("Start reviewing this request?"))) {
         return;
       }
     }
@@ -521,9 +537,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // verifyRequest: send the independent lawyer verification with an optional note.
   async function verifyRequest(requestId) {
-    const note = prompt("Enter an optional verification note:") || "";
+    const note = prompt(tr("Enter an optional verification note:")) || "";
 
-    if (!confirm("Verify this request?")) {
+    if (!confirm(tr("Verify this request?"))) {
       return;
     }
 
@@ -549,7 +565,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // executeRequest: ask for confirmation, then run the transfer and show the certificate number.
   async function executeRequest(requestId) {
-    const confirmed = confirm("Are you sure you want to execute this request?");
+    const confirmed = confirm(tr("Are you sure you want to execute this request?"));
 
     if (!confirmed) {
       return;
@@ -563,7 +579,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // Show the message, with the certificate number when the server sent one.
       alert(
         data.certificateNumber
-          ? `${data.message} Certificate: ${data.certificateNumber}`
+          ? `${data.message} ${trTemplate("Certificate: {{number}}", { number: data.certificateNumber })}`
           : data.message,
       );
 
@@ -614,14 +630,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
       formMessage.textContent = data.message; // Show the success message.
 
-      formMessage.style.color = "#76d6a7"; // Green text.
+      formMessage.classList.remove("is-error");
+      formMessage.classList.add("is-success"); // Green text.
 
       requestForm.reset(); // Clear the form fields.
 
       await loadRequests(); // Reload the table.
     } catch (error) {
       formMessage.textContent = error.message; // Show the error message.
-      formMessage.style.color = "#f08d96"; // Red text.
+      formMessage.classList.remove("is-success");
+      formMessage.classList.add("is-error"); // Red text.
     } finally {
       submitRequestBtn.disabled = false; // Turn the button on again when the request is done.
       submitRequestBtn.textContent = "Submit Request";

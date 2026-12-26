@@ -50,7 +50,7 @@ body {
 .sidebar-label,
 .eyebrow {
   color: #d6ad65;
-  font-size: 10px;
+  font-size: 14px;
   letter-spacing: 2px;
   font-weight: bold;
 }
@@ -73,7 +73,7 @@ body {
   color: #aab3c2;
   text-decoration: none;
   border-radius: 6px;
-  font-size: 14px;
+  font-size: 16px;
   transition: 0.2s;
 }
 
@@ -107,7 +107,7 @@ body {
 
 .sidebar-bottom span {
   color: #78869b;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 /* Main content */
@@ -176,7 +176,7 @@ body {
 
 .welcome-section > div > p:last-child {
   color: #929eb0;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .role-card {
@@ -190,7 +190,7 @@ body {
 .role-card span {
   display: block;
   color: #8996a9;
-  font-size: 10px;
+  font-size: 14px;
   letter-spacing: 1px;
   margin-bottom: 9px;
 }
@@ -226,7 +226,7 @@ body {
 
 .stat-card p {
   color: #aab3c2;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .stat-card h2 {
@@ -237,7 +237,7 @@ body {
 
 .stat-card span {
   color: #78869b;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 /* Content panels */
@@ -267,7 +267,7 @@ body {
 .panel-description,
 .security-panel > p:not(.eyebrow) {
   color: #929eb0;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.8;
   margin: 18px 0;
 }
@@ -283,7 +283,7 @@ body {
   color: #101622;
   border-radius: 5px;
   text-decoration: none;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: bold;
   transition: 0.2s;
 }
@@ -295,7 +295,7 @@ body {
 
 .security-status {
   color: #83c9a0;
-  font-size: 10px;
+  font-size: 14px;
   letter-spacing: 1px;
   font-weight: bold;
 }
@@ -308,7 +308,7 @@ footer {
   padding-top: 20px;
   border-top: 1px solid #263247;
   color: #68778d;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 /* Responsive design */
@@ -420,12 +420,12 @@ footer {
 
 .topbar-user strong {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .topbar-user small {
   color: #8995a8;
-  font-size: 10px;
+  font-size: 14px;
 }
 
 .user-avatar {
@@ -454,7 +454,7 @@ footer {
   right: -5px;
   background: #e84c54;
   border-radius: 50%;
-  font-size: 10px;
+  font-size: 14px;
   padding: 3px 6px;
 }
 
@@ -493,7 +493,7 @@ footer {
 .hero-text p {
   color: #c1c8d3;
   margin-top: 8px;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .hero-quote {
@@ -531,7 +531,7 @@ footer {
 
 .stat-info p {
   color: #aeb8c7;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .stat-info h2 {
@@ -542,7 +542,7 @@ footer {
 
 .stat-info > span {
   color: #4bd69a;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .stat-line {
@@ -562,7 +562,7 @@ footer {
 }
 
 .dashboard-card h2 {
-  font-size: 15px;
+  font-size: 16px;
   color: #e8d8ae;
 }
 
@@ -575,7 +575,7 @@ footer {
 
 .card-heading a {
   color: #d8b46c;
-  font-size: 11px;
+  font-size: 14px;
   text-decoration: none;
 }
 
@@ -644,7 +644,7 @@ footer {
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  font-size: 11px;
+  font-size: 14px;
   margin-bottom: 7px;
 }
 
@@ -671,7 +671,7 @@ footer {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  font-size: 11px;
+  font-size: 14px;
   color: #e5c985;
 }
 
@@ -722,7 +722,7 @@ footer {
 
 .chart-center strong {
   color: white;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .chart-center small {
@@ -740,7 +740,7 @@ footer {
   align-items: center;
   gap: 7px;
   color: #c5ceda;
-  font-size: 10px;
+  font-size: 14px;
   white-space: nowrap;
 }
 
@@ -782,7 +782,7 @@ footer {
   background: #19273b;
   text-decoration: none;
   color: #e1c27d;
-  font-size: 11px;
+  font-size: 14px;
   transition: 0.3s;
 }
 
@@ -819,7 +819,7 @@ footer {
   align-items: center;
   gap: 12px;
   margin-bottom: 18px;
-  font-size: 11px;
+  font-size: 14px;
   color: #d2d8e2;
 }
 
@@ -890,12 +890,12 @@ footer {
 
 .beneficiary strong {
   color: white;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .beneficiary span {
   color: #aeb8c7;
-  font-size: 10px;
+  font-size: 14px;
 }
 
 .beneficiary small {
@@ -903,7 +903,7 @@ footer {
   color: #7de1ad;
   padding: 5px 9px;
   border-radius: 20px;
-  font-size: 9px;
+  font-size: 14px;
 }
 
 .add-beneficiary {
@@ -916,7 +916,7 @@ footer {
   border-radius: 12px;
   color: #d8b46c;
   text-decoration: none;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .add-beneficiary span {
@@ -928,7 +928,7 @@ footer {
  */
 .dashboard-footer {
   color: #748197;
-  font-size: 10px;
+  font-size: 14px;
   margin-top: 20px;
 }
 

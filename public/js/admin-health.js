@@ -28,12 +28,18 @@ async function loadSystemHealth() {
     healthById("healthStatus").textContent =
       data.status === "healthy" ? "Healthy" : "Needs attention";
     // Database file check result ("ok" or an error text).
-    healthById("databaseIntegrity").textContent = data.databaseIntegrity;
+    healthById("databaseIntegrity").textContent =
+      data.databaseIntegrity === "ok" && window.LEGACY_TRANSLATE
+        ? window.LEGACY_TRANSLATE("ok")
+        : data.databaseIntegrity;
     // Number of rows that point to a missing parent row.
     healthById("foreignKeyViolations").textContent = data.foreignKeyViolations;
     // How many of the two invitation tables exist.
-    healthById("invitationTables").textContent =
-      `${data.invitationTables.length}/2 available`;
+    healthById("invitationTables").textContent = window.legacyTranslateTemplate
+      ? window.legacyTranslateTemplate("{{count}}/2 available", {
+          count: data.invitationTables.length,
+        })
+      : `${data.invitationTables.length}/2 available`;
     const last = data.lastActivity; // Newest audit log row, or null.
     // Action text with underscores changed to spaces.
     const action = last ? String(last.action || "").replaceAll("_", " ") : "";
@@ -46,8 +52,12 @@ async function loadSystemHealth() {
       ? `${translatedAction}: ${window.LEGACY_TRANSLATE_AUDIT_DETAILS ? window.LEGACY_TRANSLATE_AUDIT_DETAILS(last.details) : last.details} · ${last.created_at}`
       : "No activity has been recorded yet.";
     // When the check ran, in local time.
-    healthById("checkedAt").textContent =
-      `Checked ${new Date(data.checkedAt).toLocaleString()}`;
+    const checkedTime = new Date(data.checkedAt).toLocaleString();
+    healthById("checkedAt").textContent = window.legacyTranslateTemplate
+      ? window.legacyTranslateTemplate("Checked {{date}}", {
+          date: checkedTime,
+        })
+      : `Checked ${checkedTime}`;
     message.textContent =
       "System checks completed. This is a limited diagnostic, not a complete security audit.";
   } catch (error) {

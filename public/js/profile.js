@@ -11,7 +11,7 @@ const logoutButton = document.getElementById("logoutButton"); // Sign-out button
 // showMessage: show a text message. Red for errors, gold for normal messages.
 function showMessage(message, isError = false) {
   profileMessage.textContent = message;
-  profileMessage.style.color = isError ? "#e58b8b" : "#d6ad65";
+  profileMessage.classList.toggle("is-error", isError);
 }
 
 // Send api requests
@@ -36,9 +36,11 @@ async function sendRequest(url, method = "GET", data = null) {
 
   const result = await response.json(); // Read the JSON answer.
 
-  // Any non-2xx answer is an error.
+  // Any non-2xx answer is an error. Keep the HTTP status for the caller.
   if (!response.ok) {
-    throw new Error(result.message || "Something went wrong.");
+    const error = new Error(result.message || "Something went wrong.");
+    error.status = response.status;
+    throw error;
   }
 
   return result; // The safe data from the server.
@@ -65,7 +67,9 @@ async function loadProfile() {
 
     // Account creation date in local date format, or "Unavailable".
     document.getElementById("createdAt").textContent = user.createdAt
-      ? new Date(user.createdAt + " UTC").toLocaleDateString()
+      ? new Date(user.createdAt + " UTC").toLocaleDateString(
+          document.documentElement.lang || undefined,
+        )
       : "Unavailable";
 
     // Initials: first letter of the first two words, in uppercase.
@@ -83,6 +87,10 @@ async function loadProfile() {
 
     // When the session is gone, go to the login page.
     if (error.message.toLowerCase().includes("log in")) {
+      window.location.href = "login.html";
+    }
+    // The translated session message no longer contains "log in", so also check the status.
+    if (error.status === 401) {
       window.location.href = "login.html";
     }
   }

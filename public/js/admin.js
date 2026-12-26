@@ -14,7 +14,9 @@ const esc = (value) =>
 // date: turn a database UTC time into a local date string, or "—" when empty.
 const date = (value) =>
   value
-    ? new Date(String(value).replace(" ", "T") + "Z").toLocaleString()
+    ? new Date(String(value).replace(" ", "T") + "Z").toLocaleString(
+        document.documentElement.lang || undefined,
+      )
     : "—";
 // این تابع بخش مربوط به «loadAdmin» را مدیریت می‌کند؛ قبل از تغییرش، ورودی‌ها و اعتبارسنجی مربوط به آن را هم بررسی کنید.
 async function loadAdmin() {
