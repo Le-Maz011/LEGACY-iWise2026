@@ -672,7 +672,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return date;
     }
 
-    return parsedDate.toLocaleDateString(); // Short local date.
+    return parsedDate.toLocaleDateString(document.documentElement.lang || undefined); // Short local date in the page language.
   }
 
   // ========================================

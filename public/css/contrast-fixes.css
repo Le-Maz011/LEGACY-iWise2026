@@ -414,3 +414,30 @@ html[data-theme="light"] .admin-layout footer,
 html[data-theme="light"] .admin-layout .admin-main footer {
   color: #536174 !important;
 }
+
+/* Request status badges in the light theme: pale pill with dark text for every state. */
+html[data-theme="light"] body .status-badge.status-pending {
+  background: #fff4df !important;
+  color: #79500d !important;
+  border-color: #e8d3a6 !important;
+}
+html[data-theme="light"] body .status-badge.status-under-review {
+  background: #e8f1ff !important;
+  color: #1d4d87 !important;
+  border-color: #c5d8f5 !important;
+}
+html[data-theme="light"] body .status-badge.status-approved {
+  background: #e7f4ec !important;
+  color: #17633a !important;
+  border-color: #b9dfc8 !important;
+}
+html[data-theme="light"] body .status-badge.status-rejected {
+  background: #fdecee !important;
+  color: #a32020 !important;
+  border-color: #efc4c8 !important;
+}
+html[data-theme="light"] body .status-badge.status-executed {
+  background: #ecebff !important;
+  color: #3b3490 !important;
+  border-color: #cdcaf2 !important;
+}

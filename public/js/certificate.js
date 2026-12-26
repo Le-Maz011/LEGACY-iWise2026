@@ -28,6 +28,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     const issued = new Date(c.issued_at).toLocaleString(
       document.documentElement.lang || "en-US",
     );
+    // Request time: the database stores UTC text, so add T and Z before reading it.
+    const requestDate = c.request_date
+      ? new Date(c.request_date.replace(" ", "T") + "Z").toLocaleString(
+          document.documentElement.lang || "en-US",
+        )
+      : "—";
     // Title line: certificate number and issue time, translated when the helper exists.
     status.textContent = window.legacyTranslateTemplate
       ? window.legacyTranslateTemplate(
@@ -42,7 +48,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       ["Transferred to", c.to_owner_name],
       ["Ownership transferred", `${Number(c.share_percentage).toFixed(2)}%`],
       ["Request reference", `#${c.request_id}`],
-      ["Request date", c.request_date],
+      ["Request date", requestDate],
     ];
     // Add one <dt> and one <dd> for each pair.
     rows.forEach(([label, value]) => {
