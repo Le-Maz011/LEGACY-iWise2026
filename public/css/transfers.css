@@ -64,7 +64,7 @@
 #loadingMessage,
 #message {
   color: #aab3c2;
-  font-size: 15px;
+  font-size: 16px;
   margin-top: 12px;
 }
 
@@ -108,7 +108,7 @@
 .primary-button {
   border: none;
   cursor: pointer;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 /*
@@ -122,7 +122,7 @@
   padding: 14px 0;
   border-bottom: 1px solid #29364a;
   color: #c5cad4;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .assigned-lawyer button {
@@ -245,7 +245,7 @@
  */
 #lawyerInviteMessage {
   color: #aab3c2;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
   margin-bottom: 12px;
 }
@@ -287,7 +287,7 @@
 
 #lawyerTokenBox p {
   color: #aab3c2;
-  font-size: 14px;
+  font-size: 16px;
   margin: 8px 0;
 }
 #lawyerTokenBox code {
@@ -531,7 +531,7 @@ ACTIVE RULES .section-heading {
 .heading-info p {
   margin: 0;
   color: #9daac0;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .security-icon {
@@ -596,7 +596,7 @@ create-rule-button:hover {
     rgba(20, 25, 40, 0.9)
   );
   color: #f3c36c;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   cursor: pointer;
   transition: 0.2s;
@@ -681,7 +681,7 @@ RULE SUMMARY .rule-summary-card {
 
 .summary-item p {
   color: #a8b3c5;
-  font-size: 14px;
+  font-size: 16px;
   margin: 0;
 }
 
@@ -725,7 +725,7 @@ RULE SUMMARY .rule-summary-card {
 .rule-status {
   padding: 6px 12px;
   border-radius: 20px;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
 }
 
@@ -845,7 +845,7 @@ Asset selection heading .transfer-card > h2 {
 @media (max-width: 650px) {
   .transfer-card select {
     min-height: 46px;
-    font-size: 15px;
+    font-size: 16px;
   }
 }
 
@@ -902,7 +902,7 @@ Asset selection heading .transfer-card > h2 {
   border: 1px solid #33a15f;
   padding: 6px 12px;
   border-radius: 20px;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -1165,7 +1165,7 @@ Hover / .summary-item {
   }
 
   .summary-info p {
-    font-size: 14px;
+    font-size: 16px;
     white-space: normal;
   }
 }

@@ -68,7 +68,7 @@
 
 .eyebrow {
   color: #d6ad65;
-  font-size: 14px;
+  font-size: 16px;
   letter-spacing: 3px;
 }
 
@@ -126,7 +126,7 @@
 
 #loginForm label,
 #registerForm label {
-  font-size: 15px;
+  font-size: 16px;
   color: #dce1e9;
 }
 
@@ -170,7 +170,7 @@
   min-height: 22px;
   margin-top: 15px;
   color: #d6ad65;
-  font-size: 15px;
+  font-size: 16px;
   text-align: center;
 }
 
@@ -185,7 +185,7 @@
 .auth-footer {
   margin-top: 30px;
   color: #78869b;
-  font-size: 14px;
+  font-size: 16px;
   text-align: center;
 }
 
@@ -233,7 +233,7 @@
 
 #activationForm label {
   color: #dce1e9;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 #activationForm input,
@@ -262,7 +262,7 @@
   min-height: 22px;
   margin-top: 15px;
   color: #d6ad65;
-  font-size: 15px;
+  font-size: 16px;
   text-align: center;
   line-height: 1.6;
 }

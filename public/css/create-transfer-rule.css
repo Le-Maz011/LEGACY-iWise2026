@@ -11,7 +11,7 @@
  */
 .create-rule-intro .eyebrow {
   color: #c5a45e;
-  font-size: 14px;
+  font-size: 16px;
   letter-spacing: 2px;
   font-weight: 600;
 }
@@ -56,7 +56,7 @@ PROGRESS / .progress-container {
   border-radius: 50%;
   border: 1px solid #51596a;
   color: #9299a8;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .progress-step.active span {
@@ -67,7 +67,7 @@ PROGRESS / .progress-container {
 
 .progress-step p {
   color: #9299a8;
-  font-size: 14px;
+  font-size: 16px;
   margin-top: 10px;
 }
 
@@ -101,7 +101,7 @@ MAIN CARD / .create-rule-card {
 
 .create-rule-card > p {
   color: #9299a8;
-  font-size: 15px;
+  font-size: 16px;
   margin-bottom: 28px;
 }
 
@@ -159,7 +159,7 @@ ASSET OPTIONS / .asset-options {
 
 .asset-content p {
   color: #9299a8;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 /*
@@ -177,7 +177,7 @@ BUTTONS / .create-rule-actions {
   padding: 12px 25px;
   border-radius: 7px;
   cursor: pointer;
-  font-size: 15px;
+  font-size: 16px;
   transition: 0.3s;
 }
 
@@ -210,7 +210,7 @@ FOOTER / .create-rule-page footer,
  */
 .main-content footer {
   color: #747f91;
-  font-size: 14px;
+  font-size: 16px;
   text-align: center;
   margin-top: 55px;
 }
@@ -232,7 +232,7 @@ FOOTER / .create-rule-page footer,
   }
 
   .progress-step p {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .progress-line {

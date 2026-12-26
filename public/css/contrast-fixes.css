@@ -441,3 +441,25 @@ html[data-theme="light"] body .status-badge.status-executed {
   color: #3b3490 !important;
   border-color: #cdcaf2 !important;
 }
+
+/* Readability baseline: comfortable size and line spacing for all themes. */
+html {
+  font-size: 100%;
+}
+body {
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+p, li, td, th, label, input, textarea, select, button {
+  line-height: 1.5;
+}
+
+/* Warm "paper" light mode: soft background, warm dark text, gentle contrast. */
+html[data-theme="light"] body {
+  background: #f6f1e7 !important;
+  color: #241f18 !important;
+}

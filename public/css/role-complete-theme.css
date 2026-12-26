@@ -159,7 +159,7 @@
 }
 .friend-summary-heading > p:last-child {
   color: #aab6c8;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.65;
 }
 .friend-summary-grid {
@@ -198,7 +198,7 @@
 .friend-summary-item p {
   margin: 4px 0 0;
   color: #aab6c8;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.45;
 }
 @media (max-width: 950px) {
@@ -220,8 +220,8 @@
  * Light theme starts here: readable background, text and panel colors across all pages.
  */
 html[data-theme="light"] body {
-  background: #f3f5f8 !important;
-  color: #172334 !important;
+  background: #f6f1e7 !important;
+  color: #241f18 !important;
 }
 html[data-theme="light"]
   body
@@ -239,8 +239,8 @@ html[data-theme="light"]
     .page-content,
     .page-wrapper
   ) {
-  background-color: #f3f5f8 !important;
-  color: #172334 !important;
+  background-color: #f6f1e7 !important;
+  color: #241f18 !important;
 }
 html[data-theme="light"]
   body
@@ -310,7 +310,7 @@ html[data-theme="light"]
     .upload-card
   ) {
   background: #ffffff !important;
-  color: #172334 !important;
+  color: #241f18 !important;
   border-color: #d7dee8 !important;
   box-shadow: 0 6px 20px rgba(25, 40, 60, 0.055) !important;
 }
@@ -389,7 +389,7 @@ html[data-theme="light"]
  */
 html[data-theme="light"] body :is(input, select, textarea, #statusFilter) {
   background: #ffffff !important;
-  color: #172334 !important;
+  color: #241f18 !important;
   border: 1px solid #bdc8d6 !important;
   box-shadow: none !important;
 }
@@ -399,7 +399,7 @@ html[data-theme="light"] body :is(input, textarea)::placeholder {
 }
 html[data-theme="light"] body select option {
   background: #ffffff !important;
-  color: #172334 !important;
+  color: #241f18 !important;
 }
 html[data-theme="light"]
   body
@@ -412,14 +412,14 @@ html[data-theme="light"]
     button.primary,
     .primary-btn
   ) {
-  color: #172334 !important;
+  color: #241f18 !important;
   border-color: #b98b3e !important;
 }
 html[data-theme="light"]
   body
   :is(.secondary-button, .btn-secondary, button.secondary, .secondary-btn) {
   background: #edf1f6 !important;
-  color: #172334 !important;
+  color: #241f18 !important;
   border-color: #cbd5e1 !important;
 }
 html[data-theme="light"]
@@ -429,7 +429,7 @@ html[data-theme="light"]
 }
 html[data-theme="light"] body :is(.sidebar, .admin-sidebar) {
   background: #ffffff !important;
-  color: #172334 !important;
+  color: #241f18 !important;
   border-color: #d7dee8 !important;
 }
 html[data-theme="light"]
@@ -447,7 +447,7 @@ html[data-theme="light"]
     .role-actions a
   ) {
   background: #edf1f6 !important;
-  color: #172334 !important;
+  color: #241f18 !important;
 }
 html[data-theme="light"] body :is(table, thead, tbody, tr, th, td) {
   background-color: #ffffff !important;
@@ -497,7 +497,7 @@ html[data-theme="light"] body :is(.mainfooter, .role-dashboard-footer) {
 html[data-theme="light"]
   body
   :is(.herosection, .auth-page, .auth-container, .auth-story) {
-  color: #172334 !important;
+  color: #241f18 !important;
 }
 html[data-theme="light"]
   body
@@ -514,7 +514,7 @@ html[data-theme="light"]
 }
 html[data-theme="light"] body :is(.auth-card, .auth-benefit, .feature-card) {
   background: #ffffff !important;
-  color: #172334 !important;
+  color: #241f18 !important;
   border-color: #d7dee8 !important;
 }
 html[data-theme="light"]
@@ -637,7 +637,7 @@ html[data-theme="light"]
     .auth-submit
   ) {
   background: #d9b777 !important;
-  color: #172334 !important;
+  color: #241f18 !important;
   border-color: #b98b3e !important;
 }
 html[data-theme="light"]
@@ -648,11 +648,11 @@ html[data-theme="light"]
   border-color: #e6bcbc !important;
 }
 html[data-theme="light"] body :is(.profile-avatar, .user-avatar) {
-  color: #172334 !important;
+  color: #241f18 !important;
 }
 html[data-theme="light"] body :is(.circle-inner, .chart-center, .donut-center) {
   background: #ffffff !important;
-  color: #172334 !important;
+  color: #241f18 !important;
 }
 html[data-theme="light"]
   body
@@ -662,7 +662,7 @@ html[data-theme="light"]
   body
   :is(.circle-inner, .chart-center, .donut-center)
   small {
-  color: #172334 !important;
+  color: #241f18 !important;
 }
 html[data-theme="light"]
   body
@@ -708,7 +708,7 @@ html[data-theme="light"]
     .value-card
   ) {
   background: #ffffff !important;
-  color: #172334 !important;
+  color: #241f18 !important;
   border-color: #d7dee8 !important;
 }
 html[data-theme="light"]

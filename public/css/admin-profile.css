@@ -12,7 +12,7 @@
 }
 .admin-profile-main .profile-intro > p:last-child {
   color: var(--admin-muted);
-  font-size: 15px;
+  font-size: 16px;
 }
 /*
  * Two-column layout: account details on the left, forms on the right. It becomes one column under 900px (see the media query at the end).
@@ -45,7 +45,7 @@
 }
 .admin-profile-main .card-heading p {
   color: var(--admin-muted);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.6;
 }
 /*
@@ -76,7 +76,7 @@
 }
 .admin-profile-main .account-summary p {
   color: #98713a;
-  font-size: 14px;
+  font-size: 16px;
   text-transform: capitalize;
 }
 /*
@@ -91,11 +91,11 @@
 }
 .admin-profile-main .detail-row span {
   color: var(--admin-muted);
-  font-size: 14px;
+  font-size: 16px;
 }
 .admin-profile-main .detail-row strong {
   color: var(--admin-ink);
-  font-size: 14px;
+  font-size: 16px;
   text-align: right;
   overflow-wrap: anywhere;
 }
@@ -116,7 +116,7 @@
 .admin-profile-main .profile-card label {
   margin-top: 7px;
   color: #455166;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 650;
 }
 .admin-profile-main .profile-card input {
@@ -168,7 +168,7 @@
   min-height: 22px;
   margin-top: 17px;
   color: #98713a;
-  font-size: 14px;
+  font-size: 16px;
 }
 .admin-profile-main .signout-card {
   border-color: #eadede;
