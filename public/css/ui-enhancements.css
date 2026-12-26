@@ -139,7 +139,7 @@ a {
   border: 1px solid transparent;
   border-radius: 10px;
   color: #b4bfce;
-  font-size: 12.5px;
+  font-size: 15px;
   font-weight: 650;
   line-height: 1.35;
   text-decoration: none;
@@ -171,7 +171,7 @@ a {
   align-items: center;
   justify-content: center;
   color: var(--legacy-gold);
-  font-size: 15px;
+  font-size: 16px;
 }
 .legacy-nav-tools {
   display: flex;
@@ -181,7 +181,7 @@ a {
 }
 .legacy-language-label {
   color: #8795a9;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
 }
 .legacy-language-select {
@@ -192,7 +192,7 @@ a {
   background: #141f30;
   border: 1px solid #34445b;
   border-radius: 10px;
-  font-size: 12px;
+  font-size: 14px;
   cursor: pointer;
   outline: none;
 }
@@ -632,7 +632,7 @@ button:disabled {
 }
 .auth-story-kicker {
   color: var(--legacy-gold);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.2em;
 }
@@ -693,7 +693,7 @@ button:disabled {
 .auth-story-copy {
   max-width: 540px;
   color: #aab7c8;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.9;
 }
 .auth-benefits {
@@ -717,25 +717,25 @@ button:disabled {
 }
 .auth-benefit-number {
   color: var(--legacy-gold);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 850;
   letter-spacing: 0.08em;
 }
 .auth-benefit strong {
   display: block;
   color: #e8edf4;
-  font-size: 12px;
+  font-size: 14px;
 }
 .auth-benefit small {
   display: block;
   margin-top: 4px;
   color: #8493a8;
-  font-size: 10px;
+  font-size: 14px;
 }
 .auth-trust-note {
   margin-top: 25px;
   color: #8493a8;
-  font-size: 11px;
+  font-size: 14px;
 }
 .auth-trust-note span {
   margin-inline-end: 7px;
@@ -785,7 +785,7 @@ button:disabled {
 }
 .auth-card-mark {
   color: var(--legacy-gold);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 850;
   letter-spacing: 0.17em;
 }
@@ -794,7 +794,7 @@ button:disabled {
   align-items: center;
   gap: 6px;
   color: #8f9db0;
-  font-size: 10px;
+  font-size: 14px;
 }
 .auth-card-status::before {
   content: "";
@@ -812,7 +812,7 @@ button:disabled {
   display: block;
   margin-bottom: 11px;
   color: var(--legacy-gold);
-  font-size: 10px;
+  font-size: 14px;
   letter-spacing: 0.16em;
 }
 .auth-heading h1 {
@@ -823,7 +823,7 @@ button:disabled {
 }
 .auth-heading p:last-child {
   color: #98a6b9;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.7;
 }
 .auth-tabs {
@@ -844,7 +844,7 @@ button:disabled {
   border-radius: 9px;
   color: #9ba9bc;
   background: transparent;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 750;
   cursor: pointer;
   transition:
@@ -876,7 +876,7 @@ button:disabled {
 #registerForm label {
   margin-top: 5px;
   color: #dce3ec;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
 }
 #loginForm input,
@@ -884,7 +884,7 @@ button:disabled {
   min-height: 47px;
   margin: 0 0 7px;
   padding: 12px 14px;
-  font-size: 13px;
+  font-size: 15px;
 }
 #loginForm input::placeholder,
 #registerForm input::placeholder {
@@ -898,7 +898,7 @@ button:disabled {
   background: linear-gradient(135deg, #e8c98f, #cda45d);
   border: 0;
   border-radius: 11px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 850;
   letter-spacing: 0.015em;
   cursor: pointer;
@@ -911,7 +911,7 @@ button:disabled {
   min-height: 22px;
   margin-top: 13px;
   color: #e6c889;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.6;
   text-align: center;
 }
@@ -920,7 +920,7 @@ button:disabled {
   padding-top: 17px;
   border-top: 1px solid rgba(174, 191, 214, 0.11);
   color: #77869b;
-  font-size: 10px;
+  font-size: 14px;
   line-height: 1.6;
   text-align: center;
 }
@@ -982,7 +982,7 @@ html[dir="rtl"] .panel {
   }
   .legacy-nav-link {
     padding-inline: 8px;
-    font-size: 11.5px;
+    font-size: 14px;
   }
   .legacy-language-label {
     display: none;
@@ -1115,7 +1115,7 @@ html[dir="rtl"] .panel {
   .auth-story-copy {
     max-width: 460px;
     margin: 0 auto;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.75;
   }
   .auth-benefits {
@@ -1141,7 +1141,7 @@ html[dir="rtl"] .panel {
   .legacy-language-select {
     min-width: 95px;
     padding-inline: 8px 25px;
-    font-size: 11px;
+    font-size: 14px;
   }
   .dashboard-layout > .main-content,
   .admin-layout > .admin-main {
@@ -1230,7 +1230,7 @@ html[dir="rtl"] .panel {
   border-radius: 10px;
   background: var(--legacy-surface);
   color: var(--legacy-text);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;

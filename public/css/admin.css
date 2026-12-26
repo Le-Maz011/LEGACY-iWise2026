@@ -74,7 +74,7 @@ body {
 .admin-layout > .sidebar > .sidebar-label {
   margin: 0 0 16px;
   color: var(--admin-gold);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 750;
   letter-spacing: 2px;
 }
@@ -93,7 +93,7 @@ body {
   border-left: 3px solid transparent;
   border-radius: 6px;
   color: #aab5c5;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.4;
   text-decoration: none;
   transition:
@@ -117,13 +117,13 @@ body {
 .admin-layout > .sidebar > .sidebar-bottom p {
   margin: 0 0 7px;
   color: var(--admin-gold);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 750;
   letter-spacing: 2px;
 }
 .admin-layout > .sidebar > .sidebar-bottom span {
   color: #8290a4;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 /*
@@ -151,7 +151,7 @@ body {
 .eyebrow {
   margin: 3px 0 9px;
   color: #9a7944;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 1.8px;
 }
@@ -165,7 +165,7 @@ body {
 .admin-top p:last-child {
   margin: 0;
   color: var(--admin-muted);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
 }
 .admin-top button {
@@ -176,7 +176,7 @@ body {
   border-radius: 8px;
   background: #17243a;
   color: #fff;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 3px 8px rgba(23, 36, 58, 0.12);
@@ -200,7 +200,7 @@ a:focus-visible {
   min-height: 20px;
   margin: 0 0 17px;
   color: #748196;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 /*
@@ -237,7 +237,7 @@ a:focus-visible {
 .stat span {
   display: block;
   color: #77849a;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
 }
 .stat strong {
@@ -275,13 +275,13 @@ a:focus-visible {
 .panel-head h2 {
   margin: 0;
   color: #1b2a40;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 750;
 }
 .panel-head span,
 .panel-head a {
   color: #8a95a6;
-  font-size: 11px;
+  font-size: 14px;
   text-decoration: none;
 }
 .panel-head a {
@@ -313,13 +313,13 @@ td {
   border-bottom: 1px solid #edf0f4;
   text-align: left;
   vertical-align: middle;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.5;
 }
 th {
   background: #f7f8fa;
   color: #78859a;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 750;
   white-space: nowrap;
 }
@@ -342,7 +342,7 @@ tbody tr:last-child td {
   border-radius: 20px;
   background: #f8f4ec;
   color: #8b6835;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 700;
   text-transform: capitalize;
 }
@@ -357,7 +357,7 @@ tbody tr:last-child td {
 .admin-main footer {
   padding: 12px 0 3px;
   color: #98a2b1;
-  font-size: 10px;
+  font-size: 14px;
 }
 
 /*
@@ -408,7 +408,7 @@ tbody tr:last-child td {
   .admin-layout > .sidebar .nav-link {
     min-height: 38px;
     padding: 8px 10px;
-    font-size: 11px;
+    font-size: 14px;
   }
   .admin-layout > .sidebar > .sidebar-bottom {
     display: none;
@@ -455,14 +455,14 @@ tbody tr:last-child td {
   border-radius: 20px;
   background: #f5f0e6;
   color: #8b6835;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 750;
   white-space: nowrap;
 }
 .empty-state {
   padding: 18px 11px;
   color: #8290a4;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 /* Administrator-specific contrast and layout corrections */

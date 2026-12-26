@@ -45,7 +45,7 @@
   display: block;
   margin: 0 0 18px;
   color: #d6ad65;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
 }
@@ -70,7 +70,7 @@
   border-radius: 6px;
   border-left: 3px solid transparent;
   color: #aab3c2;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.4;
   text-decoration: none;
   transition:
@@ -119,7 +119,7 @@
 
 .dashboard-layout > .sidebar > .sidebar-bottom span {
   color: #78869b;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 /*

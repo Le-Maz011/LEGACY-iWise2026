@@ -69,10 +69,12 @@ function renderDocuments(documents) {
     const details = document.createElement("div"); // Text part of the card.
     addText(details, "h4", doc.title); // Document title.
     // Type of the document and the asset name, or "General record".
+    const tr = (text) =>
+      window.LEGACY_TRANSLATE ? window.LEGACY_TRANSLATE(text) : text;
     addText(
       details,
       "p",
-      `${doc.document_type || "Other"} · ${doc.asset_name || "General record"}`,
+      `${tr(doc.document_type || "Other")} · ${doc.asset_name || tr("General record")}`,
     );
     addText(details, "p", doc.description || "No description provided.");
     // Added time and file name line, translated when the helper exists.
@@ -80,9 +82,13 @@ function renderDocuments(documents) {
       details,
       "span",
       window.legacyTranslateTemplate
-        ? window.legacyTranslateTemplate("Added {{date}} · {{file}}", {
+        ?           window.legacyTranslateTemplate("Added {{date}} · {{file}}", {
             date: formatDate(doc.created_at),
-            file: doc.original_filename || "No file attached",
+            file:
+              doc.original_filename ||
+              (window.LEGACY_TRANSLATE
+                ? window.LEGACY_TRANSLATE("No file attached")
+                : "No file attached"),
           })
         : `Added ${formatDate(doc.created_at)} · ${doc.original_filename || "No file attached"}`,
     );
@@ -92,7 +98,11 @@ function renderDocuments(documents) {
         ? window.legacyTranslateTemplate(
             "Reviewed by {{reviewer}} on {{date}}",
             {
-              reviewer: doc.verifier_name || "authorized reviewer",
+              reviewer:
+                doc.verifier_name ||
+                (window.LEGACY_TRANSLATE
+                  ? window.LEGACY_TRANSLATE("authorized reviewer")
+                  : "authorized reviewer"),
               date: formatDate(doc.verified_at),
             },
           )

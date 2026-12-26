@@ -335,3 +335,82 @@ html
   padding: 0 !important;
   margin-top: 0;
 }
+
+/* Feedback messages and verified markers keep readable colors in both themes. */
+.request-verified,
+.form-message.is-success {
+  color: #76d6a7;
+}
+.form-message.is-error {
+  color: #f08d96;
+}
+.profile-message {
+  color: #d6ad65;
+}
+.profile-message.is-error {
+  color: #f0a0a0;
+}
+html[data-theme="light"] .request-verified,
+html[data-theme="light"] .form-message.is-success,
+html[data-theme="light"] .profile-message {
+  color: #17633a !important;
+}
+html[data-theme="light"] .form-message,
+html[data-theme="light"] .profile-message {
+  color: #79551d;
+}
+html[data-theme="light"] .form-message.is-error,
+html[data-theme="light"] .profile-message.is-error {
+  color: #a32020 !important;
+}
+
+/* Login tabs in the light theme: light track with dark text and a white active tab. */
+html[data-theme="light"] .auth-tabs {
+  background: #eaf0f6 !important;
+  border-color: #d7dee8 !important;
+}
+html[data-theme="light"] .auth-tabs button {
+  background: transparent !important;
+  color: #34445a !important;
+}
+html[data-theme="light"] .auth-tabs button.active {
+  background: #ffffff !important;
+  border-color: #d7dee8 !important;
+  color: #79551d !important;
+  box-shadow: 0 2px 8px rgba(28, 43, 62, 0.08) !important;
+}
+
+/* Document records and sign-out button in the light theme. */
+html[data-theme="light"] .record-item {
+  background: #ffffff !important;
+  border-color: #d7dee8 !important;
+  color: #172334 !important;
+}
+html[data-theme="light"] .record-item h4 {
+  color: #172334 !important;
+}
+html[data-theme="light"] .record-item p,
+html[data-theme="light"] .record-meta {
+  color: #536174 !important;
+}
+html[data-theme="light"] .record-item a {
+  color: #79551d !important;
+}
+html[data-theme="light"] .delete-record {
+  background: #ffffff !important;
+  border-color: #d9a0a5 !important;
+  color: #a32020 !important;
+}
+html[data-theme="light"] .signout-card .logout-button {
+  background: #ffffff !important;
+  border-color: #c98a90 !important;
+  color: #a32020 !important;
+}
+html[data-theme="light"] .signout-card .logout-button:hover {
+  background: #fceced !important;
+  color: #7f1717 !important;
+}
+html[data-theme="light"] .admin-layout footer,
+html[data-theme="light"] .admin-layout .admin-main footer {
+  color: #536174 !important;
+}

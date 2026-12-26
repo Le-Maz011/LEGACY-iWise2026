@@ -26,7 +26,7 @@ select {
 }
 .requests-intro > div:first-child > p:last-child {
   color: #929eb0;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.7;
 }
 /*
@@ -43,7 +43,7 @@ select {
 .request-user-card small {
   display: block;
   color: #8996a9;
-  font-size: 10px;
+  font-size: 14px;
   letter-spacing: 1px;
 }
 .request-user-card strong {
@@ -67,7 +67,7 @@ select {
 }
 .stat-card span {
   color: #78869b;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 /*
@@ -96,7 +96,7 @@ select {
 }
 .request-section-heading p:not(.eyebrow) {
   color: #929eb0;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
 }
 /*
@@ -116,7 +116,7 @@ select {
 .request-form-group label,
 .filter-label {
   color: #cbd5e1;
-  font-size: 13px;
+  font-size: 15px;
 }
 .request-form-group input,
 .request-form-group textarea,
@@ -155,7 +155,7 @@ select {
   min-height: 18px;
   margin-top: 12px;
   color: #d6ad65;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .request-table-heading {
@@ -189,14 +189,14 @@ select {
   padding: 15px 12px;
   color: #d6ad65;
   text-align: left;
-  font-size: 11px;
+  font-size: 14px;
   white-space: nowrap;
 }
 .request-table-wrap td {
   padding: 15px 12px;
   color: #c6ceda;
   border-bottom: 1px solid #263247;
-  font-size: 12px;
+  font-size: 14px;
   vertical-align: top;
 }
 .request-table-wrap tbody tr:hover {
@@ -214,7 +214,7 @@ select {
   display: inline-block;
   padding: 6px 10px;
   border-radius: 20px;
-  font-size: 11px;
+  font-size: 14px;
   white-space: nowrap;
 }
 .status-pending {
@@ -248,7 +248,7 @@ select {
   background: transparent;
   color: #e3bb70;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 14px;
 }
 .action-btn:hover {
   background: #202c40;

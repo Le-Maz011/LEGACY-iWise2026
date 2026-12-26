@@ -180,7 +180,12 @@ async function loadRules(assetId) {
     } else {
       // Other roles see a read-only note.
       lawyerSection.hidden = true;
-      message.textContent = `You are viewing the owner-defined conditions for ${r.asset_name}. These settings cannot be changed from your account.`;
+      message.textContent = window.legacyTranslateTemplate
+        ? window.legacyTranslateTemplate(
+            "You are viewing the owner-defined conditions for {{asset}}. These settings cannot be changed from your account.",
+            { asset: r.asset_name },
+          )
+        : `You are viewing the owner-defined conditions for ${r.asset_name}. These settings cannot be changed from your account.`;
     }
   } catch (error) {
     message.textContent = error.message;
