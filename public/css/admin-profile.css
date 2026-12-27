@@ -44,7 +44,7 @@
   font-size: 16px;
 }
 .admin-profile-main .card-heading p {
-  color: var(--admin-muted);
+  color: #5a6678;
   font-size: 16px;
   line-height: 1.6;
 }
@@ -75,7 +75,7 @@
   font-size: 18px;
 }
 .admin-profile-main .account-summary p {
-  color: #98713a;
+  color: #7a5724;
   font-size: 16px;
   text-transform: capitalize;
 }
@@ -90,7 +90,7 @@
   border-top: 1px solid var(--admin-line);
 }
 .admin-profile-main .detail-row span {
-  color: var(--admin-muted);
+  color: #5a6678;
   font-size: 16px;
 }
 .admin-profile-main .detail-row strong {
@@ -167,7 +167,7 @@
 .admin-profile-main .profile-message {
   min-height: 22px;
   margin-top: 17px;
-  color: #98713a;
+  color: #7a5724;
   font-size: 16px;
 }
 .admin-profile-main .signout-card {

@@ -463,3 +463,26 @@ html[data-theme="light"] body {
   background: #f6f1e7 !important;
   color: #241f18 !important;
 }
+
+/* Footer text must stay readable in both themes. */
+html[data-theme="dark"] body :is(footer, .dashboard-footer, .role-dashboard-footer, .mainfooter),
+html[data-theme="dark"] body :is(footer, .dashboard-footer, .role-dashboard-footer, .mainfooter) :is(p, span, small, a, strong) {
+  color: #8b9cb5 !important;
+}
+html[data-theme="light"] body :is(footer, .dashboard-footer, .role-dashboard-footer, .mainfooter),
+html[data-theme="light"] body :is(footer, .dashboard-footer, .role-dashboard-footer, .mainfooter) :is(p, span, small, a, strong) {
+  color: #5f5345 !important;
+}
+
+/* Admin profile intro text on the dark page and on the light page. */
+html[data-theme="dark"] .admin-profile-main .profile-intro > p:last-child {
+  color: #aab6c8 !important;
+}
+html[data-theme="light"] .admin-profile-main .profile-intro > p:last-child {
+  color: #5a6678 !important;
+}
+
+/* Keep the last-checked time at a readable size. */
+#checkedAt {
+  font-size: 1rem;
+}
